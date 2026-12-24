@@ -143,6 +143,10 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 #guide .nav{display:flex;gap:6px}#guide .nav button{border-color:#ffffff66;border-width:1.5px;padding:0 13px}#guide .nav button:hover{border-color:#fff}#guide .nav button:disabled{opacity:.35;cursor:default}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}#wrapgo{background:#fff;color:#1a1442;border-color:#fff;padding:0 22px;min-height:50px;font-size:18px;font-weight:650;transition:background .15s,transform .15s}#wrapgo:hover{background:#ffe0e7}#wrapgo:active{transform:scale(.97)}
 #board .num{pointer-events:auto;cursor:pointer}
+/* the cut to make now: its line draws itself once, then its number pulses softly */
+.cutnow{stroke-dasharray:1;animation:cutin .55s cubic-bezier(.4,0,.2,1) both}.ring{pointer-events:none;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 2.4s ease-out .5s infinite}
+@keyframes cutin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes ring{0%{transform:none;opacity:.5}65%,100%{transform:scale(2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cutnow,.ring{animation:none}}
 @media(max-width:599px){#guide{grid-template-columns:auto minmax(0,1fr)}#guide .nav{grid-column:1/-1}#guide .nav button{flex:1}#wrapgo{width:100%}}
 @media(prefers-reduced-motion:reduce){.qc,.qc em,.rail i{transition:none}}
 /* several gifts: opens below the calculator */
@@ -736,9 +740,9 @@ function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg'
     // a finished cut is the gap between its two parts
     if(d){const x=d.X+(d.along?d.a[0]+G/2:0),y=d.Y+(d.along?0:d.a[1]+G/2),l=d.along?(d.y1-d.y0)*view.k:(Math.min(d.x1,S)-d.x0)*view.k,o=s*step,p=[x,y],q=d.along?[x,y+l]:[x+l,y];[a,b]=[p,q].map(([u,v])=>flat?[u,v+o]:[v,u+o])}
     else{const n=leafAt((c[4]+c[6])/2,(c[5]+c[7])/2,s);a=at2(c[0],c[1],n);b=at2(c[2],c[3],n)}
-    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,on?'stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
+    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,on?'class="cutnow" pathLength="1" stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
     const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);
-    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num" data-i="${i}"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
+    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num" data-i="${i}">${on?`<circle class="ring" cx="${f1(q[0])}" cy="${f1(q[1])}" r="12" fill="#d3132f"/>`:''}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
   h+=nums;
   if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=at2(...p,cur),b=at2(...q,cur),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
     const tip=(e,s)=>`<path d="M${e[0]+s*(-7*dx-5*dy)} ${e[1]+s*(-7*dy-5*dx)}L${e[0]} ${e[1]}L${e[0]+s*(-7*dx)+5*dy} ${e[1]+s*(-7*dy)+5*dx}" ${red}/>`;
