@@ -85,7 +85,7 @@ const $=i=>document.getElementById(i);
 const SHAPES={
 box:{name:'Box',steps:[
 ['Put the box on the paper','Lay it face down on the uncut paper, pattern side down. Slide it until the far edge of the paper can reach just past the middle of the box.',5.5,[28,44,17,.2,0,.9]],
-['Test the wrap','Bring the far side up over the box, then the near side over it. Stop three fingers past the first edge and pinch the paper there. The red part is surplus.',8,[36,36,12,0,.5,.3]],
+['Test the wrap','Bring the far side up over the box, then the near side over it. Stop three fingers past the first edge and pinch the paper there. The dashed line is the first edge underneath, and the red part is surplus.',8,[36,36,12,0,.5,.3]],
 ['Test one end','Lay the paper back down and fold it up against one end. It should cover about three quarters of the end. Pinch it there too.',6.5,[58,28,10.5,.8,.4,.3]],
 ['Cut off the surplus','Cut along your pinch marks. For a straight line without a ruler, fold the paper at the mark and cut along the crease. Cut the other end to match.',6,[28,48,17,.2,0,.8]],
 ['Fold a clean edge','Turn a finger’s width of the near edge over. This hides the cut edge, which is the part of the seam people notice.',3.5,[20,36,11.2,0,.1,.6]],
@@ -111,7 +111,7 @@ ball:{name:'Ball',steps:[
  cut([D],c){const v=Math.PI*D+(c?20:8);return[[v,v],'A square this size. Round off the corners for an even ruffle.',c?80:32]}},
 tube:{name:'Tube',steps:[
 ['Put the tube on the paper','Lay it on its side on the uncut paper, pattern side down, with paper to spare past both ends.',5.5,[28,44,14,.2,0,.5]],
-['Test the wrap','Bring the paper up around it from both sides until one edge overlaps the other by three fingers. The red part is surplus.',7,[40,34,10.5,0,.5,.2]],
+['Test the wrap','Bring the paper up around it from both sides until one edge overlaps the other by three fingers. The dashed line is the edge underneath, and the red part is surplus.',7,[34,64,10.5,0,.5,0]],
 ['Test one end','Lay the paper back down and fold it up against one end. It should stop just short of the centre of the circle.',6,[60,26,9.5,.8,.4,.2]],
 ['Cut off the surplus','Cut along your marks. Any paper that reaches past the centre will only make a lump, so cut the other end to match.',6,[28,48,13.5,.2,0,.4]],
 ['Wrap and tape','Tape one edge to the tube, pull the other tight around it, and tape along the seam.',6,[36,32,9,0,.6,0]],
@@ -122,7 +122,7 @@ tube:{name:'Tube',steps:[
  cut([L,D],c){return[[Math.PI*D+(c?5:2),L+.92*D],`Around the tube × along it. Leave ${n1(.46*D)} past each end.`,Math.PI*D+(c?60:24)]}},
 bottle:{name:'Bottle',steps:[
 ['Lay the bottle on the paper','Put it on its side on the uncut paper, pattern side down, with a little paper past the base and more past the neck.',5.5,[28,44,15.5,.6,0,.4]],
-['Test the wrap','Bring the paper up around the widest part until one edge overlaps the other by three fingers. The red part is surplus.',7,[36,34,12,.5,.4,.2]],
+['Test the wrap','Bring the paper up around the widest part until one edge overlaps the other by three fingers. The dashed line is the edge underneath, and the red part is surplus.',7,[30,68,12,.5,.4,0]],
 ['Test both ends','Fold the paper up at the base: it should stop just short of the centre. At the neck, leave a hand’s width past the mouth.',7,[-36,36,13,.5,.3,.2]],
 ['Cut off the surplus','Cut along your marks. If you are unsure, leave more at the neck and less at the base.',6,[28,48,15,.6,0,.3]],
 ['Wrap and tape','Tape one edge to the bottle, pull the other tight around it, and tape along the seam.',6,[32,32,10.5,.5,.4,0]],
@@ -205,8 +205,8 @@ function sheet(parent,n){
   return{pos,uv,a:pos.array,mesh}}
 const white=new THREE.Color(1,1,1),redT=col(0xff5068);
 // tint 0..1 marks the surplus; gone 0..1 slides it away after the cut
-const surplus=(ms,tint,gone)=>ms.forEach(m=>{m.visible=gone<.999;m.scale.set(1+.12*gone,1,1+.12*gone);const o=(1-.42*tint)*(1-gone);
-  m.material.color.copy(white).lerp(redT,tint);m.material.opacity=o;const tr=o<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.castShadow=m.material.side===THREE.FrontSide&&gone<.3});
+const surplus=(ms,tint,gone,see=0)=>ms.forEach(m=>{m.visible=gone<.999;m.scale.set(1+.12*gone,1,1+.12*gone);const o=(1-mix(.1,.45,see)*tint)*(1-gone);
+  m.material.color.copy(white).lerp(redT,tint);m.material.emissive.copy(redT).multiplyScalar(.42*tint);m.material.opacity=o;const tr=o<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.castShadow=m.material.side===THREE.FrontSide&&gone<.3});
 const nrm=v=>{const l=hypot(...v);return v.map(x=>x/l)};
 const rm=M(0xe11d3c,{side:THREE.DoubleSide,roughness:.38,shadowSide:THREE.DoubleSide});
 function strip(path,side,width){const v=[],ix=[];path.forEach((p,i)=>{const w=width(i/(path.length-1))/2;for(const s of[-1,1])v.push(p[0]+s*w*side[0],p[1]+s*w*side[1],p[2]+s*w*side[2]);if(i){const k=2*i;ix.push(k-2,k-1,k,k-1,k+1,k)}});
@@ -235,7 +235,20 @@ function snip(path,k){sc.visible=k>.002&&k<.998;if(!sc.visible)return;let tot=0;
 const marks=[];
 function mark(k,a,b,text,vis){const g=new THREE.Group(),mt=new THREE.MeshBasicMaterial({color:col(0xe4002b),transparent:true,depthTest:false}),A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
   const m=new THREE.Mesh(bx(.045,.045,A.distanceTo(B)),mt);m.position.copy(A).lerp(B,.5);m.lookAt(B);g.add(m);for(const p of[A,B]){const d=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),mt);d.position.copy(p);g.add(d)}
-  g.children.forEach(c=>c.renderOrder=9);S.add(g);marks.push({k,g,mt,text,vis,c:A.clone().lerp(B,.5)})}
+  g.children.forEach(c=>c.renderOrder=9);S.add(g);marks.push({k,g,mt,text,vis,c:A.clone().lerp(B,.5),A,B})}
+// edge highlights: camera-facing lines that follow the paper; hidden edges are dashed and drawn through it
+const edges=[];
+function edge(k,sheet,ids,hidden,vis){const g=new THREE.BufferGeometry(),max=400,pa=new THREE.BufferAttribute(new Float32Array(max*12),3),ix=[];for(let i=0;i<max;i++)ix.push(4*i,4*i+1,4*i+2,4*i+1,4*i+3,4*i+2);
+  g.setAttribute('position',pa);g.setIndex(ix);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:!hidden,depthWrite:false,side:THREE.DoubleSide}));m.frustumCulled=false;m.renderOrder=hidden?8:7;S.add(m);edges.push({k,a:sheet.a,ids,hidden,vis,m,pa,max})}
+const eA=new THREE.Vector3(),eB=new THREE.Vector3(),eV=new THREE.Vector3(),eS=new THREE.Vector3();
+function drawEdge(q){const v=q.k===key?q.vis():0;q.m.visible=v>0;if(!q.m.visible)return;q.m.material.opacity=v*(q.hidden?.95:.8);const w=cam.position.distanceTo(pv)*.0016,DA=.13,o=q.pa.array;let n=0,run=0;
+  const quad=(p,d)=>{if(n>=q.max)return;eV.copy(cam.position).sub(p);const l=eV.length();eS.crossVectors(eV,eB).setLength(w);eV.multiplyScalar(.025/l);let i=12*n++;
+    for(const[e,s]of[[0,-1],[0,1],[1,-1],[1,1]]){o[i++]=p.x+eB.x*d*e+eS.x*s+eV.x;o[i++]=p.y+eB.y*d*e+eS.y*s+eV.y;o[i++]=p.z+eB.z*d*e+eS.z*s+eV.z}};
+  for(let i=1;i<q.ids.length;i++){const a=3*q.ids[i-1],b=3*q.ids[i];eA.fromArray(q.a,a);eB.fromArray(q.a,b).sub(eA);const len=eB.length();if(len<1e-6)continue;eB.divideScalar(len);
+    if(!q.hidden){quad(eA,len);continue}
+    for(let x=0;x<len-1e-6;){const ph=(run+x)%(2*DA),on=ph<DA-1e-6,st=Math.max(1e-4,Math.min(len-x,(on?DA:2*DA)-ph));if(on)quad(eA.clone().addScaledVector(eB,x),st);x+=st}run+=len}
+  q.m.geometry.setDrawRange(0,6*n);q.pa.needsUpdate=true}
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const labs=[...document.querySelectorAll('.lab')],scenes={};
 
 // ================= box, 32 x 22 x 10 cm
@@ -297,6 +310,9 @@ const rb=[1,-1].map(s=>strip(resample([[0,yb-.004,0],[0,yb-.004,s*hz],[0,yt+.012
 gift.add(...ra,...rb);const bow=makeBow(gift);bow.g.position.y=yt+.03;bow.g.rotation.y=.62;
 mark('box',[.9,HR+.05,.1],[.9,HR+.05,-.4],'Overlap: three fingers',()=>P(1,.6,.7)*(1-P(2,0,.08)));
 mark('box',[L/2+.05,.02,.75],[L/2+.05,E,.75],'Three quarters of the way up',()=>P(2,.66,.76)*(1-P(3,0,.06)));
+{const ck=5,nk=nc-10,ik=rows.findIndex(v=>abs(v-zK)<1e-6),cutV=()=>P(1,.52,.66)*(1-P(3,.7,.85));
+edge('box',sh0,range(nk,j=>ck+j),true,()=>P(1,.5,.62)*(1-P(2,0,.08)));
+edge('box',sh0,[...range(ik+1,i=>i*nc+ck),...range(nk,j=>ik*nc+ck+j),...range(ik+1,i=>(ik-i)*nc+ck+nk-1)],false,cutV)}
 const xk=L/2+E,path=[[-xk-.3,zK],[xk,zK],[xk,rows[0]-.2]];
 scenes.box={root,frame(){
   const un=P(0,0,.55),dr=P(0,.45,.95),hem=P(4,.15,.8);
@@ -305,7 +321,7 @@ scenes.box={root,frame(){
   else{const w=test?.05:.0004;walk(neg,-1,[[s1,hp*l1,mix(.55,w,l1*l2)],[neg.s2,hp*l2,mix(.55,w,l2)]]);
     walk(pos,1,[[s1,hp*r1,mix(.55,w,r1*r2)],[pos.s2,hp*r2,mix(.55,w,r2)],...(test?[[pos.s2+W-.05,.75*r2,.5]]:[[pos.s3,PI*hem,mix(.16,.03,hem)]])])}
   paper(t>=T0[7]?[endState(hp*P(9,.12,.42),hp*P(9,.45,.64),hp*P(9,.66,.86)),endState(hp*P(7,.18,.88),hp*P(8,.05,.36),hp*P(8,.42,.78))]:null,hp*P(2,.36,.62)*(1-P(3,0,.16)));
-  surplus(sur,P(1,.52,.66),P(3,.74,.98));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
+  surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.24,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
   box.visible=dr>0;box.position.y=.006+4.5*(1-dr);fly.run();
   const f=P(10,.12,.82);flip.rotation.x=PI*f;
   const lift=P(11,0,.12)*(1-P(11,.86,1));gift.position.y=sin(PI*f)+.55*lift+.02*P(10,.8,1);
@@ -329,6 +345,7 @@ const bow=makeBow(root,true);bow.g.rotation.order='YXZ';bow.g.position.set(.3*si
 const TW=.9;
 mark('ball',[0,2*r0+.05,0],[0,2*r0+.05,-1],'One hand past the top',()=>P(1,.6,.72)*(1-P(2,0,.08)));
 mark('ball',[0,2*r0+.05,0],[-1,2*r0+.05,0],'One hand past the top',()=>P(2,.72,.82)*(1-P(3,0,.06)));
+edge('ball',sh0,range(NA+1,j=>NR*(NA+1)+j),false,()=>P(1,.5,.66)*(1-P(3,.75,.9)));
 const path=[];for(let i=0;i<=80;i++){const a=i/80*2*PI;path.push([RM*sin(a),RM*cos(a)])}
 scenes.ball={root,frame(){
   const g1=P(1,.05,.6)*(1-P(2,0,.24)),g2=P(2,.28,.72)*(1-P(3,0,.18)),g=.8*P(4,.05,.95)+.2*P(5,0,.45),sq=P(5,0,.45),p=sh0.a,A1=NA+1;
@@ -385,11 +402,13 @@ fly.add(ST.left,.86,.98,[-a-.062,r0,0],disc,[-1,0,0],stick());if(!neck)fly.add(S
 const ov=PI+KP*w;mark(id,[xm,2*r0+.05,0],[xm,r0-(r0+.05)*cos(ov),(r0+.05)*sin(ov)],'Overlap: three fingers',()=>P(1,.66,.76)*(1-P(2,0,.08)));
 const ex0=o.side*((o.side>0?b:a)+.05);mark(id,[ex0,.02,0],[ex0,E,0],'Just short of the centre',()=>P(2,.6,.7)*(1-P(3,0,.06)));
 if(neck)mark(id,[o.mouth,.04,.55],[o.mouth+1,.04,.55],'One hand past the mouth',()=>P(2,.74,.84)*(1-P(3,0,.06)));
+edge(id,sh0,range(nc,j=>j),true,()=>P(1,.54,.66)*(1-P(2,0,.08)));
+edge(id,sh0,[...range(nr,i=>i*nc),...range(nc,j=>(nr-1)*nc+j),...range(nr,i=>(nr-1-i)*nc+nc-1)],false,()=>P(1,.56,.7)*(1-P(3,.72,.87)));
 const path=[[x0-.3,sK],[x1,sK],[x1,sm-.2]];
 return{root,flip,inner,frame(){
   const un=1-P(2,0,.26),g1=Math.max(P(1,.02,.42)*un,P(4,0,.45)),g2=Math.max(P(1,.22,.66)*un,P(4,.3,.8));
   place(g1,g2,hp*P(2,.3,.56)*(1-P(3,0,.16)),P(ST.left,.05,.84),neck?0:P(ST.right,.05,.84),neck?P(ST.neck,.42,.95):0);
-  surplus(sur,P(1,.56,.7),P(3,.76,.98));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
+  surplus(sur,P(1,.56,.7),P(3,.76,.98),P(2,.26,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
   obj.position.y=r0+4.5*(1-P(0,.1,.6));fly.run();flip.position.y=r0;o.frame&&o.frame()}}}
 
 {let ring,bow;const r0=.6,s=scenes.tube=round('tube',{r0,a:1.3,b:1.3,NP:15,KP:2,side:1,ST:{wrap:4,right:5,left:6},
@@ -413,7 +432,8 @@ draw=()=>{
   const i=stepAt(),c1=sh.steps[i][3],c0=sh.steps[Math.max(0,i-1)][3],ck=P(i,0,.3),c=c1.map((v,k)=>mix(c0[k],v,ck)),n=T0.length-1;
   const spin=i===n?16*P(n,.55,1):0,az=(c[0]+spin+oa)*PI/180,el=cl(c[1]+oe,4,86)*PI/180,D=c[2]*Math.max(1,1.45/(vw/vh));
   pv.set(c[3],c[4],c[5]);cam.position.set(pv.x+D*cos(el)*sin(az),pv.y+D*sin(el),pv.z+D*cos(el)*cos(az));cam.lookAt(pv);cam.updateMatrixWorld();
-  let u=0;for(const q of marks){const a=q.k===key?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];if(l.textContent!==q.text)l.textContent=q.text;l.style.opacity=a;pv.copy(q.c).project(cam);
+  edges.forEach(drawEdge);
+  let u=0;for(const q of marks){const a=q.k===key?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];if(l.textContent!==q.text)l.textContent=q.text;l.style.opacity=a;const ax=eA.copy(q.A).project(cam).x,bx=eB.copy(q.B).project(cam).x;pv.copy(q.c).project(cam);pv.x=Math.max(ax,bx);
     const lw=l.offsetWidth,x=cl((pv.x+1)/2*vw+18,8,vw-lw-8),y=cl((1-pv.y)/2*vh+((pv.x+1)/2*vw+18>x?34:-14),4,vh-36);l.style.transform=`translate(${x}px,${y}px)`}}
   for(;u<labs.length;u++)labs[u].style.opacity=0;
   R.render(S,cam)};
