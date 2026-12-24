@@ -124,9 +124,9 @@ box:{name:'Box',steps:[
 ['Fold a clean edge','Turn a finger’s width of the near edge over. This hides the cut edge, which is the part of the seam people notice.',3.5,[20,36,11.2,0,.1,.6]],
 ['Bring the plain side over','Wrap the unfolded side up and over the box. Pull it taut and tape it to the box.',4,[32,32,10,0,.5,.2]],
 ['Bring the folded side over','Lap the folded edge over the first side, pull it tight, and tape along the seam. Crease every box edge with a fingernail.',5,[32,32,8.6,0,.7,0]],
-['Push the sides in','At one end, press both side panels flat against the box. The paper above and below folds itself into neat 45° corners.',6,[62,30,6.2,1.3,.5,0]],
-['Fold down, then up','Crease the upper flap down against the box. Then bring the lower flap up over it and tape. The last edge now points to the bottom of the gift.',6.5,[66,20,6,1.3,.5,0]],
-['Repeat at the other end','Slide the paper snug first, then make the same folds: sides in, upper flap down, lower flap up, tape.',7,[-62,26,6.4,-1.3,.5,0]],
+['Push the sides in','At one end, press both side panels flat against the box. The upper flap follows them down, and its corners fold themselves to a neat 45°.',6,[62,30,6.2,1.3,.5,0]],
+['Bring the lower flap up','Crease the edges of the lower flap, then fold it up over the upper one and tape it. The last edge now points to the bottom of the gift.',5,[66,20,6,1.3,.5,0]],
+['Repeat at the other end','Slide the paper snug first, then make the same folds: sides in with the upper flap, lower flap up, tape.',7,[-62,26,6.4,-1.3,.5,0]],
 ['Turn it over','The long seam and all the tape on it are now underneath.',4,[-30,28,8,0,.8,0]],
 ['Run the ribbon around','Lay the middle of the ribbon on top and take both ends underneath. Cross them there with a quarter turn, then bring them up the other two sides.',6,[30,28,7.4,0,.7,0]],
 ['Tie the bow','Knot the ends tightly under the crossing ribbon, tie two even loops, and trim the tails at an angle.',5.5,[34,30,7.3,0,.68,0]]],
@@ -328,15 +328,16 @@ const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const labs=[...document.querySelectorAll('.lab')],scenes={},BUILD={},cap1=x=>x[0].toUpperCase()+x.slice(1);
 
 // ================= box, 32 x 22 x 10 cm
-BUILD.box=G=>{const{L,W,H,E,f}=G,N=12,HR=H+.025,XE=.4,XS=1.25,ts=cl(Math.min(L/3.2,W/2.2),.25,1.2),bs=cl(W/2.2,.25,1.2); // HR: the lapping side runs a hair higher; XE, XS: uncut surplus
+BUILD.box=G=>{const{L,W,H,E,f}=G,N=12,kz=cl(E/.6,.4,1),HR=H+.025*kz,XE=.4,XS=1.25,ts=cl(Math.min(L/3.2,W/2.2),.25,1.2),bs=cl(W/2.2,.25,1.2); // HR: the lapping side runs a hair higher; XE, XS: uncut surplus
 const root=new THREE.Group(),flip=new THREE.Group(),inner=new THREE.Group(),gift=new THREE.Group();S.add(root);root.add(gift);gift.add(flip);flip.add(inner);flip.position.y=H/2;inner.position.y=-H/2;
 const box=GIFT.box();box.scale.set(...G.size);inner.add(box);
 // grid lines sit on every crease
 const s1=W/2,seg=(a,b,o)=>{const n=Math.ceil((b-a)/.07-1e-6);for(let i=1;i<=n;i++)o.push(a+(b-a)*i/n)},segN=(a,b,n,o)=>{for(let i=1;i<=n;i++)o.push(a+(b-a)*i/n)};
-function half(h,ext,hem){const o=[0],s2=s1+h,s3=s2+W/2+ext;seg(0,s1-E,o);segN(s1-E,s1,N,o);seg(s1,s2,o);segN(s2,s2+E,N,o);seg(s2+E,s3,o);if(hem){segN(s3,s3+hem,5,o);seg(s3+hem,s3+hem+XS,o)}return{s:o,s2,s3}}
+const fr=[.1/N,...range(N,i=>(i+1)/N)],segE=(a,o,back)=>back?[...fr.slice(0,-1).reverse().map(q=>a-E*q),a].forEach(v=>o.push(v)):fr.forEach(q=>o.push(a+E*q));
+function half(h,ext,hem){const o=[0],s2=s1+h,s3=s2+W/2+ext;seg(0,s1-E,o);if(s1-E>1e-6&&o[o.length-1]<s1-E-1e-6)o.push(s1-E);segE(s1,o,true);seg(s1,s2,o);segE(s2,o);seg(s2+E,s3,o);if(hem){segN(s3,s3+hem,5,o);seg(s3+hem,s3+hem+XS,o)}return{s:o,s2,s3}}
 const neg=half(H,.1*f,0),pos=half(HR,.2*f,.2*f),zK=pos.s3+.2*f;
 const rows=[...neg.s.slice(1).reverse().map(s=>-s),...pos.s],mid=neg.s.length-1;
-const right=[];for(let i=1;i<=N;i++)right.push(L/2+E*i/N);segN(L/2+E,L/2+E+XE,5,right);
+const right=[];segE(L/2,right);segN(L/2+E,L/2+E+XE,5,right);
 const cols=[...right.slice().reverse().map(x=>-x)];for(let i=0;i<=6;i++)cols.push(-L/2+L*i/6);cols.push(...right);
 const nr=rows.length,nc=cols.length,sh0=sheet(inner,nr*nc),pts=sh0.a,idx=[],ex=[];
 const qd=(i,j)=>{const s=rows[i],a=abs(s),s2=s<0?neg.s2:pos.s2,d=abs(cols[j])-L/2;if(d<-1e-6)return 9;return a<=s1+1e-6?s1-a-d:a>=s2-1e-6?a-s2-d:9};
@@ -353,24 +354,25 @@ function roll(s0){let z=rows[0],y=0,p=rows[0],a=0;rows.forEach((s,i)=>{const n=8
   for(let q=0;q<n;q++){const e=p+(q+.5)*ds-s0;if(e>0)a+=ds/Math.max(.13,.34-.032*e);z+=cos(a)*ds;y+=sin(a)*ds}p=s;zc[i]=z;yc[i]=y})}
 // corner tuck: the 45° triangle bends as a cone about the box corner (length-preserving)
 const K=24;
-function cone(th,ph){
+function cone(th,ph,min=.012){
   const A=[sin(th),cos(th),0],B=nrm([1,cos(ph),sin(ph)]),m=[0,-sin(ph),cos(ph)];
   const curve=h=>{const c=[];for(let i=0;i<=K;i++){const u=i/K,b=h*sin(PI*u);c.push(nrm(A.map((v,k)=>v*(1-u)+B[k]*u+b*m[k])))}return c};
   const cum=c=>{const l=[0];for(let i=1;i<=K;i++)l.push(l[i-1]+hypot(...c[i].map((v,k)=>v-c[i-1][k])));return l};
   let lo=0,hi=1.5;for(let i=0;i<18;i++){const h=(lo+hi)/2;cum(curve(h))[K]<PI/4?lo=h:hi=h}
-  const c=curve(Math.max(lo,.012*th)),l=cum(c);
+  const c=curve(min?Math.max(lo*.45,min*th*(1-sin(ph))):0),l=cum(c);
   return u=>{const x=u*l[K];let i=1;while(i<K&&l[i]<x)i++;const f=(x-l[i-1])/(l[i]-l[i-1]||1);return c[i].map((v,k)=>mix(c[i-1][k],v,f))}}
-const endState=(th,pt,pb)=>{const a=pt>0?pt:-.38*sin(2*th);return{th,top:{ph:a,c:cone(th,a),k:.018*sin(pt)},bot:{ph:pb,c:cone(th,pb),k:.055*sin(pb)}}};
+// the sides pull the upper flap down with them: at exactly this angle its corners stay flat
+const endState=(th,pb)=>{const a=Math.acos(cl(cos(th)/(1+sin(th))));return{th,top:{ph:a,c:cone(th,a,0),k:0},bot:{ph:pb,c:cone(th,pb),k:.06*kz*sin(pb)}}}; // finished layers, inside out: upper flap, sides, lower flap
 function paper(ends,beta){
   for(let i=0;i<nr;i++){const s=rows[i],a=abs(s),sg=s<0?-1:1,s2=s<0?neg.s2:pos.s2;
     for(let j=0;j<nc;j++){const o=3*(i*nc+j),x=cols[j],d=abs(x)-L/2;let X=x,Y=yc[i],Z=zc[i];
       if(!ends&&beta&&x>0&&d>0){X=L/2+d*cos(beta);Y+=d*sin(beta)}
-      if(ends&&d>1e-6){const e=ends[x>0?1:0];let out;
-        if(a>s1+1e-6&&a<s2-1e-6){out=d*cos(e.th);Z-=sg*d*sin(e.th)}
-        else{const top=a>s1+1e-6,f=top?e.top:e.bot;let g=sg,q=W/2-sg*Z;if(q>W/2){g=-sg;q=W-q}const sn=sin(f.ph),cs=cos(f.ph),off=(top?Y-H:0),kk=f.k*cl(d/.1);let yin;
-          if(q>=d-1e-5){const n=off+kk;out=d*cs+n*sn;yin=d*sn-n*cs}
+      if(ends&&d>1e-6){const e=ends[x>0?1:0],wn=.034*kz*sin(e.th)**2*cl(d/.1)*(a>s1+1e-6?cl(Y/.07):0);let out;
+        if(a>s1+1e-6&&a<s2-1e-6){out=d*cos(e.th)+wn*sin(e.th);Z-=sg*(d*sin(e.th)-wn*cos(e.th))}
+        else{const top=a>s1+1e-6,f=top?e.top:e.bot;let g=sg,q=W/2-sg*Z;if(q>W/2){g=-sg;q=W-q}const sn=sin(f.ph),cs=cos(f.ph),off=(top?Y-H:0),kk=f.k;let yin;
+          if(q>=d-1e-5){const n=off+kk;out=d*cs+(off*cl(d/.1)+kk)*sn;yin=d*sn-n*cs}
           else{const u=cl(Math.atan2(Math.max(q,0),d)/(PI/4)),r=hypot(q,d),v=f.c(u),n=off+kk*u;
-            Z=g*(W/2-r*v[0]);out=r*v[1]+n*sn*u;yin=r*v[2]-n*mix(1,cs,u)}
+            Z=g*(W/2-r*v[0]+wn*(1-u)*cos(e.th));out=r*v[1]+(off*cl(d/.1)+kk*u)*sn*u+wn*(1-u)*sin(e.th);yin=r*v[2]-n*mix(1,cs,u)}
           Y=top?H-yin:yin}
         X=Math.sign(x)*(L/2+out)}
       pts[o]=X;pts[o+1]=Y;pts[o+2]=Z}}
@@ -378,8 +380,8 @@ function paper(ends,beta){
 const fly=flyers(inner);
 for(const x of[-.28,.28])fly.add(5,.84,.96,[x*L,H+.006,.1*f],bx(.42*ts,.004,.2*f),[0,1,0]);
 for(const x of[-.344,0,.344])fly.add(6,.82,.96,[x*L,H+.034,-.2*f],bx(.46*ts,.006,.24*f),[0,1,0]);const th=Math.min(.3*ts,.4*E,.9*(H-E));
-fly.add(8,.84,.97,[L/2+.066,E,0],bx(.006,th,.42*ts),[1,0,0]);fly.add(9,.88,.98,[-L/2-.066,E,0],bx(.006,th,.42*ts),[-1,0,0]);
-const hx=L/2+.085,hz=W/2+.03,yt=H+.02,yb=-.012,w0=()=>.26*bs;
+fly.add(8,.84,.97,[L/2+.06*kz+.006,E,0],bx(.006,th,.42*ts),[1,0,0]);fly.add(9,.88,.98,[-L/2-.06*kz-.006,E,0],bx(.006,th,.42*ts),[-1,0,0]);
+const hx=L/2+.06*kz+.02,hz=W/2+.03,yt=H+.02,yb=-.012,w0=()=>.26*bs;
 const ra=[1,-1].map(s=>strip(resample([[0,yt,0],[s*hx,yt,0],[s*hx,yb,0],[0,yb,0]],70),[0,0,1],w0));
 const rb=[1,-1].map(s=>strip(resample([[0,yb-.004,0],[0,yb-.004,s*hz],[0,yt+.012,s*hz],[0,yt+.012,0]],70),[1,0,0],w0));
 gift.add(...ra,...rb);const bow=makeBow(gift);bow.g.position.y=yt+.03;bow.g.rotation.y=.62;bow.g.scale.setScalar(bs);
@@ -395,8 +397,8 @@ return{root,obj:box,cam:(i,c)=>i>=7&&i<=9?[c[0],c[1],c[2]*ef,Math.sign(c[3])*(L/
   const u1=1-P(2,.1,.32),u2=1-P(2,0,.24),l1=Math.max(P(1,0,.26)*u1,P(5,0,.55)),l2=Math.max(P(1,.12,.36)*u1,P(5,.25,.8)),r1=Math.max(P(1,.28,.52)*u2,P(6,0,.55)),r2=Math.max(P(1,.36,.62)*u2,P(6,.25,.8)),test=t<T0[4];
   if(un<1)roll(mix(rows[0]+1.6,rows[nr-1],un));
   else{const w=test?Math.min(.05,.2*H):.0004;walk(neg,-1,[[s1,hp*l1,mix(.55,w,l1*l2)],[neg.s2,hp*l2,mix(.55,w,l2)]]);
-    walk(pos,1,[[s1,hp*r1,mix(.55,w,r1*r2)],[pos.s2,hp*r2,mix(.55,w,r2)],...(test?[[pos.s2+W-.05,.75*r2,.5]]:[[pos.s3,PI*hem,mix(.16,.03,hem)]])])}
-  paper(t>=T0[7]?[endState(hp*P(9,.12,.42),hp*P(9,.45,.64),hp*P(9,.66,.86)),endState(hp*P(7,.18,.88),hp*P(8,.05,.36),hp*P(8,.42,.78))]:null,hp*P(2,.36,.62)*(1-P(3,0,.16)));
+    walk(pos,1,[[s1,hp*r1,mix(.55,w,r1*r2)],[pos.s2,hp*r2,mix(.55,w,r2)],...(test?[[pos.s2+W-.05,.75*r2,.5]]:[[pos.s3,PI*hem,mix(.16,.03*kz,hem)]])])}
+  paper(t>=T0[7]?[endState(hp*P(9,.12,.52),hp*P(9,.58,.84)),endState(hp*P(7,.18,.9),hp*P(8,.14,.72))]:null,hp*P(2,.36,.62)*(1-P(3,0,.16)));
   surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.24,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
   box.visible=dr>0;box.position.y=.006+4.5*(1-dr);fly.run();
   const f=P(10,.12,.82);flip.rotation.x=PI*f;const lift=P(11,0,.12)*(1-P(11,.86,1));gift.position.y=sin(PI*f)*(.1+.75*hypot(W,H)/2)+.55*lift+.02*P(10,.8,1);
