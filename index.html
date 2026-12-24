@@ -36,6 +36,9 @@ button,select,input:not([type=range]){font:500 16px Outfit,system-ui,sans-serif;
 select{--in:14px;-webkit-appearance:none;appearance:none;padding:0 calc(var(--in) + 20px) 0 var(--in);background:linear-gradient(45deg,transparent 50%,currentColor 51%) right calc(var(--in) + 5px) center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right var(--in) center/6px 6px no-repeat}
 select option{color:#1b1440;background:#fff}
 button{cursor:pointer}
+h1{flex:1 1 0;font-size:clamp(25px,3.9vw,48px)}.lang{position:relative;order:1}#code{display:flex;align-items:center;min-height:44px;padding:0 34px 0 14px;border:2px solid var(--ink);border-radius:8px;font-weight:500;font-size:16px;background:linear-gradient(45deg,transparent 50%,currentColor 51%) right 19px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right 14px center/6px 6px no-repeat}
+#lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.lang:focus-within #code{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:859px){header{justify-content:flex-start}h1{font-size:clamp(25px,7.4vw,40px)}.lang{order:0}#pick{width:100%}}
 #play{background:var(--blue);border-color:var(--blue);color:var(--on);min-width:104px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #seek{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer;display:block}
@@ -44,7 +47,7 @@ button{cursor:pointer}
 #calc{background:var(--deep);color:#fff;padding-block:clamp(32px,5vw,60px)}
 #calc>div{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:grid;gap:4px;font-size:15px}
+label{display:grid;gap:4px;align-content:end;font-size:15px}
 option{color:#1a1442}
 #pre{position:relative;display:grid;align-content:start;justify-items:center}
 #pbox{position:relative;width:100%;height:250px}
@@ -58,7 +61,7 @@ option{color:#1a1442}
 #calc input,#calc select{border-color:#ffffffb0}
 #calc :focus-visible{outline-color:#ffc9d5}
 #out{display:grid;gap:16px;align-content:start}
-#out strong{display:block;font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:650}
+#out strong{display:block;font-size:clamp(34px,4vw,46px);line-height:1.05;font-weight:650}
 ol{list-style:none;margin:0;padding:0}
 li button{border:0;border-radius:8px;text-align:left;font-weight:500}
 li button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
@@ -83,7 +86,7 @@ li button[aria-current=step] span{display:block;font-weight:400;margin-top:3px;a
 ol{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 6px;scrollbar-width:thin}
 li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 #cap{padding:10px max(4vw,16px) 26px}
-#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button{padding:0 11px}.ctl select{--in:9px}#cap b{font-size:22px}
+#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button,.ctl select{font-size:15px}.ctl button{flex:none;padding:0 8px}.ctl select{--in:8px;flex:1 1 0;max-width:150px}#cap b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){li span{animation:none!important}}
 .nogl li span{display:block;white-space:normal}.nogl ol{display:block}
@@ -91,28 +94,28 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 dl{margin:0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 </style></head><body>
-<header><h1>How to wrap a gift</h1><div id="pick" role="group" aria-label="Gift shape"></div></header>
-<main id="view"><div class="main"><div id="stage" aria-label="3D animation of a gift being wrapped. The steps are written out below." role="img">
+<header><h1 data-t="title">How to wrap a gift</h1><div class="lang"><span id="code" aria-hidden="true">EN</span><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" role="group" data-a="shape" aria-label="Gift shape"></div></header>
+<main id="view"><div class="main"><div id="stage" data-a="stage" aria-label="3D animation of a gift being wrapped. The steps are written out below." role="img">
 <canvas id="cv"></canvas><span class="lab"></span><span class="lab"></span><span class="lab"></span>
-<button id="reset" hidden>Reset view</button>
-<p id="fail" hidden>The 3D view could not start in this browser. The written steps cover the whole method.</p></div>
+<button id="reset" data-t="reset" hidden>Reset view</button>
+<p id="fail" data-t="fail" hidden>The 3D view could not start in this browser. The written steps cover the whole method.</p></div>
 <div class="bar">
-<input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Animation position"><div id="ticks"></div>
-<div class="ctl"><button id="play">Pause</button><button id="prev">Back</button><button id="next">Next</button>
-<select id="speed" aria-label="Speed"><option value=".5">0.5× speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select></div>
+<input type="range" id="seek" min="0" max="1000" step="1" value="0" data-a="seek" aria-label="Animation position"><div id="ticks"></div>
+<div class="ctl"><button id="play">Pause</button><button id="prev" data-t="prev">Back</button><button id="next" data-t="next">Next</button>
+<select id="speed" data-a="speed" aria-label="Speed"><option value=".5" data-t="x05">0.5× speed</option><option value="1" data-t="x1" selected>1× speed</option><option value="2" data-t="x2">2× speed</option></select></div>
 </div></div>
-<ol id="ol" aria-label="Steps"></ol><div id="cap"><b></b><p></p></div></main>
+<ol id="ol" data-a="steps" aria-label="Steps"></ol><div id="cap"><b></b><p></p></div></main>
 <section id="calc"><div>
-<div><h2 id="ch"></h2><p style="margin:-10px 0 18px">For when you would rather measure than test by eye.</p>
+<div><h2 id="ch"></h2><p data-t="by" style="margin:-10px 0 18px">For when you would rather measure than test by eye.</p>
 <form id="f"></form></div>
 <div id="pre"><div id="pbox"><canvas id="pcv" aria-hidden="true"></canvas><span class="dl"></span><span class="dl"></span><span class="dl"></span></div><button id="use" type="button"></button></div>
-<div id="out" aria-live="polite"><div>Paper to cut<strong id="o1"></strong><span id="o2"></span></div><div>Ribbon, including the bow<strong id="o3"></strong></div></div>
+<div id="out" aria-live="polite"><div><span data-t="cut">Paper to cut</span><strong id="o1"></strong><span id="o2"></span></div><div><span data-t="rib">Ribbon, including the bow</span><strong id="o3"></strong></div></div>
 </div></section>
-<section id="tips"><div><h2>What usually goes wrong</h2><dl>
-<div><dt>Bulky, lumpy ends</dt><dd>Too much paper past the ends. Trim the surplus after the test wrap, don't fold it in.</dd></div>
-<div><dt>Loose, wrinkled sides</dt><dd>Pull each side taut before you tape it, then run a fingernail along each edge to set the crease.</dd></div>
-<div><dt>Torn corners</dt><dd>Usually thin paper pulled over a sharp edge. Heavier paper creases more cleanly and forgives a second try.</dd></div>
-<div><dt>Soft or odd shapes</dt><dd>These methods need something rigid to pull against. Put soft or awkward gifts in a box first, or use a bag.</dd></div>
+<section id="tips"><div><h2 data-t="wrong">What usually goes wrong</h2><dl>
+<div><dt data-t="q1">Bulky, lumpy ends</dt><dd data-t="a1">Too much paper past the ends. Trim the surplus after the test wrap, don't fold it in.</dd></div>
+<div><dt data-t="q2">Loose, wrinkled sides</dt><dd data-t="a2">Pull each side taut before you tape it, then run a fingernail along each edge to set the crease.</dd></div>
+<div><dt data-t="q3">Torn corners</dt><dd data-t="a3">Usually thin paper pulled over a sharp edge. Heavier paper creases more cleanly and forgives a second try.</dd></div>
+<div><dt data-t="q4">Soft or odd shapes</dt><dd data-t="a4">These methods need something rigid to pull against. Put soft or awkward gifts in a box first, or use a bag.</dd></div>
 </dl></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
@@ -121,8 +124,8 @@ const $=i=>document.getElementById(i);
 const SHAPES={
 box:{name:'Box',steps:[
 ['Put the box on the paper','Lay it face down on the uncut paper, pattern side down. Slide it until the far edge of the paper can reach just past the middle of the box.',5.5,[28,44,17,.2,0,.9]],
-['Test the wrap','Bring the far side up over the box, then the near side over it. Stop three fingers past the first edge and pinch the paper there. The dashed line is the first edge underneath, and the red part is surplus.',8,[36,36,12,0,.5,.3]],
-['Test one end','Lay the paper back down and fold it up against one end. It should cover about three quarters of the end. Pinch it there too.',6.5,[58,28,10.5,.8,.4,.3]],
+['Test the wrap','Bring the far side up over the box, then the near side over it. Stop {f} past the first edge and pinch the paper there. The dashed line is the first edge underneath, and the red part is surplus.',8,[36,36,12,0,.5,.3]],
+['Test one end','Lay the paper back down and fold it up against one end. It should cover about {p} of the end. Pinch it there too.',6.5,[58,28,10.5,.8,.4,.3]],
 ['Cut off the surplus','Cut along your pinch marks. For a straight line without a ruler, fold the paper at the mark and cut along the crease. Cut the other end to match.',6,[28,48,17,.2,0,.8]],
 ['Fold a clean edge','Turn a finger’s width of the near edge over. This hides the cut edge, which is the part of the seam people notice.',3.5,[20,36,11.2,0,.1,.6]],
 ['Bring the plain side over','Wrap the unfolded side up and over the box. Pull it taut and tape it to the box.',4,[32,32,10,0,.5,.2]],
@@ -134,20 +137,20 @@ box:{name:'Box',steps:[
 ['Run the ribbon around','Lay the middle of the ribbon on top and take both ends underneath. Cross them there with a quarter turn, then bring them up the other two sides.',6,[30,28,7.4,0,.7,0]],
 ['Tie the bow','Knot the ends tightly under the crossing ribbon, tie two even loops, and snip a V into each tail.',5.5,[34,30,7.3,0,.68,0]]],
  fields:[['Longest side',32],['Middle side',22],['Shortest side',10]],
- cut(d,c){const[L,W,H]=[...d].sort((a,b)=>b-a),E=Math.min(.75*H,Math.max(W/2,H/2+(c?1:.4)));return[[2*(W+H)+Math.min(c?5:2,.55*W),L+2*E],`Around the box × along it. Leave ${n1(E)} past each end.`,2*L+2*W+4*H+(c?60:24)]}},
+ cut(d,c){const[L,W,H]=[...d].sort((a,b)=>b-a),E=Math.min(.75*H,Math.max(W/2,H/2+(c?1:.4)));return[[2*(W+H)+Math.min(c?5:2,.55*W),L+2*E],{a:n1(E)},2*L+2*W+4*H+(c?60:24)]}},
 ball:{name:'Ball',steps:[
 ['Put the ball on the paper','Set it in the middle of the uncut paper, pattern side down. If it rolls, put a small bowl under the paper to hold it.',5.5,[25,42,17,.2,0,.2]],
-['Test one side','Lift one edge up and over the ball. It should pass the top by a hand’s width. The red part is surplus, so pinch the paper there.',6.5,[48,30,14.5,0,.6,0]],
+['Test one side','Lift one edge up and over the ball. It should pass the top by {h}. The red part is surplus, so pinch the paper there.',6.5,[48,30,14.5,0,.6,0]],
 ['Test the next side','Lay it down and do the same from the side next to it. Once you have seen the distance twice, you can judge the rest by eye.',6.5,[-25,30,14.5,0,.6,0]],
 ['Cut a rough circle','Join the marks into a circle around the ball. It doesn’t need to be neat, because the edge ends up in the ruffle.',6.5,[25,50,16.5,.1,0,.1]],
 ['Gather the paper up','Lift the paper all around at once. Work around the ball and let the extra paper fall into small, even pleats.',6.5,[25,26,12,0,1,0]],
 ['Squeeze and tie','Pinch the paper tight just above the ball, smooth the pleats downward, and tie the ribbon around the neck.',5,[25,20,8.4,0,1.35,0]],
 ['Add the bow','Tie two loops at the front, then open out the ruffle with your fingers.',5,[20,20,7.8,0,1.4,0]]],
  fields:[['Width of the ball',15]],
- cut([D],c){const v=Math.PI*D+2*Math.max(c?10:4,.25*D);return[[v,v],'A square this size. Round off the corners for an even ruffle.',c?80:32]}},
+ cut([D],c){const v=Math.PI*D+2*Math.max(c?10:4,.25*D);return[[v,v],{},c?80:32]}},
 tube:{name:'Tube',steps:[
 ['Put the tube on the paper','Lay it on its side on the uncut paper, pattern side down, with paper to spare past both ends.',5.5,[28,44,14,.2,0,.5]],
-['Test the wrap','Bring the paper up around it from both sides until one edge overlaps the other by three fingers. The dashed line is the edge underneath, and the red part is surplus.',7,[34,64,10.5,0,.5,0]],
+['Test the wrap','Bring the paper up around it from both sides until one edge overlaps the other by {f}. The dashed line is the edge underneath, and the red part is surplus.',7,[34,64,10.5,0,.5,0]],
 ['Test one end','Lay the paper back down and fold it up against one end. It should stop just short of the centre of the circle.',6,[60,26,9.5,.8,.4,.2]],
 ['Cut off the surplus','Cut along your marks. Any paper that reaches past the centre will only make a lump, so cut the other end to match.',6,[28,48,13.5,.2,0,.4]],
 ['Wrap and tape','Tape one edge to the tube, pull the other tight around it, and tape along the seam.',6,[36,32,9,0,.6,0]],
@@ -155,19 +158,220 @@ tube:{name:'Tube',steps:[
 ['Pleat the other end','Do the same again, then cover the meeting point at each end with a sticker or a circle of paper.',7,[-66,16,5.4,-1.2,.6,0]],
 ['Finish with a ribbon','Wrap the ribbon once around the middle and tie a bow on the side opposite the seam.',6.5,[32,28,7,0,.75,0]]],
  fields:[['Length',26],['Width across the end',12]],
- cut([L,D],c){return[[Math.PI*D+Math.min(c?5:2,.94*D),L+.92*D],`Around the tube × along it. Leave ${n1(.46*D)} past each end.`,Math.PI*D+(c?60:24)]}},
+ cut([L,D],c){return[[Math.PI*D+Math.min(c?5:2,.94*D),L+.92*D],{a:n1(.46*D)},Math.PI*D+(c?60:24)]}},
 bottle:{name:'Bottle',steps:[
 ['Lay the bottle on the paper','Put it on its side on the uncut paper, pattern side down, with a little paper past the base and more past the neck.',5.5,[28,44,15.5,.6,0,.4]],
-['Test the wrap','Bring the paper up around the widest part until one edge overlaps the other by three fingers. The dashed line is the edge underneath, and the red part is surplus.',7,[30,68,12,.5,.4,0]],
-['Test both ends','Fold the paper up at the base: it should stop just short of the centre. At the neck, leave a hand’s width past the mouth.',7,[-36,36,13,.5,.3,.2]],
+['Test the wrap','Bring the paper up around the widest part until one edge overlaps the other by {f}. The dashed line is the edge underneath, and the red part is surplus.',7,[30,68,12,.5,.4,0]],
+['Test both ends','Fold the paper up at the base: it should stop just short of the centre. At the neck, leave {h} past the mouth.',7,[-36,36,13,.5,.3,.2]],
 ['Cut off the surplus','Cut along your marks. If you are unsure, leave more at the neck and less at the base.',6,[28,48,15,.6,0,.3]],
 ['Wrap and tape','Tape one edge to the bottle, pull the other tight around it, and tape along the seam.',6,[32,32,10.5,.5,.4,0]],
 ['Pleat the base','Fold the paper in toward the centre, one small pleat over the last, and cover the middle with a sticker.',7.5,[-62,18,5.4,-1,.42,0]],
 ['Stand it up and gather the neck','Squeeze the paper in around the neck with both hands, letting it fall into even pleats.',7,[22,14,11.5,0,1.9,0]],
 ['Tie the bow','Tie the ribbon tightly around the neck, add a bow, and fan out the paper above it.',6,[18,12,10.3,0,1.95,0]]],
  fields:[['Height',30],['Width at the widest',8.4]],
- cut([H,D],c){return[[Math.PI*D+Math.min(c?5:2,.94*D),H+.46*D+(c?10:4)],`Around the bottle × along it. Leave ${n1(.46*D)} past the base and ${c?10:4} past the mouth.`,c?70:28]}}};
-const n1=v=>String(Math.round(v*10)/10);
+ cut([H,D],c){return[[Math.PI*D+Math.min(c?5:2,.94*D),H+.46*D+(c?10:4)],{a:n1(.46*D),b:c?10:4},c?70:28]}}};
+// ---- languages. English step texts live in SHAPES above; every other language lists its own.
+// {f} fingers of overlap, {p} how far up the end, {h} hand widths: worded for the gift's size. f, p, h run from most to least.
+const LANG={
+en:{label:'English',title:'How to wrap a gift',ui:{lang:'Language',shape:'Gift shape',stage:'3D animation of a gift being wrapped. The steps are written out below.',reset:'Reset view',fail:'The 3D view could not start in this browser. The written steps cover the whole method.',seek:'Animation position',prev:'Back',next:'Next',speed:'Speed',x05:'0.5× speed',x1:'1× speed',x2:'2× speed',steps:'Steps',by:'For when you would rather measure than test by eye.',cut:'Paper to cut',rib:'Ribbon, including the bow',wrong:'What usually goes wrong',
+ q1:'Bulky, lumpy ends',a1:'Too much paper past the ends. Trim the surplus after the test wrap, don’t fold it in.',q2:'Loose, wrinkled sides',a2:'Pull each side taut before you tape it, then run a fingernail along each edge to set the crease.',q3:'Torn corners',a3:'Usually thin paper pulled over a sharp edge. Heavier paper creases more cleanly and forgives a second try.',q4:'Soft or odd shapes',a4:'These methods need something rigid to pull against. Put soft or awkward gifts in a box first, or use a bag.'},
+ play:'Play',pause:'Pause',replay:'Replay',units:'Units',inches:'inches',iu:'in',dot:'.',fill:'Fill in every size.',
+ f:['three fingers','two fingers','one finger'],p:['three quarters','two thirds','half'],h:['a hand’s width','two hands’ width'],
+ mf:['Overlap: three fingers','Overlap: two fingers','Overlap: one finger'],mp:['Three quarters of the way up','Two thirds of the way up','Half of the way up'],mh:['One hand past the top','Two hands past the top'],mc:'Just short of the centre',mm:'One hand past the mouth',
+ box:{head:'Paper size for your box',use:'Wrap this box',note:'Around the box × along it. Leave {a} past each end.'},
+ ball:{head:'Paper size for your ball',use:'Wrap this ball',note:'A square this size. Round off the corners for an even ruffle.'},
+ tube:{head:'Paper size for your tube',use:'Wrap this tube',note:'Around the tube × along it. Leave {a} past each end.'},
+ bottle:{head:'Paper size for your bottle',use:'Wrap this bottle',note:'Around the bottle × along it. Leave {a} past the base and {b} past the mouth.'}},
+pl:{label:'Polski',title:'Jak zapakować prezent',ui:{lang:'Język',shape:'Kształt prezentu',stage:'Animacja 3D pokazująca pakowanie prezentu. Kroki są opisane poniżej.',reset:'Resetuj widok',fail:'Nie udało się uruchomić widoku 3D w tej przeglądarce. Opisane kroki obejmują całą metodę.',seek:'Pozycja animacji',prev:'Wstecz',next:'Dalej',speed:'Tempo',x05:'Tempo 0,5×',x1:'Tempo 1×',x2:'Tempo 2×',steps:'Kroki',by:'Jeśli wolisz mierzyć, zamiast przymierzać na oko.',cut:'Papier do przycięcia',rib:'Wstążka razem z kokardą',wrong:'Co najczęściej się nie udaje',
+ q1:'Grube, nierówne końce',a1:'Za dużo papieru na końcach. Po przymiarce odetnij nadmiar, zamiast wciskać go do środka.',q2:'Luźne, pomarszczone boki',a2:'Naciągnij papier, zanim go przykleisz, a potem przejedź paznokciem po każdej krawędzi.',q3:'Rozdarte rogi',a3:'Zwykle to cienki papier naciągnięty na ostrą krawędź. Grubszy zagina się równiej i zniesie drugą próbę.',q4:'Miękkie lub nietypowe kształty',a4:'Te metody wymagają czegoś sztywnego. Miękki lub nieporęczny prezent włóż najpierw do pudełka albo użyj torebki.'},
+ play:'Odtwórz',pause:'Pauza',replay:'Powtórz',units:'Jednostki',inches:'cale',iu:'″',dot:',',fill:'Uzupełnij wszystkie wymiary.',
+ f:['trzech palców','dwóch palców','jednego palca'],p:['trzech czwartych','dwóch trzecich','połowy'],h:['jednej dłoni','dwóch dłoni'],
+ mf:['Zakładka: trzy palce','Zakładka: dwa palce','Zakładka: jeden palec'],mp:['Trzy czwarte wysokości','Dwie trzecie wysokości','Połowa wysokości'],mh:['Jedna dłoń za szczyt','Dwie dłonie za szczyt'],mc:'Tuż przed środkiem',mm:'Jedna dłoń za szyjkę',
+ box:{name:'Pudełko',head:'Rozmiar papieru na pudełko',use:'Zapakuj to pudełko',fields:['Najdłuższy bok','Średni bok','Najkrótszy bok'],note:'Wokół pudełka × wzdłuż. Zostaw {a} zapasu na każdym końcu.',steps:[
+['Połóż pudełko na papierze','Połóż je wierzchem do dołu na nieprzyciętym papierze, ułożonym wzorem do spodu. Przesuń je tak, żeby dalszy brzeg papieru mógł sięgnąć tuż za środek pudełka.'],
+['Przymierz papier dookoła','Zawiń na pudełko dalszy brzeg papieru, a potem bliższy. Przeciągnij go poza pierwszą krawędź na szerokość {f} i ściśnij tam papier, żeby zaznaczyć miejsce. Przerywana linia to pierwsza krawędź pod spodem, a czerwona część to nadmiar.'],
+['Przymierz jeden koniec','Rozłóż papier z powrotem i unieś go przy jednym końcu pudełka. Powinien sięgać do około {p} jego wysokości. Tu też ściśnij papier, żeby zaznaczyć miejsce.'],
+['Odetnij nadmiar','Tnij wzdłuż zaznaczonych miejsc. Żeby uzyskać prostą linię bez linijki, zagnij papier w tym miejscu i tnij po zagięciu. Drugi koniec przytnij tak samo.'],
+['Zagnij równy brzeg','Zawiń bliższy brzeg na szerokość palca. Ukryje to linię cięcia, czyli najbardziej widoczną część łączenia.'],
+['Nałóż gładki brzeg','Owiń pudełko od strony bez zagięcia. Naciągnij papier i przyklej go do pudełka.'],
+['Nałóż zagięty brzeg','Nałóż zagięty brzeg na pierwszy, mocno naciągnij i sklej wzdłuż łączenia. Przejedź paznokciem po każdej krawędzi pudełka.'],
+['Wciśnij boki do środka','Na jednym końcu dociśnij oba boki papieru płasko do pudełka. Papier u góry i na dole sam ułoży się w równe zagięcia pod kątem 45°.'],
+['Zagnij w dół, potem w górę','Zagnij górną klapkę w dół i dociśnij ją do pudełka. Potem nałóż na nią dolną klapkę i przyklej. Ostatnia krawędź jest teraz zwrócona ku spodowi prezentu.'],
+['Powtórz na drugim końcu','Najpierw dosuń papier, żeby dobrze przylegał, a potem złóż go tak samo: boki do środka, górna klapka w dół, dolna w górę, taśma.'],
+['Odwróć prezent','Długie łączenie i cała taśma na nim są teraz pod spodem.'],
+['Owiń wstążką','Połóż środek wstążki na wierzchu i przełóż oba końce pod spód. Skrzyżuj je tam, skręcając o ćwierć obrotu, i poprowadź w górę po dwóch pozostałych bokach.'],
+['Zawiąż kokardę','Zwiąż końce mocno pod krzyżującą się wstążką, zrób dwie równe pętle i wytnij V na każdym końcu.']]},
+ ball:{name:'Piłka',head:'Rozmiar papieru na piłkę',use:'Zapakuj tę piłkę',fields:['Średnica piłki'],note:'Kwadrat o tym rozmiarze. Zaokrąglij rogi, żeby falbanka była równa.',steps:[
+['Połóż piłkę na papierze','Umieść ją na środku nieprzyciętego papieru, ułożonego wzorem do spodu. Jeśli się toczy, podłóż pod papier małą miskę.'],
+['Przymierz jedną stronę','Unieś jeden brzeg i przełóż go nad piłką. Powinien sięgać za jej szczyt na szerokość {h}. Czerwona część to nadmiar, więc ściśnij tam papier, żeby zaznaczyć miejsce.'],
+['Przymierz sąsiednią stronę','Odłóż papier i zrób to samo od strony obok. Po dwóch przymiarkach resztę ocenisz już na oko.'],
+['Wytnij koło, może być nierówne','Połącz zaznaczone miejsca w koło wokół piłki. Nie musi być idealne, bo brzeg i tak trafi do falbanki.'],
+['Zbierz papier do góry','Unieś papier równocześnie z każdej strony. Idź dookoła piłki i układaj nadmiar w małe, równe zakładki.'],
+['Ściśnij i zwiąż','Ściśnij papier tuż nad piłką, wygładź zakładki ku dołowi i zawiąż wstążkę wokół zwężenia.'],
+['Dodaj kokardę','Zawiąż z przodu dwie pętle, a potem rozchyl falbankę palcami.']]},
+ tube:{name:'Tuba',head:'Rozmiar papieru na tubę',use:'Zapakuj tę tubę',fields:['Długość','Średnica'],note:'Wokół tuby × wzdłuż. Zostaw {a} zapasu na każdym końcu.',steps:[
+['Połóż tubę na papierze','Połóż ją na boku na nieprzyciętym papierze, ułożonym wzorem do spodu, z zapasem na obu końcach.'],
+['Przymierz papier dookoła','Unieś papier z obu stron, aż jeden brzeg zajdzie na drugi na szerokość {f}. Przerywana linia to krawędź pod spodem, a czerwona część to nadmiar.'],
+['Przymierz jeden koniec','Rozłóż papier z powrotem i unieś go przy jednym końcu. Powinien kończyć się tuż przed środkiem koła.'],
+['Odetnij nadmiar','Tnij wzdłuż zaznaczonych miejsc. Papier sięgający za środek utworzy tylko zgrubienie, więc drugi koniec przytnij tak samo.'],
+['Owiń i sklej','Przyklej jeden brzeg do tuby, mocno owiń ją drugim i sklej wzdłuż łączenia.'],
+['Ułóż zakładki na końcu','Dociśnij trochę papieru w stronę środka, a potem nałóż na to kolejny fragment. Idź dookoła cały czas w tę samą stronę.'],
+['Ułóż zakładki po drugiej stronie','Zrób to samo, a potem na każdym końcu zakryj środek naklejką lub kółkiem z papieru.'],
+['Dodaj wstążkę','Owiń wstążkę raz wokół środka i zawiąż kokardę po stronie przeciwnej do łączenia.']]},
+ bottle:{name:'Butelka',head:'Rozmiar papieru na butelkę',use:'Zapakuj tę butelkę',fields:['Wysokość','Największa średnica'],note:'Wokół butelki × wzdłuż. Zostaw {a} zapasu za dnem i {b} za szyjką.',steps:[
+['Połóż butelkę na papierze','Połóż ją na boku na nieprzyciętym papierze, ułożonym wzorem do spodu. Zostaw trochę papieru za dnem i więcej za szyjką.'],
+['Przymierz papier dookoła','Owiń papierem najszersze miejsce, aż jeden brzeg zajdzie na drugi na szerokość {f}. Przerywana linia to krawędź pod spodem, a czerwona część to nadmiar.'],
+['Przymierz oba końce','Unieś papier przy dnie: powinien kończyć się tuż przed środkiem. Za szyjką zostaw zapas na szerokość {h}.'],
+['Odetnij nadmiar','Tnij wzdłuż zaznaczonych miejsc. Jeśli się wahasz, zostaw więcej przy szyjce, a mniej przy dnie.'],
+['Owiń i sklej','Przyklej jeden brzeg do butelki, mocno owiń ją drugim i sklej wzdłuż łączenia.'],
+['Ułóż zakładki na dnie','Składaj papier ku środkowi, jedna mała zakładka na drugą, i zakryj środek naklejką.'],
+['Postaw ją i zbierz papier przy szyjce','Ściśnij papier wokół szyjki obiema rękami, żeby ułożył się w równe zakładki.'],
+['Zawiąż kokardę','Zawiąż wstążkę mocno wokół szyjki, dodaj kokardę i rozchyl papier nad nią.']]}},
+de:{label:'Deutsch',title:'Geschenke einpacken',ui:{lang:'Sprache',shape:'Form des Geschenks',stage:'3D-Animation, in der ein Geschenk eingepackt wird. Die Schritte stehen darunter.',reset:'Ansicht zurücksetzen',fail:'Die 3D-Ansicht konnte in diesem Browser nicht starten. Die Schritte beschreiben die ganze Methode.',seek:'Position in der Animation',prev:'Zurück',next:'Weiter',speed:'Tempo',x05:'Tempo 0,5×',x1:'Tempo 1×',x2:'Tempo 2×',steps:'Schritte',by:'Falls du lieber misst, statt nach Augenmaß zu arbeiten.',cut:'Papier zuschneiden',rib:'Band, inklusive Schleife',wrong:'Was oft schiefgeht',
+ q1:'Dicke, klumpige Enden',a1:'Zu viel Papier an den Enden. Schneide den Überschuss nach dem Probewickeln ab, statt ihn einzufalten.',q2:'Lockere, faltige Seiten',a2:'Zieh das Papier straff, bevor du es festklebst, und fahr dann jede Kante mit dem Fingernagel nach.',q3:'Eingerissene Ecken',a3:'Meist dünnes Papier über einer scharfen Kante. Dickeres Papier lässt sich sauberer falten und verzeiht einen zweiten Versuch.',q4:'Weiche oder ungewöhnliche Formen',a4:'Diese Methoden brauchen etwas Festes. Leg weiche oder sperrige Geschenke zuerst in eine Schachtel oder nimm eine Tüte.'},
+ play:'Abspielen',pause:'Pause',replay:'Nochmal',units:'Einheit',inches:'Zoll',iu:'″',dot:',',fill:'Bitte alle Maße eingeben.',
+ f:['drei Finger','zwei Finger','einen Finger'],p:['drei Viertel','zwei Drittel','die Hälfte'],h:['eine Handbreit','zwei Handbreit'],
+ mf:['Überlappung: drei Finger','Überlappung: zwei Finger','Überlappung: ein Finger'],mp:['Drei Viertel der Höhe','Zwei Drittel der Höhe','Die Hälfte der Höhe'],mh:['Eine Hand über die Spitze','Zwei Hände über die Spitze'],mc:'Kurz vor der Mitte',mm:'Eine Hand über die Öffnung',
+ box:{name:'Schachtel',head:'Papiergröße für deine Schachtel',use:'Schachtel einpacken',fields:['Längste Seite','Mittlere Seite','Kürzeste Seite'],note:'Um die Schachtel × der Länge nach. Lass an jedem Ende {a} überstehen.',steps:[
+['Schachtel aufs Papier legen','Leg sie mit der Oberseite nach unten auf das unbeschnittene Papier, dessen Muster nach unten zeigt. Schieb sie so hin, dass die hintere Papierkante knapp über die Mitte der Schachtel reicht.'],
+['Probeweise umwickeln','Schlag erst die hintere Papierseite über die Schachtel, dann die vordere. Geh {f} breit über die erste Kante hinaus und kneif das Papier dort als Markierung. Die gestrichelte Linie ist die erste Kante darunter, der rote Teil ist Überschuss.'],
+['Ein Ende testen','Leg das Papier wieder flach hin und klapp es an einem Ende hoch. Es sollte etwa {p} der Höhe bedecken. Markier auch diese Stelle durch Kneifen.'],
+['Überschuss abschneiden','Schneide an den Markierungen entlang. Für eine gerade Linie ohne Lineal faltest du das Papier an der Markierung und schneidest am Falz entlang. Schneide das andere Ende genauso zu.'],
+['Saubere Kante falten','Schlag die vordere Kante einen Finger breit um. So verschwindet die Schnittkante, die an der Naht am meisten auffällt.'],
+['Glatte Seite umschlagen','Schlag die ungefaltete Seite über die Schachtel. Zieh sie straff und kleb sie an der Schachtel fest.'],
+['Gefaltete Seite umschlagen','Leg die gefaltete Kante über die erste Seite, zieh sie fest und kleb die Naht zu. Fahr jede Kante der Schachtel mit dem Fingernagel nach.'],
+['Seiten eindrücken','Drück an einem Ende beide Seitenteile flach an die Schachtel. Das Papier oben und unten faltet sich dabei von selbst zu sauberen 45°-Ecken.'],
+['Erst nach unten, dann nach oben','Falte die obere Lasche nach unten an die Schachtel. Klapp dann die untere Lasche darüber und kleb sie fest. Die letzte Kante zeigt jetzt zur Unterseite des Geschenks.'],
+['Am anderen Ende wiederholen','Schieb das Papier erst eng an und falte dann genauso: Seiten hinein, obere Lasche nach unten, untere nach oben, festkleben.'],
+['Umdrehen','Die lange Naht mit dem ganzen Klebeband liegt jetzt unten.'],
+['Band herumlegen','Leg die Mitte des Bandes oben auf und führ beide Enden nach unten. Kreuze sie dort mit einer Vierteldrehung und führ sie an den anderen beiden Seiten wieder hoch.'],
+['Schleife binden','Verknote die Enden fest unter dem gekreuzten Band, binde zwei gleich große Schlaufen und schneide in jedes Ende ein V.']]},
+ ball:{name:'Ball',head:'Papiergröße für deinen Ball',use:'Ball einpacken',fields:['Durchmesser des Balls'],note:'Ein Quadrat in dieser Größe. Runde die Ecken ab, damit die Rüsche gleichmäßig wird.',steps:[
+['Ball aufs Papier legen','Leg ihn in die Mitte des unbeschnittenen Papiers, dessen Muster nach unten zeigt. Wenn er wegrollt, stell eine kleine Schüssel unter das Papier.'],
+['Eine Seite testen','Führ eine Papierkante über den Ball. Sie sollte {h} über die Spitze hinausreichen. Der rote Teil ist Überschuss, also kneif das Papier dort als Markierung.'],
+['Die nächste Seite testen','Leg das Papier wieder hin und mach dasselbe von der Seite daneben. Nach zwei Versuchen klappt der Rest nach Augenmaß.'],
+['Grob einen Kreis schneiden','Verbinde die Markierungen zu einem Kreis um den Ball. Er muss nicht perfekt sein, denn die Kante verschwindet in der Rüsche.'],
+['Papier hochraffen','Heb das Papier ringsum gleichzeitig an. Arbeite dich um den Ball herum und leg das überschüssige Papier in kleine, gleichmäßige Falten.'],
+['Zusammendrücken und binden','Drück das Papier direkt über dem Ball fest zusammen, streich die Falten nach unten glatt und binde das Band um den Hals.'],
+['Schleife hinzufügen','Binde vorne zwei Schlaufen und zupf dann die Rüsche mit den Fingern auf.']]},
+ tube:{name:'Rolle',head:'Papiergröße für deine Rolle',use:'Rolle einpacken',fields:['Länge','Durchmesser'],note:'Um die Rolle × der Länge nach. Lass an jedem Ende {a} überstehen.',steps:[
+['Rolle aufs Papier legen','Leg sie quer auf das unbeschnittene Papier, dessen Muster nach unten zeigt. An beiden Enden sollte Papier überstehen.'],
+['Probeweise umwickeln','Führ das Papier von beiden Seiten hoch, bis eine Kante die andere {f} breit überlappt. Die gestrichelte Linie ist die Kante darunter, der rote Teil ist Überschuss.'],
+['Ein Ende testen','Leg das Papier wieder flach hin und klapp es an einem Ende hoch. Es sollte kurz vor der Kreismitte enden.'],
+['Überschuss abschneiden','Schneide an den Markierungen entlang. Papier, das über die Mitte hinausreicht, wird nur zum Klumpen. Schneide das andere Ende genauso zu.'],
+['Einwickeln und kleben','Kleb eine Kante an der Rolle fest, zieh die andere straff herum und kleb die Naht zu.'],
+['Erstes Ende falten','Drück etwas Papier zur Mitte und falte das nächste Stück darüber. Arbeite dich immer in derselben Richtung herum.'],
+['Anderes Ende falten','Mach dasselbe noch einmal und verdeck dann an jedem Ende die Mitte mit einem Aufkleber oder einem Papierkreis.'],
+['Mit einem Band abschließen','Leg das Band einmal um die Mitte und binde auf der Seite gegenüber der Naht eine Schleife.']]},
+ bottle:{name:'Flasche',head:'Papiergröße für deine Flasche',use:'Flasche einpacken',fields:['Höhe','Größter Durchmesser'],note:'Um die Flasche × der Länge nach. Lass am Boden {a} und an der Öffnung {b} überstehen.',steps:[
+['Flasche aufs Papier legen','Leg sie auf die Seite auf das unbeschnittene Papier, dessen Muster nach unten zeigt. Am Boden steht etwas Papier über, am Hals mehr.'],
+['Probeweise umwickeln','Führ das Papier an der breitesten Stelle herum, bis eine Kante die andere {f} breit überlappt. Die gestrichelte Linie ist die Kante darunter, der rote Teil ist Überschuss.'],
+['Beide Enden testen','Klapp das Papier am Boden hoch: Es sollte kurz vor der Mitte enden. Am Hals lässt du {h} über die Öffnung hinaus stehen.'],
+['Überschuss abschneiden','Schneide an den Markierungen entlang. Im Zweifel lässt du am Hals mehr und am Boden weniger stehen.'],
+['Einwickeln und kleben','Kleb eine Kante an der Flasche fest, zieh die andere straff herum und kleb die Naht zu.'],
+['Boden falten','Falte das Papier zur Mitte, eine kleine Falte über die andere, und verdeck die Mitte mit einem Aufkleber.'],
+['Aufstellen und am Hals raffen','Drück das Papier mit beiden Händen um den Hals zusammen, sodass es gleichmäßige Falten wirft.'],
+['Schleife binden','Binde das Band fest um den Hals, füg eine Schleife hinzu und fächere das Papier darüber auf.']]}},
+es:{label:'Español',title:'Cómo envolver un regalo',ui:{lang:'Idioma',shape:'Forma del regalo',stage:'Animación 3D de un regalo que se envuelve. Los pasos están escritos debajo.',reset:'Restablecer vista',fail:'La vista 3D no ha podido iniciarse en este navegador. Los pasos escritos explican todo el método.',seek:'Posición de la animación',prev:'Atrás',next:'Siguiente',speed:'Velocidad',x05:'Vel. 0,5×',x1:'Vel. 1×',x2:'Vel. 2×',steps:'Pasos',by:'Por si prefieres medir en lugar de calcular a ojo.',cut:'Papel que cortar',rib:'Cinta, lazo incluido',wrong:'Lo que suele salir mal',
+ q1:'Extremos gruesos y abultados',a1:'Sobra papel en los extremos. Recorta el sobrante después de la prueba, no lo dobles hacia dentro.',q2:'Lados flojos y arrugados',a2:'Tensa cada lado antes de pegarlo y luego pasa la uña por cada borde para marcar el pliegue.',q3:'Esquinas rotas',a3:'Suele pasar con papel fino sobre un borde afilado. El papel más grueso se dobla mejor y permite un segundo intento.',q4:'Formas blandas o raras',a4:'Estos métodos necesitan algo rígido. Mete antes los regalos blandos o difíciles en una caja, o usa una bolsa.'},
+ play:'Ver',pause:'Pausa',replay:'Repetir',units:'Unidades',inches:'pulgadas',iu:'″',dot:',',fill:'Rellena todas las medidas.',
+ f:['tres dedos','dos dedos','un dedo'],p:['tres cuartos','dos tercios','la mitad'],h:['un palmo','dos palmos'],
+ mf:['Solape: tres dedos','Solape: dos dedos','Solape: un dedo'],mp:['Tres cuartos de la altura','Dos tercios de la altura','La mitad de la altura'],mh:['Una mano más allá de la cima','Dos manos más allá de la cima'],mc:'Justo antes del centro',mm:'Una mano más allá de la boca',
+ box:{name:'Caja',head:'Tamaño del papel para tu caja',use:'Envolver esta caja',fields:['Lado más largo','Lado mediano','Lado más corto'],note:'Alrededor de la caja × a lo largo. Deja {a} de más en cada extremo.',steps:[
+['Pon la caja sobre el papel','Colócala boca abajo sobre el papel sin cortar, con el dibujo hacia abajo. Muévela hasta que el borde lejano del papel pueda pasar un poco del centro de la caja.'],
+['Prueba el contorno','Lleva el lado lejano del papel sobre la caja y después el cercano. Pasa {f} del primer borde y pellizca ahí el papel para marcarlo. La línea discontinua es el primer borde, que queda debajo, y la parte roja es lo que sobra.'],
+['Prueba un extremo','Vuelve a extender el papel y súbelo contra un extremo. Debería cubrir más o menos {p} de la altura. Pellízcalo ahí también.'],
+['Corta lo que sobra','Corta por las marcas. Para una línea recta sin regla, dobla el papel por la marca y corta por el pliegue. Corta el otro extremo igual.'],
+['Dobla un borde limpio','Dobla el borde cercano un dedo de ancho. Así se esconde el corte, que es la parte de la unión que más se ve.'],
+['Pasa el lado sin doblar','Lleva el lado sin doblar por encima de la caja. Ténsalo y pégalo a la caja.'],
+['Pasa el lado doblado','Pon el borde doblado sobre el primer lado, ténsalo bien y pega a lo largo de la unión. Marca cada arista de la caja con la uña.'],
+['Mete los lados','En un extremo, aplasta los dos laterales contra la caja. El papel de arriba y de abajo se dobla solo en esquinas limpias de 45°.'],
+['Dobla abajo y luego arriba','Dobla la solapa de arriba hacia abajo contra la caja. Luego sube la de abajo por encima y pégala. El último borde queda hacia la base del regalo.'],
+['Repite en el otro extremo','Primero ajusta bien el papel y luego haz los mismos pliegues: lados hacia dentro, solapa de arriba abajo, solapa de abajo arriba, cinta adhesiva.'],
+['Dale la vuelta','La unión larga y toda su cinta adhesiva quedan ahora debajo.'],
+['Pasa la cinta alrededor','Pon el centro de la cinta encima y lleva los dos extremos por debajo. Crúzalos ahí con un cuarto de vuelta y súbelos por los otros dos lados.'],
+['Haz el lazo','Anuda fuerte los extremos bajo la cinta cruzada, haz dos lazadas iguales y corta una V en cada punta.']]},
+ ball:{name:'Pelota',head:'Tamaño del papel para tu pelota',use:'Envolver esta pelota',fields:['Diámetro de la pelota'],note:'Un cuadrado de este tamaño. Redondea las esquinas para que el volante quede uniforme.',steps:[
+['Pon la pelota sobre el papel','Colócala en el centro del papel sin cortar, con el dibujo hacia abajo. Si rueda, pon un cuenco pequeño debajo del papel.'],
+['Prueba un lado','Levanta un borde y pásalo por encima de la pelota. Debería sobrepasar la cima {h}. La parte roja sobra, así que pellizca ahí el papel.'],
+['Prueba el lado de al lado','Baja el papel y haz lo mismo desde el lado contiguo. Tras ver la distancia dos veces, puedes calcular el resto a ojo.'],
+['Corta un círculo aproximado','Une las marcas en un círculo alrededor de la pelota. No hace falta que sea perfecto, porque el borde acaba en el volante.'],
+['Recoge el papel hacia arriba','Levanta el papel por todos los lados a la vez. Ve rodeando la pelota y deja que el papel sobrante forme pliegues pequeños e iguales.'],
+['Aprieta y ata','Aprieta el papel justo encima de la pelota, alisa los pliegues hacia abajo y ata la cinta alrededor del cuello.'],
+['Añade el lazo','Haz dos lazadas delante y luego abre el volante con los dedos.']]},
+ tube:{name:'Tubo',head:'Tamaño del papel para tu tubo',use:'Envolver este tubo',fields:['Largo','Diámetro'],note:'Alrededor del tubo × a lo largo. Deja {a} de más en cada extremo.',steps:[
+['Pon el tubo sobre el papel','Túmbalo sobre el papel sin cortar, con el dibujo hacia abajo y papel de sobra en los dos extremos.'],
+['Prueba el contorno','Sube el papel por los dos lados hasta que un borde monte {f} sobre el otro. La línea discontinua es el borde de debajo, y la parte roja es lo que sobra.'],
+['Prueba un extremo','Vuelve a extender el papel y súbelo contra un extremo. Debería quedarse justo antes del centro del círculo.'],
+['Corta lo que sobra','Corta por las marcas. El papel que pase del centro solo hará bulto, así que corta el otro extremo igual.'],
+['Envuelve y pega','Pega un borde al tubo, pasa el otro alrededor bien tenso y pega a lo largo de la unión.'],
+['Pliega el primer extremo','Empuja un poco de papel hacia el centro y dobla el siguiente trozo por encima. Sigue siempre en la misma dirección.'],
+['Pliega el otro extremo','Haz lo mismo y luego tapa el centro de cada extremo con una pegatina o un círculo de papel.'],
+['Termina con una cinta','Pasa la cinta una vez por el centro y haz un lazo en el lado opuesto a la unión.']]},
+ bottle:{name:'Botella',head:'Tamaño del papel para tu botella',use:'Envolver esta botella',fields:['Altura','Diámetro máximo'],note:'Alrededor de la botella × a lo largo. Deja {a} de más en la base y {b} en la boca.',steps:[
+['Tumba la botella sobre el papel','Ponla de lado sobre el papel sin cortar, con el dibujo hacia abajo. Deja un poco de papel tras la base y más tras el cuello.'],
+['Prueba el contorno','Sube el papel por la parte más ancha hasta que un borde monte {f} sobre el otro. La línea discontinua es el borde de debajo, y la parte roja es lo que sobra.'],
+['Prueba los dos extremos','Sube el papel por la base: debería quedarse justo antes del centro. En el cuello, deja {h} más allá de la boca.'],
+['Corta lo que sobra','Corta por las marcas. Si dudas, deja más en el cuello y menos en la base.'],
+['Envuelve y pega','Pega un borde a la botella, pasa el otro alrededor bien tenso y pega a lo largo de la unión.'],
+['Pliega la base','Dobla el papel hacia el centro, un pliegue pequeño sobre otro, y tapa el centro con una pegatina.'],
+['Ponla de pie y recoge el cuello','Aprieta el papel alrededor del cuello con las dos manos y deja que forme pliegues iguales.'],
+['Haz el lazo','Ata la cinta con fuerza alrededor del cuello, añade un lazo y abre el papel de arriba en abanico.']]}},
+fr:{label:'Français',title:'Emballer un cadeau',ui:{lang:'Langue',shape:'Forme du cadeau',stage:'Animation 3D d’un cadeau que l’on emballe. Les étapes sont écrites en dessous.',reset:'Réinitialiser la vue',fail:'La vue 3D n’a pas pu démarrer dans ce navigateur. Les étapes écrites expliquent toute la méthode.',seek:'Position dans l’animation',prev:'Retour',next:'Suivant',speed:'Vitesse',x05:'Vitesse 0,5×',x1:'Vitesse 1×',x2:'Vitesse 2×',steps:'Étapes',by:'Si vous préférez mesurer plutôt que travailler à l’œil.',cut:'Papier à découper',rib:'Ruban, nœud compris',wrong:'Ce qui rate le plus souvent',
+ q1:'Des bouts épais et bosselés',a1:'Il y a trop de papier aux extrémités. Coupez le surplus après l’essai, ne le repliez pas à l’intérieur.',q2:'Des côtés lâches et froissés',a2:'Tendez chaque côté avant de le coller, puis passez l’ongle le long de chaque arête pour marquer le pli.',q3:'Des coins déchirés',a3:'C’est souvent un papier fin tendu sur une arête vive. Un papier plus épais se plie mieux et supporte un second essai.',q4:'Des formes molles ou irrégulières',a4:'Ces méthodes demandent un objet rigide. Mettez d’abord les cadeaux mous ou difficiles dans une boîte, ou prenez un sac.'},
+ play:'Lecture',pause:'Pause',replay:'Revoir',units:'Unité',inches:'pouces',iu:'″',dot:',',fill:'Indiquez toutes les dimensions.',
+ f:['de trois doigts','de deux doigts','d’un doigt'],p:['aux trois quarts','aux deux tiers','à la moitié'],h:['d’une largeur de main','de deux largeurs de main'],
+ mf:['Recouvrement : trois doigts','Recouvrement : deux doigts','Recouvrement : un doigt'],mp:['Aux trois quarts de la hauteur','Aux deux tiers de la hauteur','À la moitié de la hauteur'],mh:['Une main au-delà du sommet','Deux mains au-delà du sommet'],mc:'Juste avant le centre',mm:'Une main au-delà du goulot',
+ box:{name:'Boîte',head:'Taille du papier pour votre boîte',use:'Emballer cette boîte',fields:['Côté le plus long','Côté moyen','Côté le plus court'],note:'Autour de la boîte × dans la longueur. Laissez {a} de plus à chaque bout.',steps:[
+['Posez la boîte sur le papier','Posez-la à l’envers sur le papier non coupé, motif vers le bas. Déplacez-la pour que le bord éloigné du papier puisse dépasser un peu le milieu de la boîte.'],
+['Testez le tour','Ramenez le côté éloigné du papier sur la boîte, puis le côté proche. Dépassez le premier bord {f} et pincez le papier à cet endroit. La ligne pointillée est le premier bord, caché dessous, et la partie rouge est le surplus.'],
+['Testez un bout','Reposez le papier à plat et relevez-le contre un bout. Il devrait arriver à peu près {p} de la hauteur. Pincez-le là aussi.'],
+['Coupez le surplus','Coupez le long des repères. Pour une ligne droite sans règle, pliez le papier au repère et coupez le long du pli. Coupez l’autre bout de la même façon.'],
+['Pliez un bord net','Repliez le bord proche sur une largeur de doigt. Cela cache la coupe, la partie de la jointure qui se voit le plus.'],
+['Rabattez le côté non plié','Ramenez le côté non plié sur la boîte. Tendez-le et collez-le sur la boîte.'],
+['Rabattez le côté plié','Posez le bord plié sur le premier côté, tendez bien et collez le long de la jointure. Marquez chaque arête de la boîte avec l’ongle.'],
+['Rentrez les côtés','À un bout, plaquez les deux côtés du papier contre la boîte. Le papier du haut et du bas se plie tout seul en coins nets à 45°.'],
+['Pliez vers le bas, puis vers le haut','Pliez le rabat du haut contre la boîte. Remontez ensuite celui du bas par-dessus et collez. Le dernier bord est maintenant tourné vers le dessous du cadeau.'],
+['Recommencez à l’autre bout','Ajustez d’abord bien le papier, puis refaites les mêmes plis : côtés rentrés, rabat du haut vers le bas, rabat du bas vers le haut, ruban adhésif.'],
+['Retournez le cadeau','La longue jointure et tout son ruban adhésif sont maintenant dessous.'],
+['Faites le tour avec le ruban','Posez le milieu du ruban sur le dessus et passez les deux bouts dessous. Croisez-les là avec un quart de tour, puis remontez-les par les deux autres côtés.'],
+['Faites le nœud','Nouez fermement les bouts sous le ruban croisé, formez deux boucles égales et coupez chaque bout en V.']]},
+ ball:{name:'Balle',head:'Taille du papier pour votre balle',use:'Emballer cette balle',fields:['Diamètre de la balle'],note:'Un carré de cette taille. Arrondissez les coins pour une collerette régulière.',steps:[
+['Posez la balle sur le papier','Placez-la au milieu du papier non coupé, motif vers le bas. Si elle roule, glissez un petit bol sous le papier.'],
+['Testez un côté','Relevez un bord et passez-le par-dessus la balle. Il devrait dépasser le sommet {h}. La partie rouge est le surplus : pincez le papier à cet endroit.'],
+['Testez le côté voisin','Reposez le papier et faites de même depuis le côté voisin. Après deux essais, vous pouvez estimer le reste à l’œil.'],
+['Coupez un cercle approximatif','Reliez les repères en un cercle autour de la balle. Il n’a pas besoin d’être parfait, car le bord finit dans la collerette.'],
+['Remontez le papier','Relevez le papier de tous les côtés à la fois. Faites le tour de la balle en laissant le surplus former de petits plis réguliers.'],
+['Serrez et nouez','Serrez le papier juste au-dessus de la balle, lissez les plis vers le bas et nouez le ruban autour du col.'],
+['Ajoutez le nœud','Formez deux boucles à l’avant, puis ouvrez la collerette avec les doigts.']]},
+ tube:{name:'Tube',head:'Taille du papier pour votre tube',use:'Emballer ce tube',fields:['Longueur','Diamètre'],note:'Autour du tube × dans la longueur. Laissez {a} de plus à chaque bout.',steps:[
+['Posez le tube sur le papier','Couchez-le sur le papier non coupé, motif vers le bas, avec du papier en plus aux deux bouts.'],
+['Testez le tour','Remontez le papier des deux côtés jusqu’à ce qu’un bord recouvre l’autre {f}. La ligne pointillée est le bord du dessous, et la partie rouge est le surplus.'],
+['Testez un bout','Reposez le papier à plat et relevez-le contre un bout. Il devrait s’arrêter juste avant le centre du cercle.'],
+['Coupez le surplus','Coupez le long des repères. Le papier qui dépasse le centre ne fera qu’une bosse, alors coupez l’autre bout de la même façon.'],
+['Enroulez et collez','Collez un bord sur le tube, enroulez l’autre bien tendu et collez le long de la jointure.'],
+['Plissez le premier bout','Poussez un peu de papier vers le centre, puis repliez la suite par-dessus. Continuez toujours dans le même sens.'],
+['Plissez l’autre bout','Faites de même, puis cachez le centre de chaque bout avec un autocollant ou un rond de papier.'],
+['Terminez avec un ruban','Passez le ruban une fois autour du milieu et faites un nœud du côté opposé à la jointure.']]},
+ bottle:{name:'Bouteille',head:'Taille du papier pour votre bouteille',use:'Emballer cette bouteille',fields:['Hauteur','Plus grand diamètre'],note:'Autour de la bouteille × dans la longueur. Laissez {a} de plus à la base et {b} au goulot.',steps:[
+['Couchez la bouteille sur le papier','Posez-la sur le côté sur le papier non coupé, motif vers le bas. Laissez un peu de papier après la base et davantage après le goulot.'],
+['Testez le tour','Remontez le papier autour de la partie la plus large jusqu’à ce qu’un bord recouvre l’autre {f}. La ligne pointillée est le bord du dessous, et la partie rouge est le surplus.'],
+['Testez les deux bouts','Relevez le papier à la base : il devrait s’arrêter juste avant le centre. Côté goulot, laissez le papier dépasser {h}.'],
+['Coupez le surplus','Coupez le long des repères. En cas de doute, laissez plus de papier au goulot et moins à la base.'],
+['Enroulez et collez','Collez un bord sur la bouteille, enroulez l’autre bien tendu et collez le long de la jointure.'],
+['Plissez la base','Repliez le papier vers le centre, un petit pli sur l’autre, et cachez le milieu avec un autocollant.'],
+['Redressez-la et serrez le goulot','Serrez le papier autour du goulot avec les deux mains en laissant se former des plis réguliers.'],
+['Faites le nœud','Nouez le ruban fermement autour du goulot, ajoutez un nœud et ouvrez le papier au-dessus en éventail.']]}}};
+for(const k in SHAPES)Object.assign(LANG.en[k],{name:SHAPES[k].name,fields:SHAPES[k].fields.map(f=>f[0]),steps:SHAPES[k].steps.map(s=>[s[0],s[1]])});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+// a ?lang= link wins, then the last choice made here, then the browser's languages
+const known=l=>typeof l==='string'&&Object.hasOwn(LANG,l.slice(0,2).toLowerCase())?l.slice(0,2).toLowerCase():'';
+let lang=known(new URLSearchParams(location.search).get('lang'))||known(store.get('wrap-lang'))||(navigator.languages||[]).map(known).find(Boolean)||'en',TR=LANG[lang];
+function page(){TR=LANG[lang];document.documentElement.lang=lang;document.title=TR.title;$('lang').value=lang;$('code').textContent=lang.toUpperCase();
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=e.dataset.t==='title'?TR.title:TR.ui[e.dataset.t];
+  for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',TR.ui[e.dataset.a])}
+$('lang').innerHTML=Object.entries(LANG).map(([k,v])=>`<option value="${k}" lang="${k}">${v.label}</option>`).join('');page();
+const n1=v=>String(Math.round(v*10)/10).replace('.',TR.dot),unit=u=>u==='cm'?u:TR.iu;
 // scene geometry for a gift of d centimetres, scaled so its sheet of paper always fits the stage.
 // Extreme proportions are limited so the folds stay drawable.
 const pleats=(c,ov)=>{let b=[1e9];for(let n=12;n<=24;n++)for(let k=1;k<=n*.31;k++){const e=abs(k/n*c-ov)+n*.01;if(e<b[0])b=[e,n,k]}return{NP:b[1],KP:b[2]}},abs=Math.abs;
@@ -177,32 +381,31 @@ box(d){let[L,W,H]=[...d].sort((a,b)=>b-a);W=Math.max(W,L/10);H=Math.max(H,W/25);
 ball([D]){const h=Math.max(10,.25*D),k=3.356/(Math.PI*D/2+h);return{r0:D*k/2,hand:h*k,h,size:[D*k/1.5,D*k/1.5,D*k/1.5],low:D*k/2}},
 tube([L,D]){D=Math.max(D,L/15);L=Math.max(L,D/6);const ov=Math.min(5,.94*D),k=Math.min(4.27/(Math.PI*D+ov),3.704/(L+.92*D)),r=D*k/2;return{r0:r,a:L*k/2,ov,...pleats(Math.PI*D,ov),size:[L*k/2.6,r/.6,r/.6],low:r}},
 bottle([H,D]){D=Math.min(.8*H,Math.max(.12*H,D));const ov=Math.min(5,.94*D),k=Math.min(3.14/(Math.PI*D+ov),4.39/(H+.46*D+10)),r=D*k/2;return{r0:r,rx:H*k/3,rr:r/.42,hand:10*k,ov,...pleats(Math.PI*D,ov),size:[H*k/3,r/.42,r/.42],low:r}}};
-const fingers=o=>o>4.3?'three fingers':o>2.6?'two fingers':'one finger',partUp=p=>p>.7?'three quarters':p>.6?'two thirds':'half',hands=h=>h>15?'two hands':'one hand';
+const fingers=o=>o>4.3?0:o>2.6?1:2,partUp=p=>p>.7?0:p>.6?1:2,hands=h=>h>15?1:0;
 // step text follows the size in use
-const words=(x,g)=>{if(g.ov)x=x.replace('three fingers',fingers(g.ov));if(g.part)x=x.replace('three quarters',partUp(g.part));if(g.h>15)x=x.replace('a hand’s width','two hands’ width');return x};
+const words=(x,g)=>x.replace('{f}',TR.f[fingers(g.ov)]).replace('{p}',TR.p[partUp(g.part)]).replace('{h}',TR.h[hands(g.h)]);
 let key='box',sh,T0,END,used,geo,flight=null,flown=false;
 const hook={cancel(){},rebuild(){},typed(){}};
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let cur='';
 const defaults=k=>SHAPES[k].fields.map(f=>f[1]);
-const texts=()=>sh.steps.map(s=>words(s[1],geo));
-const steps=()=>{$('ol').innerHTML=texts().map((x,i)=>`<li><button data-i="${i}"><b>${sh.steps[i][0]}</b><span>${x}</span></button></li>`).join('');cur=''};
+const texts=()=>TR[key].steps.map(s=>words(s[1],geo));
+const steps=()=>{$('ol').innerHTML=texts().map((x,i)=>`<li><button data-i="${i}"><b>${TR[key].steps[i][0]}</b><span>${x}</span></button></li>`).join('');cur=''};
 const useSize=d=>{used=d;geo=GEO[key](d);steps()};
 const setShape=k=>{hook.cancel();key=k;sh=SHAPES[k];let a=0;T0=sh.steps.map(s=>{const b=a;a+=s[2];return b});END=a;
   const w=store.get('wrap-used-'+k);useSize(Array.isArray(w)&&w.length===sh.fields.length&&w.every(x=>x>0)?w:defaults(k));
   $('ticks').innerHTML=T0.slice(1).map(a=>`<i style="left:${a/END*100}%"></i>`).join('');
-  $('pick').innerHTML=Object.entries(SHAPES).map(([id,v])=>`<button data-k="${id}" aria-pressed="${id===k}">${v.name}</button>`).join('');
-  $('ch').textContent=`Paper size for your ${sh.name.toLowerCase()}`;
+  $('pick').innerHTML=Object.entries(SHAPES).map(([id,v])=>`<button data-k="${id}" aria-pressed="${id===k}">${TR[id].name}</button>`).join('');
+  $('ch').textContent=TR[k].head;
   const v=store.get('wrap-'+k)||[],u=store.get('wrap-unit')||'cm';
-  $('f').innerHTML=sh.fields.map((f,i)=>`<label>${f[0]}<input id="d${i}" type="number" inputmode="decimal" min="1" step="any" value="${f[1]}"></label>`).join('')+'<label>Units<select id="bu"><option value="cm">cm</option><option value="in">inches</option></select></label>';
-  sh.fields.forEach((f,i)=>{if(v[i])$('d'+i).value=v[i]});$('bu').value=u;$('use').textContent=`Wrap this ${sh.name.toLowerCase()}`;calc();hook.typed(true)};
+  $('f').innerHTML=sh.fields.map((f,i)=>`<label>${TR[k].fields[i]}<input id="d${i}" type="number" inputmode="decimal" min="1" step="any" value="${f[1]}"></label>`).join('')+`<label>${TR.units}<select id="bu"><option value="cm">cm</option><option value="in">${TR.inches}</option></select></label>`;
+  sh.fields.forEach((f,i)=>{if(v[i])$('d'+i).value=v[i]});$('bu').value=u;$('use').textContent=TR[k].use;calc();hook.typed(true)};
 let want=null,wantTxt=[];
 function calc(){
   const u=$('bu').value,raw=sh.fields.map((f,i)=>$('d'+i).value),d=raw.map(parseFloat);
-  if(d.some(v=>!(v>0))){$('o1').textContent=$('o3').textContent='–';$('o2').textContent='Fill in every size.';want=null;return}
-  want=d.map(v=>v*(u==='cm'?1:2.54));wantTxt=d.map(v=>`${n1(v)} ${u}`);
+  if(d.some(v=>!(v>0))){$('o1').textContent=$('o3').textContent='–';$('o2').textContent=TR.fill;want=null;return}
+  want=d.map(v=>v*(u==='cm'?1:2.54));wantTxt=d.map(v=>`${n1(v)} ${unit(u)}`);
   const[p,note,rib]=sh.cut(d,u==='cm');
-  $('o1').textContent=`${n1(p[0])} × ${n1(p[1])} ${u}`;$('o2').textContent=note;$('o3').textContent=`${n1(rib)} ${u}`;
+  $('o1').textContent=`${n1(p[0])} × ${n1(p[1])} ${unit(u)}`;$('o2').textContent=TR[key].note.replace('{a}',note.a).replace('{b}',note.b);$('o3').textContent=`${n1(rib)} ${unit(u)}`;
   store.set('wrap-'+key,raw);store.set('wrap-unit',u)}
 $('f').addEventListener('input',()=>{calc();hook.typed()});$('f').addEventListener('submit',e=>e.preventDefault());
 
@@ -213,10 +416,10 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>x*x*(3-2*x),mix=(a,b,k)=>a
 const P=(i,a,b)=>ez(cl(((t-T0[i])/sh.steps[i][2]-a)/(b-a)));
 const stepAt=()=>{let i=T0.length-1;while(i&&t<T0[i]-1e-6)i--;return i};
 function ui(){
-  $('seek').value=t/END*1000;$('play').textContent=playing?'Pause':t>=END?'Replay':'Play';
+  $('seek').value=t/END*1000;$('play').textContent=playing?TR.pause:t>=END?TR.replay:TR.play;
   const i=stepAt();if(key+i===cur)return;cur=key+i;
-  $('cap').firstChild.textContent=sh.steps[i][0];$('cap').lastChild.textContent=texts()[i];
-  $('seek').setAttribute('aria-valuetext',sh.steps[i][0]);
+  $('cap').firstChild.textContent=TR[key].steps[i][0];$('cap').lastChild.textContent=texts()[i];
+  $('seek').setAttribute('aria-valuetext',TR[key].steps[i][0]);
   document.querySelectorAll('#ol button').forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   // on narrow screens the steps are a sideways strip: keep the current one in view without moving the page
   const ol=$('ol'),li=ol.children[i];if(li&&ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:still?'auto':'smooth'});
@@ -226,6 +429,7 @@ const go=x=>{hook.cancel();t=cl(x,0,END);ui();draw()};
 const jump=i=>{i=cl(i,0,T0.length-1);go(still?T0[i]+sh.steps[i][2]-.02:T0[i])};
 const pickShape=k=>{setShape(k);playing=!still;jump(still?1:0)};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;pickShape(k);$('pick').querySelector(`[data-k=${k}]`).focus();try{location.hash=k}catch{}}});
+$('lang').addEventListener('change',e=>{lang=e.target.value;store.set('wrap-lang',lang);page();setShape(key);ui();draw();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.hasOwn(SHAPES,k)&&k!==key)pickShape(k)});
 $('seek').addEventListener('input',e=>{playing=false;go(e.target.value/1000*END)});
 const toggle=()=>{hook.cancel();if(t>=END)t=0;playing=!playing;ui()};
@@ -340,7 +544,7 @@ function drawEdge(q){const v=q.k===key?q.vis():0;q.m.visible=v>0;if(!q.m.visible
     for(let x=0;x<len-1e-6;){const ph=(run+x)%(2*DA),on=ph<DA-1e-6,st=Math.max(1e-4,Math.min(len-x,(on?DA:2*DA)-ph));if(on)quad(eA.clone().addScaledVector(eB,x),st);x+=st}run+=len}
   q.m.geometry.setDrawRange(0,6*n);q.pa.needsUpdate=true}
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
-const labs=[...document.querySelectorAll('.lab')],scenes={},BUILD={},cap1=x=>x[0].toUpperCase()+x.slice(1);
+const labs=[...document.querySelectorAll('.lab')],scenes={},BUILD={};
 
 // ================= box, 32 x 22 x 10 cm
 BUILD.box=G=>{const{L,W,H,E,f}=G,N=12,kz=cl(E/.6,.4,1),HR=H+.025*kz,XE=.4,XS=1.25,ts=cl(Math.min(L/3.2,W/2.2),.25,1.2),bs=cl(W/2.2,.25,1.2); // HR: the lapping side runs a hair higher; XE, XS: uncut surplus
@@ -401,8 +605,8 @@ const hx=L/2+.065*kz+.02,hz=W/2+.03,yt=H+.02,yb=-.012,w0=()=>.26*bs;
 const ra=[1,-1].map(s=>strip(resample([[0,yt,0],[s*hx,yt,0],[s*hx,yb,0],[0,yb,0]],70),[0,0,1],w0));
 const rb=[1,-1].map(s=>strip(resample([[0,yb-.004,0],[0,yb-.004,s*hz],[0,yt+.012,s*hz],[0,yt+.012,0]],70),[1,0,0],w0));
 gift.add(...ra,...rb);const bow=makeBow(gift);bow.g.position.y=yt+.03;bow.g.rotation.y=.62;bow.g.scale.setScalar(bs);
-mark('box',[.28*L,HR+.05,.1*f],[.28*L,HR+.05,-.4*f],'Overlap: '+fingers(G.ov),()=>P(1,.6,.7)*(1-P(2,0,.08)));
-mark('box',[L/2+.05,.02,.34*W],[L/2+.05,E,.34*W],cap1(partUp(G.part))+' of the way up',()=>P(2,.66,.76)*(1-P(3,0,.06)));
+mark('box',[.28*L,HR+.05,.1*f],[.28*L,HR+.05,-.4*f],()=>TR.mf[fingers(G.ov)],()=>P(1,.6,.7)*(1-P(2,0,.08)));
+mark('box',[L/2+.05,.02,.34*W],[L/2+.05,E,.34*W],()=>TR.mp[partUp(G.part)],()=>P(2,.66,.76)*(1-P(3,0,.06)));
 {const ck=5,nk=nc-10,ik=rows.findIndex(v=>abs(v-zK)<1e-6),cutV=()=>P(1,.52,.66)*(1-P(3,.7,.85));
 edge('box',sh0,range(nk,j=>ck+j),true,()=>P(1,.5,.62)*(1-P(2,0,.08)));
 edge('box',sh0,[...range(ik+1,i=>i*nc+ck),...range(nk,j=>ik*nc+ck+j),...range(ik+1,i=>(ik-i)*nc+ck+nk-1)],false,cutV)}
@@ -434,8 +638,8 @@ const over=(s,g)=>{if(s<=0||g<1e-3)return[s,0];const q=r0/g,m=Math.min(s,PI*r0),
 const T1=PI*r0*.915,ang=x=>x<T1?x/r0:x<T1+.22*z0?mix(T1/r0,hp,ez((x-T1)/.22/z0)):mix(hp,.85,ez(cl((x-T1-.3*z0)/.5/z0)));
 const tie=new THREE.Mesh(new THREE.TorusGeometry(.25*z0,.055*bs,12,40),rplain);tie.rotation.x=hp;tie.position.y=1.66*z0;root.add(tie);
 const bow=makeBow(root);bow.g.rotation.order='YXZ';bow.g.position.set(.3*z0*sin(.55),1.62*z0,.3*z0*cos(.55));bow.g.rotation.set(.62,.55,0);bow.g.scale.setScalar(.8*bs);
-mark('ball',[0,2*r0+.05,0],[0,2*r0+.05,-hand],cap1(hands(G.h))+' past the top',()=>P(1,.6,.72)*(1-P(2,0,.08)));
-mark('ball',[0,2*r0+.05,0],[-hand,2*r0+.05,0],cap1(hands(G.h))+' past the top',()=>P(2,.72,.82)*(1-P(3,0,.06)));
+mark('ball',[0,2*r0+.05,0],[0,2*r0+.05,-hand],()=>TR.mh[hands(G.h)],()=>P(1,.6,.72)*(1-P(2,0,.08)));
+mark('ball',[0,2*r0+.05,0],[-hand,2*r0+.05,0],()=>TR.mh[hands(G.h)],()=>P(2,.72,.82)*(1-P(3,0,.06)));
 edge('ball',sh0,range(NA+1,j=>NR*(NA+1)+j),false,()=>P(1,.5,.66)*(1-P(3,.75,.9)));
 const path=[];for(let i=0;i<=80;i++){const a=i/80*2*PI;path.push([RM*sin(a),RM*cos(a)])}
 const gf=Math.max(.6,(2*r0+hand)/2.5);
@@ -493,9 +697,9 @@ for(const x of[-.27,0,.27]){const c=PI+KP*w;const m=fly.add(ST.wrap,.84,.97,[xm+
 const disc=new THREE.CylinderGeometry(.42*r0,.42*r0,.012,40);disc.rotateZ(hp);
 const stick=()=>M(0xe11d3c,{transparent:true,roughness:.4});
 fly.add(ST.left,.86,.98,[-a-.062,r0,0],disc,[-1,0,0],stick());if(!neck)fly.add(ST.right,.86,.98,[b+.062,r0,0],disc,[1,0,0],stick());
-const ov=PI+KP*w;mark(id,[xm,2*r0+.05,0],[xm,r0-(r0+.05)*cos(ov),(r0+.05)*sin(ov)],'Overlap: '+fingers(o.ov),()=>P(1,.66,.76)*(1-P(2,0,.08)));
-const ex0=o.side*((o.side>0?b:a)+.05);mark(id,[ex0,.02,0],[ex0,E,0],'Just short of the centre',()=>P(2,.6,.7)*(1-P(3,0,.06)));
-if(neck)mark(id,[o.mouth,.04,1.3*r0],[o.mouth+o.hand,.04,1.3*r0],'One hand past the mouth',()=>P(2,.74,.84)*(1-P(3,0,.06)));
+const ov=PI+KP*w;mark(id,[xm,2*r0+.05,0],[xm,r0-(r0+.05)*cos(ov),(r0+.05)*sin(ov)],()=>TR.mf[fingers(o.ov)],()=>P(1,.66,.76)*(1-P(2,0,.08)));
+const ex0=o.side*((o.side>0?b:a)+.05);mark(id,[ex0,.02,0],[ex0,E,0],()=>TR.mc,()=>P(2,.6,.7)*(1-P(3,0,.06)));
+if(neck)mark(id,[o.mouth,.04,1.3*r0],[o.mouth+o.hand,.04,1.3*r0],()=>TR.mm,()=>P(2,.74,.84)*(1-P(3,0,.06)));
 edge(id,sh0,range(nc,j=>j),true,()=>P(1,.54,.66)*(1-P(2,0,.08)));
 edge(id,sh0,[...range(nr,i=>i*nc),...range(nc,j=>(nr-1)*nc+j),...range(nr,i=>(nr-1-i)*nc+nc-1)],false,()=>P(1,.56,.7)*(1-P(3,.72,.87)));
 const path=[[x0-.3,sK],[x1,sK],[x1,sm-.2]];
@@ -538,7 +742,7 @@ draw=()=>{
   const spin=i===n?16*P(n,.55,1):0,az=(c[0]+spin+oa)*PI/180,el=cl(c[1]+oe,4,86)*PI/180,D=c[2]*Math.max(1,1.45/(vw/vh));
   pv.set(c[3],c[4],c[5]);cam.position.set(pv.x+D*cos(el)*sin(az),pv.y+D*sin(el),pv.z+D*cos(el)*cos(az));cam.lookAt(pv);cam.updateMatrixWorld();
   edges.forEach(drawEdge);
-  let u=0;for(const q of marks){const a=q.k===key?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];if(l.textContent!==q.text)l.textContent=q.text;l.style.opacity=a;const ax=eA.copy(q.A).project(cam).x,bx=eB.copy(q.B).project(cam).x;pv.copy(q.c).project(cam);pv.x=Math.max(ax,bx);
+  let u=0;for(const q of marks){const a=q.k===key?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];const tx=q.text();if(l.textContent!==tx)l.textContent=tx;l.style.opacity=a;const ax=eA.copy(q.A).project(cam).x,bx=eB.copy(q.B).project(cam).x;pv.copy(q.c).project(cam);pv.x=Math.max(ax,bx);
     const lw=l.offsetWidth,x=cl((pv.x+1)/2*vw+18,8,vw-lw-8),y=cl((1-pv.y)/2*vh+((pv.x+1)/2*vw+18>x?34:-14),4,vh-36);l.style.transform=`translate(${x}px,${y}px)`}}
   for(;u<labs.length;u++)labs[u].style.opacity=0;
   ground();R.render(S,cam)};
