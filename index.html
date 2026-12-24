@@ -38,7 +38,7 @@ select{display:none}
 .dd>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;white-space:nowrap}
 .dd>button::after{content:'';flex:none;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .dd.open>button::after{transform:translateY(2px) rotate(225deg)}
-.dd .v{display:grid}.dd .v i{grid-area:1/1;font-style:normal;visibility:hidden}.dd .v i.on{visibility:visible}
+.dd .v{display:grid}.dd .v i{grid-area:1/1;font-style:normal;visibility:hidden}.dd .v i.on{visibility:inherit}
 .pop{position:absolute;z-index:50;top:calc(100% + 6px);left:0;min-width:100%;padding:5px;border-radius:10px;background:var(--ink);color:var(--bg);box-shadow:0 10px 28px #0000003d;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;cursor:pointer;visibility:hidden;opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top;transition:opacity .12s,transform .12s,visibility .12s}
 .pop.up{top:auto;bottom:calc(100% + 6px);transform-origin:bottom}
 .dd.open .pop{visibility:visible;opacity:1;transform:none;transition:opacity .14s,transform .26s cubic-bezier(.3,1.5,.5,1)}
@@ -47,7 +47,7 @@ select{display:none}
 .pop div::after{content:'';flex:none;width:6px;height:11px;margin:-3px 3px 0 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0}
 .pop [aria-selected=true]::after{opacity:1}
 .lang .pop{left:auto;right:0;font-size:15px}
-#calc .pop{background:#fff;color:#1a1442}
+#calc .pop,#multi .pop{background:#fff;color:#1a1442}
 @media(prefers-reduced-motion:reduce){.pop,.dd.open .pop,.dd>button::after{transition:none}}
 button{cursor:pointer}
 h1{flex:1 1 0;font-size:clamp(25px,3.9vw,48px)}
@@ -80,8 +80,8 @@ label,.fld{display:grid;gap:4px;align-content:end;font-size:15px}
 #use.on{visibility:visible;opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,2.1,.5,1),opacity .15s}
 #use:hover{background:#ffe0e7}
 @media(prefers-reduced-motion:reduce){#use.on{transition:none}}
-#calc input,#calc .dd>button{border-color:#ffffffb0}
-#calc :focus-visible{outline-color:#ffc9d5}
+#calc input,#calc .dd>button,#multi .sizes input,#multi .ds input,#multi .dd>button{border-color:#ffffffb0}
+#calc :focus-visible,#multi :focus-visible{outline-color:#ffc9d5}
 #out{display:grid;gap:16px;align-content:start}
 #out strong{display:block;font-size:clamp(34px,4vw,46px);line-height:1.05;font-weight:650}
 ol{list-style:none;margin:0;padding:0}
@@ -112,6 +112,41 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 }
 @media(prefers-reduced-motion:reduce){li span{animation:none!important}}
 .nogl li span{display:block;white-space:normal}.nogl ol{display:block}
+/* several gifts: opens below the calculator */
+#calc>.more{display:block;text-align:center;margin-top:clamp(24px,3.5vw,40px)}
+#more{display:inline-flex;align-items:center;gap:12px;border-color:#ffffffb0;padding:8px 18px;transition:background .15s}#more:hover{background:#ffffff1f}
+#more::after{content:'';flex:none;width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}#more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#multi{background:var(--deep);color:#fff;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.3,.8,.3,1),visibility .45s}
+#multi.open{grid-template-rows:1fr;visibility:visible}#multi>div{width:100%;overflow:hidden}#multi.done>div{overflow:visible}#multi:not(.done){overflow:hidden}
+.mw{padding-block:4px clamp(36px,5vw,64px);display:grid;gap:26px clamp(24px,3.5vw,48px)}
+.mw h2{margin:0 0 8px}.mw h3{font-size:19px;font-weight:650;margin:0 0 10px}
+.mset{display:grid;gap:26px;align-content:start}
+@media(min-width:960px){.mw{grid-template-columns:minmax(360px,420px) minmax(0,1fr)}.mhead{grid-column:1/-1}.mres{position:sticky;top:20px;align-self:start}}
+.sizes .pop{left:auto;right:0}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{min-height:34px;padding:0 11px;font-size:14px;border-width:1.5px;border-color:#ffffff66;border-radius:17px}.chips button:hover{border-color:#fff}.chips [aria-pressed=true]{background:#fff;color:#1a1442;border-color:#fff}
+#gifts{display:grid;gap:10px}
+.gift{display:grid;gap:10px;padding:12px;border-radius:12px;background:#ffffff17;transition:background .15s}.gift.hot{background:#ffffff2b}
+.gift .top,.gift .end{display:flex;align-items:center;gap:8px}
+.gift .dot{flex:none;width:18px;height:18px;border-radius:5px;background:var(--c)}
+.gift .nm{flex:1;min-width:0;min-height:36px;border-color:transparent;padding:0 6px;font-weight:650;font-size:17px;text-overflow:ellipsis}.gift .nm::placeholder{color:#fff;opacity:1}.gift .nm:hover{border-color:#ffffff55}.gift .nm:focus{border-color:#ffffffb0}
+.ic{flex:none;width:36px;min-height:36px;padding:0;border-width:1.5px;border-color:#ffffff66;font-size:20px;line-height:1;display:grid;place-items:center}.ic:hover{border-color:#fff}.ic:disabled{opacity:.35;cursor:default;border-color:#ffffff66}.ic.x{border-color:transparent;font-size:22px;opacity:.75}.ic.x:hover{opacity:1;background:#ffffff1f}
+.gift .row{display:grid;grid-template-columns:minmax(122px,1.25fr) minmax(0,2.4fr);gap:8px;align-items:end}.gift .ds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.gift label{font-size:13px;gap:2px;white-space:nowrap;overflow:clip;overflow-clip-margin:6px}.gift input[type=number]{padding:0 8px;width:100%;-moz-appearance:textfield;appearance:textfield}.gift input::-webkit-inner-spin-button{display:none}.gift .dd>button{padding:0 9px;gap:6px}
+.qty{display:flex;align-items:center;gap:4px}.qty b{min-width:26px;text-align:center;font-weight:650}
+.gift .cut{flex:1;min-width:0;text-align:right;font-size:14px;line-height:1.3;opacity:.85}.gift .see{min-height:36px;padding:0 11px;font-size:14px;border-width:1.5px;border-color:#ffffff66}.gift .see:hover{border-color:#fff}
+.gift .note{font-size:14px;line-height:1.35}.gift .note.bad{color:#1a1442;background:#ffd7df;border-radius:7px;padding:7px 10px}
+#addg{margin-top:10px;width:100%;border-style:dashed;border-color:#ffffff80}#addg:hover{border-color:#fff;background:#ffffff14}#addg:disabled{opacity:.4;cursor:default}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:16px 24px;margin-bottom:22px;line-height:1.35}.sum strong{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.1;font-weight:650}
+#board{position:relative}#board>*{position:absolute}
+.sheet{background:#fffdf4;border-radius:3px;transition:left .5s,top .5s,width .5s,height .5s;overflow:hidden}
+.rest{background:repeating-linear-gradient(-45deg,#1a144214 0 2px,transparent 2px 9px),#f3e9ee;color:#1a1442;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:500;line-height:1.25;padding:4px;overflow:hidden;transition:left .5s,top .5s,width .5s,height .5s}
+.roll{border-radius:9px;background:linear-gradient(var(--to),#1f3cba,#5876f5 38%,#2a4bd8 62%,#182f96);transition:left .5s,top .5s}
+.pc{background:var(--c);color:#1a1442;display:grid;place-content:center;text-align:center;line-height:1.2;padding:2px;overflow:hidden;cursor:pointer;border:0;min-height:0;border-radius:0;font-size:14px;z-index:1;transition:left .5s cubic-bezier(.3,1.15,.5,1),top .5s cubic-bezier(.3,1.15,.5,1),width .5s,height .5s,opacity .25s,filter .2s}
+.pc b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pc span{white-space:nowrap}.pc.new{opacity:0}.hush .pc:not(.hot){opacity:.35}
+#board svg{z-index:2;left:0;top:0;pointer-events:none;overflow:visible;transition:opacity .25s}#board svg.off{opacity:0;transition:none}
+.mres .hint{font-size:15px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){#multi,#board *,#more::after{transition:none!important}}
 #tips{padding-top:clamp(32px,5vw,60px);padding-bottom:clamp(36px,5vw,64px)}
 dl{margin:0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
@@ -132,7 +167,15 @@ dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 <form id="f"></form></div>
 <div id="pre"><div id="pbox"><canvas id="pcv" aria-hidden="true"></canvas><span class="dl"></span><span class="dl"></span><span class="dl"></span></div><button id="use" type="button"></button></div>
 <div id="out" class="words" aria-live="polite"><div><span data-t="cut">Paper to cut</span><strong id="o1"></strong><span id="o2"></span></div><div><span data-t="rib">Ribbon, including the bow</span><strong id="o3"></strong></div></div>
-</div></section>
+</div>
+<div class="more words"><button id="more" type="button" aria-expanded="false" aria-controls="multi" data-m="open"></button></div>
+</section>
+<section id="multi" inert aria-labelledby="mh"><div><div class="mw words">
+<div class="mhead"><h2 id="mh" data-m="head"></h2><p data-m="by"></p></div>
+<div class="mset"><div><h3 data-m="paper"></h3><div class="sizes"><label><span data-m="W"></span><input id="mpw" type="number" inputmode="decimal" min="1" step="any"></label><label><span data-m="L"></span><input id="mpl" type="number" inputmode="decimal" min="1" step="any"></label><div class="fld"><span id="mun"></span><select id="mu"><option value="cm">cm</option><option value="in"></option></select></div></div><div class="chips" id="chips"></div></div>
+<div><h3 data-m="gifts"></h3><div id="gifts"></div><button id="addg" type="button" data-m="add"></button></div></div>
+<div class="mres"><div class="sum" id="sum" aria-live="polite"></div><div id="board" role="group"></div><p class="hint" id="mhint"></p></div>
+</div></div></section>
 <section id="tips"><div class="words"><h2 data-t="wrong">What usually goes wrong</h2><dl>
 <div><dt data-t="q1">Bulky, lumpy ends</dt><dd data-t="a1">Too much paper past the ends. Trim the surplus after the test wrap, don't fold it in.</dd></div>
 <div><dt data-t="q2">Loose, wrinkled sides</dt><dd data-t="a2">Pull each side taut before you tape it, then run a fingernail along each edge to set the crease.</dd></div>
@@ -384,6 +427,14 @@ fr:{label:'Français',title:'Emballer un cadeau',ui:{lang:'Langue',shape:'Forme 
 ['Plissez la base','Repliez le papier vers le centre, un petit pli sur l’autre, et cachez le milieu avec un autocollant.'],
 ['Redressez-la et serrez le goulot','Serrez le papier autour du goulot avec les deux mains en laissant se former des plis réguliers.'],
 ['Faites le nœud','Nouez le ruban fermement autour du goulot, ajoutez un nœud et ouvrez le papier au-dessus en éventail.']]}}};
+// the section for several gifts. {g} gift name, {a} a size
+Object.entries({
+en:{open:'Wrapping several gifts?',head:'Several gifts, one roll',by:'Add your gifts and the paper you have. The pieces are arranged to waste as little of it as possible.',paper:'Your paper',gifts:'Your gifts',W:'Width',L:'Length',H:'Height',D:'Width',O:'Width',gift:'Gift {a}',name:'Name of the gift',add:'Add a gift',del:'Remove {g}',less:'One fewer: {g}',plus:'One more: {g}',see:'Show how',use:'Paper to use',rolls:'Rolls or sheets',from:'{a} left over',none:'Nothing left over',saved:'Saved',vs:'compared with cutting one after another',rib:'Ribbon for all of them',left:'{a} left over',big:'Too big for this paper: it needs at least {a}. Use a bigger sheet, or tape two together.',alt:'To save paper, wrap this one around its longest side.',hint:'Every cut runs straight from edge to edge. The red numbers show the order to cut in.',empty:'Fill in the sizes to see how the pieces fit.',board:'How to cut the paper'},
+pl:{open:'Pakujesz kilka prezentów?',head:'Kilka prezentów, jedna rolka',by:'Dodaj prezenty i papier, który masz. Kawałki zostaną ułożone tak, żeby zmarnować go jak najmniej.',paper:'Twój papier',gifts:'Twoje prezenty',W:'Szerokość',L:'Długość',H:'Wysokość',D:'Średnica',O:'Średnica',gift:'Prezent {a}',name:'Nazwa prezentu',add:'Dodaj prezent',del:'Usuń: {g}',less:'O jeden mniej: {g}',plus:'O jeden więcej: {g}',see:'Pokaż jak',use:'Potrzebny papier',rolls:'Rolki lub arkusze',from:'Zostanie {a}',none:'Nic nie zostanie',saved:'Oszczędność',vs:'w porównaniu z cięciem jeden po drugim',rib:'Wstążka na wszystkie',left:'Zostanie {a}',big:'Za duży na ten papier: potrzeba co najmniej {a}. Użyj większego arkusza albo sklej dwa razem.',alt:'Żeby oszczędzić papier, owiń ten prezent wokół najdłuższego boku.',hint:'Każde cięcie biegnie prosto od brzegu do brzegu. Czerwone liczby pokazują kolejność cięcia.',empty:'Uzupełnij wymiary, żeby zobaczyć układ.',board:'Jak pociąć papier'},
+de:{open:'Mehrere Geschenke einpacken?',head:'Mehrere Geschenke, eine Rolle',by:'Trag deine Geschenke und dein Papier ein. Die Stücke werden so angeordnet, dass möglichst wenig übrig bleibt.',paper:'Dein Papier',gifts:'Deine Geschenke',W:'Breite',L:'Länge',H:'Höhe',D:'Durchm.',O:'Durchmesser',gift:'Geschenk {a}',name:'Name des Geschenks',add:'Geschenk hinzufügen',del:'{g} entfernen',less:'Eins weniger: {g}',plus:'Eins mehr: {g}',see:'So geht’s',use:'Benötigtes Papier',rolls:'Rollen oder Bögen',from:'{a} bleiben übrig',none:'Nichts bleibt übrig',saved:'Gespart',vs:'im Vergleich zum Zuschneiden nacheinander',rib:'Band für alle',left:'{a} übrig',big:'Zu groß für dieses Papier: Es braucht mindestens {a}. Nimm einen größeren Bogen oder kleb zwei zusammen.',alt:'Um Papier zu sparen, wickle dieses Geschenk um die längste Seite.',hint:'Jeder Schnitt geht gerade von Kante zu Kante. Die roten Zahlen zeigen die Reihenfolge.',empty:'Gib die Maße ein, um die Anordnung zu sehen.',board:'So schneidest du das Papier zu'},
+es:{open:'¿Vas a envolver varios regalos?',head:'Varios regalos, un solo rollo',by:'Añade tus regalos y el papel que tienes. Las piezas se colocan para desperdiciar lo menos posible.',paper:'Tu papel',gifts:'Tus regalos',W:'Ancho',L:'Largo',H:'Alto',D:'Diámetro',O:'Diámetro',gift:'Regalo {a}',name:'Nombre del regalo',add:'Añadir un regalo',del:'Quitar {g}',less:'Uno menos: {g}',plus:'Uno más: {g}',see:'Ver cómo',use:'Papel necesario',rolls:'Rollos u hojas',from:'Sobran {a}',none:'No sobra nada',saved:'Ahorro',vs:'frente a cortar uno tras otro',rib:'Cinta para todos',left:'Sobran {a}',big:'Demasiado grande para este papel: necesita al menos {a}. Usa una hoja mayor o une dos con cinta adhesiva.',alt:'Para ahorrar papel, envuelve este regalo alrededor de su lado más largo.',hint:'Cada corte va recto de borde a borde. Los números rojos indican el orden.',empty:'Rellena las medidas para ver la distribución.',board:'Cómo cortar el papel'},
+fr:{open:'Plusieurs cadeaux à emballer ?',head:'Plusieurs cadeaux, un seul rouleau',by:'Ajoutez vos cadeaux et le papier dont vous disposez. Les morceaux sont disposés pour en gaspiller le moins possible.',paper:'Votre papier',gifts:'Vos cadeaux',W:'Largeur',L:'Longueur',H:'Hauteur',D:'Diamètre',O:'Diamètre',gift:'Cadeau {a}',name:'Nom du cadeau',add:'Ajouter un cadeau',del:'Retirer {g}',less:'Un de moins : {g}',plus:'Un de plus : {g}',see:'Voir comment',use:'Papier nécessaire',rolls:'Rouleaux ou feuilles',from:'Il reste {a}',none:'Il ne reste rien',saved:'Économie',vs:'par rapport à une découpe l’un après l’autre',rib:'Ruban pour tous',left:'Reste {a}',big:'Trop grand pour ce papier : il faut au moins {a}. Prenez une feuille plus grande ou collez-en deux ensemble.',alt:'Pour économiser du papier, emballez ce cadeau autour de son côté le plus long.',hint:'Chaque coupe va tout droit d’un bord à l’autre. Les chiffres rouges indiquent l’ordre.',empty:'Indiquez les dimensions pour voir la disposition.',board:'Comment découper le papier'}
+}).forEach(([l,m])=>{LANG[l].m=m});
 for(const k in SHAPES)Object.assign(LANG.en[k],{name:SHAPES[k].name,fields:SHAPES[k].fields.map(f=>f[0]),steps:SHAPES[k].steps.map(s=>[s[0],s[1]])});
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // a ?lang= link wins, then the last choice made here, then the browser's languages
@@ -416,6 +467,7 @@ function drop(sel,short=o=>o.textContent){
   sel.sync()}
 function page(){TR=LANG[lang];document.documentElement.lang=lang;document.title=TR.title;$('lang').value=lang;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=e.dataset.t==='title'?TR.title:TR.ui[e.dataset.t];
+  for(const e of document.querySelectorAll('[data-m]'))e.textContent=TR.m[e.dataset.m];
   for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',TR.ui[e.dataset.a]);
   for(const e of document.querySelectorAll('select'))if(e.sync)e.sync()}
 $('lang').innerHTML=Object.entries(LANG).map(([k,v])=>`<option value="${k}" lang="${k}">${v.label}</option>`).join('');page();
@@ -434,7 +486,7 @@ const fingers=o=>o>4.3?0:o>2.6?1:2,partUp=p=>p>.7?0:p>.6?1:2,hands=h=>h>15?1:0;
 // step text follows the size in use
 const words=(x,g)=>x.replace('{f}',TR.f[fingers(g.ov)]).replace('{p}',TR.p[partUp(g.part)]).replace('{h}',TR.h[hands(g.h)]);
 let key='box',sh,T0,END,used,geo,flight=null,flown=false;
-const hook={cancel(){},rebuild(){},typed(){}};
+const hook={multi(){},cancel(){},rebuild(){},typed(){}};
 let cur='',calm=false;
 const defaults=k=>SHAPES[k].fields.map(f=>f[1]);
 const texts=()=>TR[key].steps.map(s=>words(s[1],geo));
@@ -480,7 +532,7 @@ const pickShape=k=>{setShape(k);playing=!still;jump(still?1:0)};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;pickShape(k);$('pick').querySelector(`[data-k=${k}]`).focus();try{location.hash=k}catch{}}});
 let swap;
 $('lang').addEventListener('change',e=>{lang=e.target.value;store.set('wrap-lang',lang);clearTimeout(swap);
-  const set=()=>{page();calm=true;setShape(key);ui();calm=false;draw();document.body.classList.remove('swap')};
+  const set=()=>{page();calm=true;setShape(key);ui();calm=false;hook.multi();draw();document.body.classList.remove('swap')};
   if(still)set();else{document.body.classList.add('swap');swap=setTimeout(set,140)}
   try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.hasOwn(SHAPES,k)&&k!==key)pickShape(k)});
@@ -492,6 +544,143 @@ $('next').addEventListener('click',()=>jump(stepAt()+1));
 $('ol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){jump(+b.dataset.i);if(!still)playing=true;ui()}});
 addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,input,select')){e.preventDefault();toggle()}});
 setShape(Object.hasOwn(SHAPES,location.hash.slice(1))?location.hash.slice(1):'box');jump(still?1:0);
+// ---- several gifts on one roll
+// x runs along the roll, y across it. Every piece is cut from a free rectangle that is then split in two by a straight cut,
+// so any layout can be cut out with edge-to-edge cuts. items: [{alts:[[w,h,penalty]…]}]
+function packer(items,W,L){
+  let seed=7;const rnd=()=>((seed=Math.imul(seed^seed>>>15,1|seed)+0x6d2b79f5|0)>>>0)/4294967296,e=1e-6,n=items.length;
+  const alts=items.map(it=>it.alts.flatMap(([a,b,p])=>[[a,b,p],[b,a,p]]).filter(q=>q[0]<=L+e&&q[1]<=W+e));
+  const area=items.map(it=>it.alts[0][0]*it.alts[0][1]),side=items.map(it=>Math.max(...it.alts[0]));
+  const lay=g=>{const S=[],out=[];let pen=0;
+    for(const i of g.o){let b=null,bs=1e18;
+      const look=(k,used,fr)=>fr.forEach((f,fi)=>{for(const q of alts[i]){if(q[0]>f[2]+e||q[1]>f[3]+e)continue;
+        const grow=Math.max(0,f[0]+q[0]-used),s=grow*g.a+Math.min(f[3]-q[1],grow>0?1e9:f[2]-q[0])*g.b+q[0]*g.c+q[2]*2;if(s<bs){bs=s;b=[k,fi,q]}}});
+      S.forEach((s,k)=>look(k,s.used,s.free));
+      if(!b){S.push({used:0,free:[[0,0,L,W]]});look(S.length-1,0,S[S.length-1].free)}
+      const s=S[b[0]],f=s.free.splice(b[1],1)[0],[w,h]=b[2];pen+=b[2][2];out[i]={s:b[0],x:f[0],y:f[1],w,h,q:b[2]};s.used=Math.max(s.used,f[0]+w);
+      if(g.t[i]){s.free.push([f[0]+w,f[1],f[2]-w,f[3]],[f[0],f[1]+h,w,f[3]-h])}else s.free.push([f[0]+w,f[1],f[2]-w,h],[f[0],f[1]+h,f[2],f[3]-h]);
+      s.free=s.free.filter(r=>r[2]>.5&&r[3]>.5)}
+    const used=S.map(s=>s.used),total=used.reduce((a,b)=>a+b,0);return{out,used,total,cost:S.length*1e5+total+pen}};
+  const idx=[...Array(n).keys()],by=k=>[...idx].sort((a,b)=>k[b]-k[a]),starts=[];
+  for(const o of[by(side),by(area)])for(const c of[0,.3])for(const t of[true,false])starts.push({o,a:1,b:.2,c,t:idx.map(()=>t)});
+  let cur=null,best=null,k=0,stale=0;
+  const low=items.reduce((s,_,i)=>s+Math.min(...alts[i].map(q=>q[0]*q[1])),0)/W;
+  return{get best(){return best},get done(){return n<2&&k>8||!!best&&best.used.length===1&&best.total<=low+.05},
+    run(ms){const end=performance.now()+ms;do{let g;
+      if(k<starts.length)g=starts[k];
+      else{const p=stale>400?(stale=0,best.g):cur.g;g={o:[...p.o],a:p.a,b:p.b,c:p.c,t:[...p.t]};const m=1+(rnd()*3|0);
+        for(let j=0;j<m;j++){const r=rnd(),x=rnd()*n|0,y=rnd()*n|0;if(r<.4)[g.o[x],g.o[y]]=[g.o[y],g.o[x]];else if(r<.6)g.o.splice(y,0,g.o.splice(x,1)[0]);else if(r<.85)g.t[x]=!g.t[x];else{g.a=.4+rnd()*1.6;g.b=rnd();g.c=rnd()*.8}}}
+      k++;stale++;const r=lay(g);r.g=g;
+      if(!cur||r.cost<=cur.cost+e||rnd()<.002)cur=r;if(!best||r.cost<best.cost-1e-4){best=r;stale=0}
+    }while(performance.now()<end&&!this.done);return this}}}
+// the order to cut in: split the sheet by straight edge-to-edge cuts until every piece is free
+function cutOrder(ps,W,L){const cuts=[],e=1e-4;let ok=true;
+  const go=(r,x0,y0,x1,y1)=>{if(!r.length)return;const mx=Math.max(...r.map(p=>p.x+p.w)),my=Math.max(...r.map(p=>p.y+p.h));
+    const all=(k,s,m)=>r.every(p=>p[k]+p[s]>m-e);
+    // the leftover roll comes off first; other edges are only trimmed together when every piece ends there
+    if(mx<x1-e&&(x1===L&&y0===0&&y1===W||all('x','w',mx))){cuts.push([mx,y0,mx,y1]);x1=mx}if(my<y1-e&&all('y','h',my)){cuts.push([x0,my,x1,my]);y1=my}
+    if(r.length<2){const p=r[0];if(p.x>x0+e)cuts.push([p.x,y0,p.x,y1]);if(p.y>y0+e)cuts.push([Math.max(x0,p.x),p.y,x1,p.y]);return}
+    // of all the straight cuts possible here, take the one that keeps the most equal pieces together, so one cut trims them all
+    const split=(k,s,k2,s2,end)=>{let b=null;for(const c of[...new Set(r.map(p=>p[k]+p[s]))].sort((a,b)=>a-b)){if(c>=end-e||!r.every(p=>p[k]+p[s]<=c+e||p[k]>=c-e))continue;
+      const l=r.filter(p=>p[k]+p[s]<=c+e),far=l.map(p=>p[k2]+p[s2]);if(!b||Math.max(...far)-Math.min(...far)<e)b={c,l,m:r.filter(p=>!l.includes(p))}}return b};
+    let b=split('x','w','y','h',x1);if(b){cuts.push([b.c,y0,b.c,y1]);go(b.l,x0,y0,b.c,y1);go(b.m,b.c,y0,x1,y1);return}
+    b=split('y','h','x','w',y1);if(b){cuts.push([x0,b.c,x1,b.c]);go(b.l,x0,y0,x1,b.c);go(b.m,x0,b.c,x1,y1);return}
+    ok=false};
+  go(ps,0,0,L,W);return ok?cuts:null}
+{
+const MAX=60,TINT=['#ffc2cf','#c6d1ff','#ffdf9e','#bdebcf','#e6caf7','#ffcdb0','#b9e6f2','#e3e6a4'],DIM={box:['L','W','H'],ball:['O'],tube:['L','D'],bottle:['H','D']};
+const make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const say=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+let M=store.get('wrap-multi'),nid=1,hot=null,run=0,later=0,fit=null,rolls=null;
+// switching units and back returns the number that was typed, not a rounded one
+const typed=new Map(),conv=(v,to)=>{const x=parseFloat(v);if(!(x>0))return v;const old=typed.get(to+v);if(old)return old;const c=String(Math.round(x*(to==='in'?1/2.54:2.54)*10)/10);typed.set((to==='in'?'cm':'in')+c,String(v));return c};
+const start=()=>{const u=$('bu').value;return{u,w:u==='cm'?'70':'30',l:u==='cm'?'200':'120',g:[{s:key,d:sh.fields.map((f,i)=>$('d'+i).value),q:1,n:''},{s:'box',d:u==='cm'?['20','15','8']:['8','6','3'],q:1,n:''}]}};
+if(!(M&&(M.u==='cm'||M.u==='in')&&Array.isArray(M.g)&&M.g.every(g=>g&&Object.hasOwn(DIM,g.s)&&Array.isArray(g.d)&&g.d.length===DIM[g.s].length&&g.q>=1&&g.q<=MAX)))M=null;
+const tint=()=>{const used=M.g.map(g=>g.c);let i=0;while(used.includes(i)&&i<TINT.length)i++;return i<TINT.length?i:M.g.length%TINT.length};
+const seedIds=()=>M.g.forEach(g=>{g.id=nid++;delete g.c});
+const save=()=>store.set('wrap-multi',{u:M.u,w:M.w,l:M.l,open:$('multi').classList.contains('open'),g:M.g.map(({s,d,q,n})=>({s,d,q,n}))});
+const nameOf=g=>g.n.trim()||say(TR.m.gift,{a:M.g.indexOf(g)+1}),pieces=()=>M.g.reduce((a,g)=>a+g.q,0),len=v=>`${n1(v)} ${unit(M.u)}`,two=(a,b)=>`${n1(a)} × ${n1(b)} ${unit(M.u)}`;
+// the paper a gift needs: [around, along]. A box may also be wrapped around its longest side, which sometimes fits better
+function need(g){const d=g.d.map(parseFloat),c=M.u==='cm';if(d.some(v=>!(v>0)))return null;const r=SHAPES[g.s].cut(d,c),alts=[[...r[0],0]];
+  if(g.s==='box'){const[L,W,H]=[...d].sort((a,b)=>b-a);if(L>W*1.05)alts.push([2*(L+H)+Math.min(c?5:2,.55*L),W+2*Math.min(.75*H,Math.max(L/2,H/2+(c?1:.4))),c?4:1.6])}
+  return{alts,rib:r[2]}}
+const fits=([a,b],W,L)=>a<=L+1e-6&&b<=W+1e-6||b<=L+1e-6&&a<=W+1e-6;
+function solve(){save();clearTimeout(later);const me=++run,W=parseFloat(M.w),L=parseFloat(M.l),okP=W>0&&L>0,items=[];let rib=0;
+  for(const g of M.g){const n=g.need=need(g);g.big=false;if(!n)continue;if(okP&&!n.alts.some(a=>fits(a,W,L))){g.big=true;continue}rib+=n.rib*g.q;for(let i=0;i<g.q;i++)items.push({g,i,alts:n.alts})}
+  if(!okP||!items.length){fit=null;notes();draw2();return}
+  const p=packer(items,W,L);p.run(14);
+  const put=()=>{const b=p.best;fit={W,L,used:b.used,rib,ps:b.out.map((o,k)=>({...o,g:items[k].g,i:items[k].i})),
+    one:items.reduce((t,it)=>t+Math.min(...it.alts.flatMap(([a,b])=>[[a,b],[b,a]]).filter(q=>q[0]<=L+1e-6&&q[1]<=W+1e-6).map(q=>q[0])),0)};
+    // fullest rolls first, so the leftover is on the last one
+    const o=[...b.used.keys()].sort((x,y)=>b.used[y]-b.used[x]);fit.used=o.map(k=>b.used[k]);fit.ps.forEach(q=>q.s=o.indexOf(q.s));notes();draw2()};
+  if(!rolls)put();
+  // refine in short slices so the page stays smooth, then let the pieces glide into place
+  let left=Math.min(34,8+items.length*2);const more=()=>{if(me!==run)return;if(p.done||left--<=0){put();return}p.run(9);setTimeout(more,4)};more()}
+const soon=()=>{clearTimeout(later);later=setTimeout(solve,160)};
+function notes(){for(const g of M.g){const el=g.el;if(!el)continue;const cut=el.querySelector('.cut'),nt=el.querySelector('.note'),p=fit&&fit.ps.filter(q=>q.g===g),alt=p&&p.some(q=>q.q[2]>0),a=g.need&&(alt&&p.every(q=>q.q[2]>0)?g.need.alts[1]:g.need.alts[0]);
+  cut.textContent=a?two(a[0],a[1]):'';let x='';if(g.big){const b=[...g.need.alts].sort((p,q)=>Math.min(p[0],p[1])-Math.min(q[0],q[1]))[0];x=say(TR.m.big,{a:two(Math.min(b[0],b[1]),Math.max(b[0],b[1]))})}else if(alt)x=TR.m.alt;
+  nt.textContent=x;nt.hidden=!x;nt.classList.toggle('bad',g.big)}}
+// ---- the drawing
+const board=$('board'),els=new Map();let inkT=0;
+function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replaceChildren();els.clear();rolls=null;board.style.height='';$('mhint').textContent=TR.m.empty;return}
+  const{W,L,used,ps}=fit,n=used.length,last=used[n-1],tot=used.reduce((a,b)=>a+b,0),cell=(a,b,c)=>{const d=make('div');d.append(make('span','',a),make('strong','',b));if(c)d.append(make('span','',c));return d};
+  const saved=Math.round((fit.one-tot)*10)/10,rest=L-last>.05?say(TR.m.from,{a:two(W,L-last)}):TR.m.none;
+  sum.replaceChildren(...(n>1?[cell(TR.m.rolls,String(n),rest)]:[cell(TR.m.use,len(tot),rest)]),...(saved>=1&&n===1&&ps.length>1?[cell(TR.m.saved,len(saved),TR.m.vs)]:[]),cell(TR.m.rib,len(fit.rib)));
+  $('mhint').textContent=TR.m.hint;board.setAttribute('aria-label',TR.m.board);
+  const cw=board.clientWidth;if(!cw)return;
+  const flat=cw>=560,top=Math.max(...used),show=Math.min(L,Math.max(top*1.16,top+W*.22)),cropped=show<L*.94,S=cropped?show:L,rw=cropped?20:0;
+  const k=flat?Math.min((cw-rw)/S,(n>6?170:n>2?250:360)/W):Math.min(cw/W,Math.max(620,cw*1.5)/S),gap=26,keep=new Set();
+  const place=(id,cls,x,y,w,h,s,fill)=>{keep.add(id);let e=els.get(id);const fresh=!e;if(fresh){e=make(cls==='pc'?'button':'div',cls+(cls==='pc'?' new':''));if(cls==='pc')e.type='button';els.set(id,e);board.append(e)}
+    const off=s*((flat?W:S)*k+rw*(flat?0:1)+gap),[a,b,c,d]=flat?[x*k,y*k,w*k,h*k]:[y*k,x*k,h*k,w*k];Object.assign(e.style,{left:a+'px',top:b+off+'px',width:c+'px',height:d+'px'});fill&&fill(e,c,d);
+    if(fresh&&cls==='pc')requestAnimationFrame(()=>e.classList.remove('new'));return e};
+  used.forEach((u,s)=>{place('s'+s,'sheet',0,0,S,W,s);
+    if(S-u>.3)place('r'+s,'rest',u,0,S-u,W,s,(e,w,h)=>{const t=say(TR.m.left,{a:len(L-u)});e.textContent=w>66&&h>34?t:'';e.title=t});
+    if(cropped){const e=place('e'+s,'roll',S,-4/k,rw/k,W+8/k,s);e.style.setProperty('--to',flat?'to right':'to bottom')}});
+  ps.forEach(q=>place('p'+q.g.id+'-'+q.i,'pc',q.x,q.y,q.w,q.h,q.s,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;
+    e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46)e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)}));
+  for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}
+  board.style.height=n*((flat?W:S)*k+rw*(flat?0:1))+(n-1)*gap+'px';
+  // cut lines and their order, drawn once the pieces have settled
+  let svg=board.querySelector('svg');if(svg)svg.remove();svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',cw);svg.setAttribute('height',1);svg.setAttribute('aria-hidden','true');svg.classList.add('off');
+  let h='';used.forEach((u,s)=>{const cuts=cutOrder(ps.filter(p=>p.s===s),W,L)||[],off=s*((flat?W:S)*k+rw*(flat?0:1)+gap),tag=[];
+    cuts.forEach(([x0,y0,x1,y1],i)=>{const c=flat?[x0*k,y0*k,x1*k,y1*k]:[y0*k,x0*k,y1*k,x1*k];c[1]+=off;c[3]+=off;h+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+      // put the number on its line, sliding along until it is clear of the others
+      const ln=hypot2(c),sx=(c[2]-c[0])/ln,sy=(c[3]-c[1])/ln;let at=Math.min(13,ln/2),b=[c[0]+sx*at,c[1]+sy*at];while(tag.some(q=>hypot2([...q,...b])<19)&&at<ln-12){at+=6;b=[c[0]+sx*at,c[1]+sy*at]}tag.push(b);
+      if(cuts.length<26&&ln>16)h+=`<g><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#d3132f"/><text x="${b[0]}" y="${b[1]+4}" text-anchor="middle" font-size="11.5" font-weight="650" fill="#fff">${i+1}</text></g>`})});
+  svg.innerHTML=h.replace(/(<line[^>]*>)|(<g>.*?<\/g>)/g,(m,a)=>a||'')+(h.match(/<g>.*?<\/g>/g)||[]).join('');board.append(svg);clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120);rolls=n}
+const hypot2=c=>Math.hypot(c[2]-c[0],c[3]-c[1]);
+const heat=id=>{if(hot===id)return;hot=id;board.classList.toggle('hush',id!=null);for(const[k,e]of els)if(k[0]==='p')e.classList.toggle('hot',+e.dataset.g===id);for(const g of M.g)g.el&&g.el.classList.toggle('hot',g.id===id)};
+board.addEventListener('pointerover',e=>{const p=e.target.closest('.pc');heat(p?+p.dataset.g:null)});board.addEventListener('pointerleave',()=>heat(null));
+board.addEventListener('click',e=>{const p=e.target.closest('.pc'),g=p&&M.g.find(g=>g.id===+p.dataset.g);if(g){g.el.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});g.el.querySelector('.ds input').focus({preventScroll:true})}});
+// ---- the list
+function card(g){if(g.c==null)g.c=tint();const el=g.el=make('div','gift');el.style.setProperty('--c',TINT[g.c]);el.setAttribute('role','group');
+  const nm=make('input','nm');nm.maxLength=24;nm.value=g.n;nm.setAttribute('aria-label',TR.m.name);nm.addEventListener('input',()=>{g.n=nm.value;save();if(fit)draw2();label()});
+  const x=make('button','ic x','×');x.type='button';x.addEventListener('click',()=>{const i=M.g.indexOf(g);M.g.splice(i,1);heat(null);const h=el.offsetHeight;el.inert=true;const go=()=>el.remove();if(still)go();else el.animate([{height:h+'px',opacity:1},{height:0,opacity:0,paddingBlock:0,marginBottom:'-10px'}],{duration:220,easing:'ease-out'}).onfinish=go;if(!still)el.style.overflow='hidden';label();solve();const n=M.g[Math.min(i,M.g.length-1)];(n?n.el.querySelector('.x'):$('addg')).focus({preventScroll:true})});
+  const top=make('div','top');top.append(make('i','dot'),nm,x);
+  const sel=make('select');sel.id='ms'+g.id;sel.setAttribute('aria-label',TR.ui.shape);for(const s in SHAPES){const o=make('option','',TR[s].name);o.value=s;sel.append(o)}sel.value=g.s;
+  const row=make('div','row'),ds=make('div','ds'),holder=make('div');holder.append(sel);row.append(holder,ds);
+  const dims=()=>ds.replaceChildren(...DIM[g.s].map((k,i)=>{const l=make('label','',TR.m[k]),p=make('input');p.type='number';p.inputMode='decimal';p.min=1;p.step='any';p.value=g.d[i];p.addEventListener('input',()=>{g.d[i]=p.value;soon()});l.append(p);return l}));dims();
+  sel.addEventListener('change',()=>{g.s=sel.value;g.d=SHAPES[g.s].fields.map(f=>M.u==='cm'?String(f[1]):conv(f[1],'in'));dims();solve()});
+  const end=make('div','end'),q=make('div','qty'),less=make('button','ic','−'),plus=make('button','ic','+'),num=make('b','',g.q),see=make('button','see',TR.m.see);less.type=plus.type=see.type='button';
+  const step=d=>{g.q=Math.max(1,g.q+d);num.textContent=g.q;label();soon()};less.addEventListener('click',()=>step(-1));plus.addEventListener('click',()=>{if(pieces()<MAX)step(1)});q.append(less,num,plus);
+  see.addEventListener('click',()=>{const d=g.d.map(parseFloat);if(d.some(v=>!(v>0)))return;if(g.s==='box')d.sort((a,b)=>b-a);store.set('wrap-'+g.s,d.map(String));store.set('wrap-unit',M.u);store.set('wrap-used-'+g.s,d.map(v=>v*(M.u==='cm'?1:2.54)));pickShape(g.s);try{history.replaceState(null,'',location.pathname+location.search+'#'+g.s)}catch{}scrollTo({top:0,behavior:still?'auto':'smooth'})});
+  end.append(q,make('span','cut'),see);const nt=make('div','note');nt.hidden=true;el.append(top,row,end,nt);
+  el.addEventListener('pointerenter',()=>heat(g.id));el.addEventListener('pointerleave',()=>heat(null));
+  return el}
+function label(){const full=pieces()>=MAX;$('addg').disabled=full;M.g.forEach((g,i)=>{const e=g.el,o={g:nameOf(g)};e.setAttribute('aria-label',o.g);e.querySelector('.nm').placeholder=say(TR.m.gift,{a:i+1});e.querySelector('.x').setAttribute('aria-label',say(TR.m.del,o));const[a,b]=e.querySelectorAll('.qty button');a.setAttribute('aria-label',say(TR.m.less,o));b.setAttribute('aria-label',say(TR.m.plus,o));a.disabled=g.q<2;b.disabled=full})}
+function chips(){const c=M.u==='cm'?[[70,200],[70,500],[100,200],[50,70]]:[[30,120],[30,240],[40,180],[20,28]];$('chips').replaceChildren(...c.map(([w,l])=>{const b=make('button','',`${w} × ${l}`);b.type='button';b.setAttribute('aria-pressed',+M.w===w&&+M.l===l);b.addEventListener('click',()=>{M.w=$('mpw').value=String(w);M.l=$('mpl').value=String(l);press();solve()});return b}))}
+const press=()=>[...$('chips').children].forEach(b=>{const[w,l]=b.textContent.split(' × ');b.setAttribute('aria-pressed',+M.w===+w&&+M.l===+l)});
+function list(){$('mpw').value=M.w;$('mpl').value=M.l;$('mu').value=M.u;$('gifts').replaceChildren(...M.g.map(g=>card(g)));M.g.forEach(g=>drop($('ms'+g.id)));if($('mu').sync)$('mu').sync();chips();label()}
+function text2(){$('mun').textContent=TR.units;$('mu').setAttribute('aria-label',TR.units);$('mu').options[1].textContent=TR.inches;if(!M||!built)return;list();notes();draw2()}
+let built=false;const build=()=>{if(built)return;built=true;if(!M)M=start();seedIds();M.g.forEach(g=>{g.n=String(g.n||'').slice(0,24)});$('mun').textContent=TR.units;list();solve()};
+hook.multi=text2;text2();drop($('mu'));
+for(const[id,k]of[['mpw','w'],['mpl','l']])$(id).addEventListener('input',e=>{M[k]=e.target.value;press();soon()});
+$('mu').addEventListener('change',e=>{const u=e.target.value;M.w=conv(M.w,u);M.l=conv(M.l,u);M.g.forEach(g=>{g.d=g.d.map(v=>conv(v,u))});M.u=u;list();solve()});
+$('addg').addEventListener('click',()=>{if(pieces()>=MAX)return;const c=M.u==='cm',g={id:nid++,s:'box',d:c?['20','15','8']:['8','6','3'],q:1,n:''};g.c=tint();M.g.push(g);const el=card(g);$('gifts').append(el);drop($('ms'+g.id));label();if(!still)el.animate([{opacity:0,transform:'translateY(-8px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.4,.5,1)'});solve();const i=el.querySelector('.ds input');i.focus({preventScroll:true});i.select();el.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})});
+const toggle2=(on,quiet)=>{const s=$('multi');if(on)build();s.classList.toggle('open',on);s.inert=!on;$('more').setAttribute('aria-expanded',on);s.classList.remove('done');clearTimeout(toggle2.t);if(on){toggle2.t=setTimeout(()=>s.classList.add('done'),still||quiet?0:470);draw2();if(!quiet)setTimeout(()=>$('more').scrollIntoView({block:'start',behavior:still?'auto':'smooth'}),still?0:120)}save()};
+$('more').addEventListener('click',()=>toggle2(!$('multi').classList.contains('open')));
+new ResizeObserver(()=>{if(built&&fit)draw2()}).observe($('board').parentElement);
+if(M&&store.get('wrap-multi').open)toggle2(true,true)}
 
 // ---- 3D scene, 1 unit = 10 cm
 function start(){

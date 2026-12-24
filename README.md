@@ -1,6 +1,6 @@
 # How to wrap a gift
 
-An animated 3D guide to wrapping a box, ball, tube or bottle in paper, sized by eye with no ruler. A calculator gives paper and ribbon sizes for anyone who would rather measure.
+An animated 3D guide to wrapping a box, ball, tube or bottle in paper, sized by eye with no ruler. A calculator gives paper and ribbon sizes for anyone who would rather measure. For several gifts, it arranges all the pieces on your roll or sheet to waste as little paper as possible and shows the order to cut in.
 
 Available in English, Polish, German, Spanish and French. It opens in the browser's language; add `?lang=pl` (or `en`, `de`, `es`, `fr`) to link to a specific one.
 
