@@ -129,7 +129,7 @@ box:{name:'Box',steps:[
 ['Repeat at the other end','Slide the paper snug first, then make the same folds: sides in, upper flap down, lower flap up, tape.',7,[-62,26,6.4,-1.3,.5,0]],
 ['Turn it over','The long seam and all the tape on it are now underneath.',4,[-30,28,8,0,.8,0]],
 ['Run the ribbon around','Lay the middle of the ribbon on top and take both ends underneath. Cross them there with a quarter turn, then bring them up the other two sides.',6,[30,28,7.4,0,.7,0]],
-['Tie the bow','Knot the ends tightly under the crossing ribbon, tie two even loops, and trim the tails at an angle.',5.5,[34,30,7.3,0,.68,0]]],
+['Tie the bow','Knot the ends tightly under the crossing ribbon, tie two even loops, and snip a V into each tail.',5.5,[34,30,7.3,0,.68,0]]],
  fields:[['Longest side',32],['Middle side',22],['Shortest side',10]],
  cut(d,c){const[L,W,H]=[...d].sort((a,b)=>b-a),E=Math.min(.75*H,Math.max(W/2,H/2+(c?1:.4)));return[[2*(W+H)+Math.min(c?5:2,.55*W),L+2*E],`Around the box × along it. Leave ${n1(E)} past each end.`,2*L+2*W+4*H+(c?60:24)]}},
 ball:{name:'Ball',steps:[
@@ -277,19 +277,31 @@ const white=new THREE.Color(1,1,1),redT=col(0xff5068);
 const surplus=(ms,tint,gone,see=0)=>ms.forEach(m=>{m.visible=gone<.999;m.scale.set(1+.12*gone,1,1+.12*gone);const o=(1-mix(.1,.45,see)*tint)*(1-gone);
   m.material.color.copy(white).lerp(redT,tint);m.material.emissive.copy(redT).multiplyScalar(.42*tint);m.material.opacity=o;const tr=o<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.castShadow=m.material.side===THREE.FrontSide&&gone<.3});
 const nrm=v=>{const l=hypot(...v);return v.map(x=>x/l)};
-const rm=M(0xe11d3c,{side:THREE.DoubleSide,roughness:.38,shadowSide:THREE.DoubleSide});
-function strip(path,side,width){const v=[],ix=[];path.forEach((p,i)=>{const w=width(i/(path.length-1))/2;for(const s of[-1,1])v.push(p[0]+s*w*side[0],p[1]+s*w*side[1],p[2]+s*w*side[2]);if(i){const k=2*i;ix.push(k-2,k-1,k,k-1,k+1,k)}});
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,rm);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData.n=path.length-1;return m}
-const show=(m,k)=>{m.visible=k>.001;m.geometry.setDrawRange(0,6*Math.round(k*m.userData.n))};
+const rplain=M(0xe11d3c,{side:THREE.DoubleSide,roughness:.38,shadowSide:THREE.DoubleSide});
+// satin ribbon with a fine woven line along each edge
+const rtex=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d');x.fillStyle='#e11d3c';x.fillRect(0,0,4,128);x.fillStyle='#ff9aac';x.fillRect(0,11,4,5);x.fillRect(0,112,4,5);const q=new THREE.CanvasTexture(c);q.encoding=THREE.sRGBEncoding;q.anisotropy=8;return q})();
+const rm=M(0xffffff,{map:rtex,side:THREE.DoubleSide,roughness:.36,shadowSide:THREE.DoubleSide});
+function strip(path,side,width){const v=[],ix=[],uv=[];path.forEach((p,i)=>{const w=width(i/(path.length-1))/2;for(const s of[-1,1])v.push(p[0]+s*w*side[0],p[1]+s*w*side[1],p[2]+s*w*side[2]),uv.push(0,(s+1)/2);if(i){const k=2*i;ix.push(k-2,k-1,k,k-1,k+1,k)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,rm);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData.n=path.length-1;return m}
+const show=(m,k)=>{m.visible=k>.001;m.geometry.setDrawRange(0,6*(m.userData.w||1)*Math.round(k*m.userData.n))};
 function resample(c,n){const seg=[];let tot=0;for(let i=1;i<c.length;i++){const l=hypot(...c[i].map((v,k)=>v-c[i-1][k]));seg.push([tot,l]);tot+=l}
   const s=new Set();for(let i=0;i<=n;i++)s.add(i/n*tot);seg.forEach(q=>s.add(q[0]));
   return[...s].sort((a,b)=>a-b).map(x=>{let i=0;while(i<seg.length-1&&x>seg[i][0]+seg[i][1])i++;const f=(x-seg[i][0])/seg[i][1];return c[i].map((v,k)=>mix(v,c[i+1][k],f))})}
-// hang: both tails fall forward, for a bow tied on a neck
-function makeBow(parent,hang){const bow=new THREE.Group();parent.add(bow);
-  const loops=[1,-1].map(s=>{const p=[];for(let i=0;i<=48;i++){const u=i/48,q=sin(PI*u);p.push([s*1.02*q,.1+.27*sin(2*PI*u)+.3*q,(hang?1:s)*.1*sin(2*PI*u)])}const g=new THREE.Group();g.add(strip(p,[0,0,1],u=>.14+.26*sin(PI*u)));bow.add(g);return g});
-  const tails=[1,-1].map(s=>{const p=[];for(let i=0;i<=30;i++){const u=i/30;p.push([s*.35*u,.1*(1-u)+.03+.09*sin(u*PI*2.5)**2,(hang?1:s)*.9*u])}const m=strip(p,[.93,0,hang?-.36*s:-.36],u=>.13+.13*Math.min(1,u*3));bow.add(m);return m});
-  const knot=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),rm);knot.position.y=.12;knot.castShadow=true;bow.add(knot);
-  return{g:bow,set(kn,lo,ta){knot.visible=kn>0;knot.scale.set(kn,.85*kn,1.05*kn);loops.forEach(g=>{g.visible=lo>0;g.scale.set(lo,mix(.3,1,lo),mix(.5,1,lo))});tails.forEach(m=>show(m,ta))}}}
+// curved ribbon: at(u,v) gives a point, u along the ribbon 0..1, v across it -1..1
+function cloth(nu,nv,at){const p=[],uv=[],ix=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){p.push(...at(i/nu,2*j/nv-1));uv.push(0,j/nv);if(i&&j){const d=i*(nv+1)+j,b=d-nv-1;ix.push(b-1,b,d-1,b,d,d-1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,rm);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.userData={n:nu,w:nv};return m}
+// drape(x,z): where a point of the flat tails ends up on the surface under the bow, as [x, drop, z]
+function makeBow(parent,drape=(x,z)=>[x,0,z]){const bow=new THREE.Group();parent.add(bow);
+  // teardrop loops, gathered into pleats at the knot
+  const loops=[1,-1].map(s=>{const m=cloth(64,16,(u,v)=>{const q=sin(PI*u),o=Math.pow(q,.7),pl=1-cl(q*1.5),w=mix(.1,.27,cl(q*1.25)),x=1.06*q-.07*v*v*q;
+    return[s*x,.13+.36*sin(2*PI*u)*o+.36*x-.1*x*x+.028*cos(3*PI*v)*pl-.03*v*v*q,w*v+.07*sin(2*PI*u)*q]});bow.add(m);return m});
+  // tails: a soft wave, widening to a V-cut end
+  const tails=[1,-1].map(s=>{const m=cloth(48,16,(u,v)=>{const e=u*(1-.16*(1-abs(v))),w=.09+.075*cl(e*2.2),x=s*(.04+.42*e+.07*sin(PI*e*1.6)),z=.04+.94*e,[X,D,Z]=drape(x+s*w*v*.92,z-w*v*.38);
+    return[X,.1*(1-cl(e*3))+.035+.075*sin(e*PI*1.75)**2+.02*cos(3*PI*v)*(1-cl(e*4))-D,Z]});bow.add(m);return m});
+  // knot: a short band of ribbon wrapped over the gathers
+  const knot=cloth(40,12,(u,v)=>{const a=2*PI*u,k=.155*(1-.3*v*v*v*v)+.009*cos(3*PI*v+sin(a));return[.135*v*(1+.1*cos(a)),k*cos(a),1.12*k*sin(a)]});knot.position.y=.14;bow.add(knot);
+  return{g:bow,set(kn,lo,ta){knot.visible=kn>0;knot.scale.setScalar(Math.max(kn,.001));loops.forEach(g=>{g.visible=lo>0;g.scale.set(lo,mix(.3,1,lo),mix(.5,1,lo))});tails.forEach(m=>show(m,ta))}}}
 // the bare gifts at their default size; x is the length, y is up
 const GIFT={
 box(){const g=new THREE.Group();for(const[y,h,c]of[[.17,.32,0xb9804a],[.665,.65,0xd9a870]]){const m=solid(new THREE.BoxGeometry(3.17,h,2.17),c);m.position.y=y;g.add(m)}return g},
@@ -417,8 +429,8 @@ const ball=GIFT.ball();ball.scale.set(...G.size);root.add(ball);
 // lift one edge over the ball: a cylinder-shaped bend, then straight on past the top
 const over=(s,g)=>{if(s<=0||g<1e-3)return[s,0];const q=r0/g,m=Math.min(s,PI*r0),a=m/q;return[q*sin(a)+(s-m)*cos(a),q*(1-cos(a))+(s-m)*sin(a)]};
 const T1=PI*r0*.915,ang=x=>x<T1?x/r0:x<T1+.22*z0?mix(T1/r0,hp,ez((x-T1)/.22/z0)):mix(hp,.85,ez(cl((x-T1-.3*z0)/.5/z0)));
-const tie=new THREE.Mesh(new THREE.TorusGeometry(.25*z0,.055*bs,12,40),rm);tie.rotation.x=hp;tie.position.y=1.66*z0;root.add(tie);
-const bow=makeBow(root,true);bow.g.rotation.order='YXZ';bow.g.position.set(.3*z0*sin(.55),1.62*z0,.3*z0*cos(.55));bow.g.rotation.set(.62,.55,0);bow.g.scale.setScalar(.8*bs);
+const tie=new THREE.Mesh(new THREE.TorusGeometry(.25*z0,.055*bs,12,40),rplain);tie.rotation.x=hp;tie.position.y=1.66*z0;root.add(tie);
+const bow=makeBow(root);bow.g.rotation.order='YXZ';bow.g.position.set(.3*z0*sin(.55),1.62*z0,.3*z0*cos(.55));bow.g.rotation.set(.62,.55,0);bow.g.scale.setScalar(.8*bs);
 mark('ball',[0,2*r0+.05,0],[0,2*r0+.05,-hand],cap1(hands(G.h))+' past the top',()=>P(1,.6,.72)*(1-P(2,0,.08)));
 mark('ball',[0,2*r0+.05,0],[-hand,2*r0+.05,0],cap1(hands(G.h))+' past the top',()=>P(2,.72,.82)*(1-P(3,0,.06)));
 edge('ball',sh0,range(NA+1,j=>NR*(NA+1)+j),false,()=>P(1,.5,.66)*(1-P(3,.75,.9)));
@@ -495,14 +507,14 @@ const s=round('tube',{...G,b:a,side:1,ST:{wrap:4,right:5,left:6},
   cam:(i,c)=>i===5||i===6?[c[0],c[1],c[2]*Math.max(.35,z0),Math.sign(c[3])*(a-.1*z0),c[4]*z0,0]:i===7?[c[0],c[1],c[2]*gf,0,c[4]*z0,0]:[c[0],c[1],c[2],c[3],c[4]*z0,c[5]],
   frame(){const k=P(7,.05,.5),q=P(7,0,.18);s.flip.rotation.x=PI*q;show(ring,k);bow.set(P(7,.45,.58),P(7,.5,.8),P(7,.7,.92))}});
 const c=[];for(let i=0;i<=72;i++){const u=i/72*2*PI;c.push([0,r0-(r0+.045)*cos(u),(r0+.045)*sin(u)])}
-ring=strip(c,[1,0,0],()=>.26*bs);s.root.add(ring);bow=makeBow(s.root);bow.g.position.y=2*r0+.05;bow.g.rotation.y=.5;bow.g.scale.setScalar(.85*bs);return s};
+ring=strip(c,[1,0,0],()=>.26*bs);s.root.add(ring);{const R=r0/(.85*bs)+.06;bow=makeBow(s.root,(x,z)=>{const C=cos(.5),N=sin(.5),a=x*C+z*N,q=(z*C-x*N)/R,c=R*sin(q);return[a*C-c*N,R*(1-cos(q)),a*N+c*C]})}bow.g.position.y=2*r0+.05;bow.g.rotation.y=.5;bow.g.scale.setScalar(.85*bs);return s};
 
 BUILD.bottle=G=>{let tie,bow;const{r0,rx,rr,hand}=G,a=1.05*rx,bs=cl(rr,.4,1.3),tall=3*rx+hand,hf=Math.max(.5,tall/4,r0/.7);
 const s=round('bottle',{...G,a,b:a,side:-1,neck:.9*rx+hand,mouth:1.95*rx,ST:{wrap:4,left:5,neck:6},
   cam:(i,c)=>i===5?[c[0],c[1],c[2]*Math.max(.4,rr),-a+.05,c[4]*rr,0]:i>5?[c[0],c[1],c[2]*hf,0,c[4]*tall/4,0]:c,
   frame(){const k=P(6,.02,.38);s.flip.rotation.z=hp*k;s.flip.position.y=mix(r0,a+.075,k)+.25*sin(PI*k);
     const q=P(7,.03,.25);tie.visible=q>0;tie.scale.setScalar(mix(2.4,1,q));bow.set(P(7,.2,.36),P(7,.28,.64),P(7,.5,.8))}});
-const y=2*a+.075+.62*rx;tie=new THREE.Mesh(new THREE.TorusGeometry(.21*rr,.05*bs,12,40),rm);tie.rotation.x=hp;tie.position.y=y;s.root.add(tie);bow=makeBow(s.root,true);bow.g.rotation.order='YXZ';bow.g.position.set(.24*rr*sin(.5),y-.04,.24*rr*cos(.5));bow.g.rotation.set(1.05,.5,0);bow.g.scale.setScalar(.7*bs);return s};
+const y=2*a+.075+.62*rx;tie=new THREE.Mesh(new THREE.TorusGeometry(.21*rr,.05*bs,12,40),rplain);tie.rotation.x=hp;tie.position.y=y;s.root.add(tie);bow=makeBow(s.root);bow.g.rotation.order='YXZ';bow.g.position.set(.24*rr*sin(.5),y-.04,.24*rr*cos(.5));bow.g.rotation.set(1.05,.5,0);bow.g.scale.setScalar(.7*bs);return s};
 
 function rebuild(){const junk=m=>{m.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material!==rm)o.material.dispose()}});m.parent.remove(m)};
   if(scenes[key])junk(scenes[key].root);
