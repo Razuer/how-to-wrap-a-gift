@@ -30,7 +30,8 @@ canvas{display:block;width:100%;height:100%}
 .bar{padding-bottom:36px}
 #cap{min-height:138px}
 #cap b{display:block;font-size:24px;font-weight:650;line-height:1.2;margin-bottom:4px}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+/* controls: 8px between things side by side, 12px between rows */
+.ctl{display:flex;flex-wrap:wrap;gap:12px 8px;align-items:center;margin-top:12px}
 button,input:not([type=range]){font:500 16px Outfit,system-ui,sans-serif;color:inherit;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:transparent;padding:0 14px}
 /* dropdown: a button showing the choice, and a card of options. The select behind it only holds the value */
 select{display:none}
@@ -65,7 +66,7 @@ section>div{max-width:1400px}}
 #play{background:var(--blue);border-color:var(--blue);color:var(--on);min-width:104px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #seek{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer;display:block}
-#ticks{position:relative;height:8px;margin:-10px 8px 0}
+#ticks{position:relative;height:8px;margin:-9px 8px 0}
 #ticks i{position:absolute;width:2px;height:8px;background:var(--ink)}
 #calc{background:var(--deep);color:#fff;padding-block:clamp(32px,5vw,60px)}
 #calc>div{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
@@ -105,10 +106,10 @@ li button[aria-current=step] span{display:block;font-weight:400;margin-top:3px;a
 @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:859px){
 #view{display:flex;flex-direction:column}.main{display:contents}.bar{width:100%;padding-bottom:0}
-ol{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 2px}
+ol{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px) 3px}
 li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 #cap{padding:10px max(4vw,16px) 26px}
-#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button{flex:none;font-size:15px;padding:0 11px}.ctl .pop{left:auto;right:0}#cap b{font-size:22px}
+#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{flex-wrap:nowrap}.ctl button{flex:none;font-size:15px;padding:0 11px}.ctl .pop{left:auto;right:0}#cap b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){li span{animation:none!important}}
 .nogl li span{display:block;white-space:normal}.nogl ol{display:block}
@@ -120,9 +121,9 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 /* wrapping the gifts of the list one by one */
 #queue,#qx,#tag,#qn{display:none}
 .job #pick{display:none}
-.job #qx{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500}#qx button{padding:0 14px;white-space:nowrap}
+.job #qx{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;font-weight:500}#qx .out{display:flex;gap:8px}#qx button{padding:0 14px;white-space:nowrap}
 .job #queue{display:block;max-width:1400px;margin:auto}
-#ql{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px) 4px}
+#ql{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px) 3px}
 .qc{flex:none;display:flex;align-items:center;gap:11px;min-height:68px;padding:5px 14px 5px 8px;text-align:left;line-height:1.25;border-color:color-mix(in srgb,var(--ink) 35%,transparent);position:relative;transition:background .2s,border-color .2s}
 .qc:hover{border-color:var(--ink)}.qc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qc:focus-visible{outline-offset:-5px}
@@ -132,6 +133,7 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 .job #tag{display:block;position:absolute;left:max(4vw,16px);top:12px;pointer-events:none;line-height:1.3;font-size:15px}#tag b{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:650}#tag b::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 0 1.5px var(--ink)}
 .job #qn{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .25s,color .25s}#qn.now{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1a1442)}
 @media(min-width:860px){.job #qn{margin-left:auto}.job #stage{height:clamp(300px,calc(100vh - 323px),680px)}.job header{align-items:center}}
+@media(max-width:374px){#play{min-width:70px}.ctl button{padding:0 6px}.ctl .dd>button{gap:5px}}
 @media(max-width:859px){.job #qx{width:100%}.job .ctl{flex-wrap:wrap}.job .ctl #qn{flex:1 0 100%;font-size:16px}#tag{font-size:14px}#tag b{font-size:18px}}
 .fp{position:fixed;z-index:60;left:0;top:0;pointer-events:none;border-radius:2px;color:#1a1442;display:grid;place-content:center;text-align:center;font-weight:650;font-size:15px;line-height:1.2;box-shadow:0 14px 30px #0000004d;will-change:transform;overflow:hidden}
 .away .pc,.away #board svg{visibility:hidden}
@@ -193,7 +195,7 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 dl{margin:0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 </style></head><body>
-<header><h1 class="words" data-t="title">How to wrap a gift</h1><div class="lang"><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" class="words" role="group" data-a="shape" aria-label="Gift shape"></div><div id="qx" class="words"><span id="qs" aria-live="polite"></span><button id="qb" type="button" data-m="plan"></button></div></header>
+<header><h1 class="words" data-t="title">How to wrap a gift</h1><div class="lang"><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" class="words" role="group" data-a="shape" aria-label="Gift shape"></div><div id="qx" class="words"><span id="qs" aria-live="polite"></span><div class="out"><button id="qb" type="button" data-m="plan"></button><button id="qe" type="button" data-m="exit" aria-keyshortcuts="Escape"></button></div></div></header>
 <div id="queue" class="words"><div id="ql" role="group"></div></div>
 <main id="view"><div class="main"><div id="stage" data-a="stage" aria-label="3D animation of a gift being wrapped. The steps are written out below." role="img">
 <canvas id="cv"></canvas><span class="lab"></span><span class="lab"></span><span class="lab"></span>
@@ -480,15 +482,15 @@ fr:{open:'Plusieurs cadeaux à emballer ?',head:'Plusieurs cadeaux, un seul roul
 }).forEach(([l,m])=>{LANG[l].m=m});
 // the cutting guide and the wrapping mode
 Object.entries({
-en:{go:'Start wrapping',cont:'Continue wrapping',gonote:'Goes through your gifts one by one, each on its own piece of paper.',fl:'Measure {a} from the left and cut straight down.',ft:'Measure {a} from the top and cut straight across.',cn:'Cut {a} of {b}',rdy:'Ready: {g}',cutd:'All pieces are cut.',nc:'Next cut',nx:'Done, next: {g}',fin:'Done, all wrapped',all:'All gifts wrapped!',cnt:'{a} of {b} wrapped',plan:'Back to the plan',pp:'Paper {a}',q:'Gifts to wrap',round:['Round off the corners','Cut the square into a rough circle around the ball. It doesn’t need to be neat, because the edge ends up in the ruffle.'],
+en:{go:'Start wrapping',cont:'Continue wrapping',gonote:'Goes through your gifts one by one, each on its own piece of paper.',fl:'Measure {a} from the left and cut straight down.',ft:'Measure {a} from the top and cut straight across.',cn:'Cut {a} of {b}',rdy:'Ready: {g}',cutd:'All pieces are cut.',nc:'Next cut',nx:'Done, next: {g}',fin:'Done, all wrapped',all:'All gifts wrapped!',cnt:'{a} of {b} wrapped',plan:'Back to the plan',exit:'Exit',pp:'Paper {a}',q:'Gifts to wrap',round:['Round off the corners','Cut the square into a rough circle around the ball. It doesn’t need to be neat, because the edge ends up in the ruffle.'],
 put:{box:'Lay it face down in the middle of its paper, pattern side down. The {a} side of the paper goes around the box.',tube:'Lay it on its side in the middle of its paper, pattern side down. The {a} side of the paper goes around the tube.',bottle:'Lay it on its side on its paper, pattern side down, with more paper past the neck than past the base. The {a} side goes around the bottle.',ball:'Set it in the middle of its paper, pattern side down. If it rolls, put a small bowl under the paper.'}},
-pl:{go:'Zacznij pakować',cont:'Pakuj dalej',gonote:'Pokaże po kolei każdy prezent na jego własnym kawałku papieru.',fl:'Odmierz {a} od lewej i tnij prosto w dół.',ft:'Odmierz {a} od góry i tnij prosto w poprzek.',cn:'Cięcie {a} z {b}',rdy:'Gotowe: {g}',cutd:'Wszystkie kawałki są wycięte.',nc:'Następne cięcie',nx:'Gotowe, dalej: {g}',fin:'Gotowe, to już wszystkie',all:'Wszystko zapakowane!',cnt:'Zapakowane: {a} z {b}',plan:'Wróć do planu',pp:'Papier {a}',q:'Prezenty do zapakowania',round:['Zaokrąglij rogi','Wytnij z kwadratu przybliżone koło wokół piłki. Nie musi być równe, bo brzeg i tak znajdzie się w falbance.'],
+pl:{go:'Zacznij pakować',cont:'Pakuj dalej',gonote:'Pokaże po kolei każdy prezent na jego własnym kawałku papieru.',fl:'Odmierz {a} od lewej i tnij prosto w dół.',ft:'Odmierz {a} od góry i tnij prosto w poprzek.',cn:'Cięcie {a} z {b}',rdy:'Gotowe: {g}',cutd:'Wszystkie kawałki są wycięte.',nc:'Następne cięcie',nx:'Gotowe, dalej: {g}',fin:'Gotowe, to już wszystkie',all:'Wszystko zapakowane!',cnt:'Zapakowane: {a} z {b}',plan:'Wróć do planu',exit:'Wyjdź',pp:'Papier {a}',q:'Prezenty do zapakowania',round:['Zaokrąglij rogi','Wytnij z kwadratu przybliżone koło wokół piłki. Nie musi być równe, bo brzeg i tak znajdzie się w falbance.'],
 put:{box:'Połóż je wierzchem do dołu na środku papieru, ułożonego wzorem do spodu. Bok papieru o długości {a} owija się wokół pudełka.',tube:'Połóż ją na boku na środku papieru, ułożonego wzorem do spodu. Bok papieru o długości {a} owija się wokół tuby.',bottle:'Połóż ją na boku na papierze ułożonym wzorem do spodu. Za szyjką zostaw więcej papieru niż za dnem. Bok o długości {a} owija się wokół butelki.',ball:'Połóż ją na środku papieru, ułożonego wzorem do spodu. Jeśli się toczy, podłóż pod papier małą miseczkę.'}},
-de:{go:'Mit dem Einpacken beginnen',cont:'Weiter einpacken',gonote:'Zeigt dir ein Geschenk nach dem anderen, jedes auf seinem eigenen Stück Papier.',fl:'Miss {a} von links ab und schneide gerade nach unten.',ft:'Miss {a} von oben ab und schneide gerade quer durch.',cn:'Schnitt {a} von {b}',rdy:'Fertig: {g}',cutd:'Alle Stücke sind zugeschnitten.',nc:'Nächster Schnitt',nx:'Fertig, weiter: {g}',fin:'Fertig, alles eingepackt',all:'Alles eingepackt!',cnt:'{a} von {b} eingepackt',plan:'Zurück zum Plan',pp:'Papier {a}',q:'Geschenke zum Einpacken',round:['Runde die Ecken ab','Schneide aus dem Quadrat einen ungefähren Kreis um den Ball. Er muss nicht genau sein, denn der Rand verschwindet in der Rüsche.'],
+de:{go:'Mit dem Einpacken beginnen',cont:'Weiter einpacken',gonote:'Zeigt dir ein Geschenk nach dem anderen, jedes auf seinem eigenen Stück Papier.',fl:'Miss {a} von links ab und schneide gerade nach unten.',ft:'Miss {a} von oben ab und schneide gerade quer durch.',cn:'Schnitt {a} von {b}',rdy:'Fertig: {g}',cutd:'Alle Stücke sind zugeschnitten.',nc:'Nächster Schnitt',nx:'Fertig, weiter: {g}',fin:'Fertig, alles eingepackt',all:'Alles eingepackt!',cnt:'{a} von {b} eingepackt',plan:'Zurück zum Plan',exit:'Beenden',pp:'Papier {a}',q:'Geschenke zum Einpacken',round:['Runde die Ecken ab','Schneide aus dem Quadrat einen ungefähren Kreis um den Ball. Er muss nicht genau sein, denn der Rand verschwindet in der Rüsche.'],
 put:{box:'Leg sie mit der Oberseite nach unten mitten auf ihr Papier, Muster nach unten. Die Papierseite mit {a} geht um die Schachtel herum.',tube:'Leg sie auf die Seite, mitten auf ihr Papier, Muster nach unten. Die Papierseite mit {a} geht um die Rolle herum.',bottle:'Leg sie auf die Seite auf ihr Papier, Muster nach unten. Lass am Hals mehr Papier überstehen als am Boden. Die Seite mit {a} geht um die Flasche herum.',ball:'Leg ihn mitten auf sein Papier, Muster nach unten. Wenn er rollt, stell eine kleine Schale unter das Papier.'}},
-es:{go:'Empezar a envolver',cont:'Seguir envolviendo',gonote:'Te enseña los regalos uno a uno, cada uno sobre su propio trozo de papel.',fl:'Mide {a} desde la izquierda y corta recto hacia abajo.',ft:'Mide {a} desde arriba y corta recto de lado a lado.',cn:'Corte {a} de {b}',rdy:'Listo: {g}',cutd:'Todas las piezas están cortadas.',nc:'Siguiente corte',nx:'Hecho, sigue: {g}',fin:'Hecho, ya están todos',all:'¡Todo envuelto!',cnt:'{a} de {b} envueltos',plan:'Volver al plan',pp:'Papel {a}',q:'Regalos por envolver',round:['Redondea las esquinas','Recorta el cuadrado en un círculo aproximado alrededor de la pelota. No hace falta que quede perfecto, porque el borde acaba en el volante.'],
+es:{go:'Empezar a envolver',cont:'Seguir envolviendo',gonote:'Te enseña los regalos uno a uno, cada uno sobre su propio trozo de papel.',fl:'Mide {a} desde la izquierda y corta recto hacia abajo.',ft:'Mide {a} desde arriba y corta recto de lado a lado.',cn:'Corte {a} de {b}',rdy:'Listo: {g}',cutd:'Todas las piezas están cortadas.',nc:'Siguiente corte',nx:'Hecho, sigue: {g}',fin:'Hecho, ya están todos',all:'¡Todo envuelto!',cnt:'{a} de {b} envueltos',plan:'Volver al plan',exit:'Salir',pp:'Papel {a}',q:'Regalos por envolver',round:['Redondea las esquinas','Recorta el cuadrado en un círculo aproximado alrededor de la pelota. No hace falta que quede perfecto, porque el borde acaba en el volante.'],
 put:{box:'Ponla boca abajo en el centro de su papel, con el dibujo hacia abajo. El lado del papel de {a} rodea la caja.',tube:'Ponlo de lado en el centro de su papel, con el dibujo hacia abajo. El lado del papel de {a} rodea el tubo.',bottle:'Ponla de lado sobre su papel, con el dibujo hacia abajo. Deja más papel tras el cuello que tras la base. El lado de {a} rodea la botella.',ball:'Ponla en el centro de su papel, con el dibujo hacia abajo. Si rueda, pon un cuenco pequeño debajo del papel.'}},
-fr:{go:'Commencer à emballer',cont:'Continuer à emballer',gonote:'Montre vos cadeaux un par un, chacun sur son propre morceau de papier.',fl:'Mesurez {a} depuis la gauche et coupez tout droit vers le bas.',ft:'Mesurez {a} depuis le haut et coupez tout droit en travers.',cn:'Coupe {a} sur {b}',rdy:'Prêt : {g}',cutd:'Tous les morceaux sont coupés.',nc:'Coupe suivante',nx:'Terminé, suivant : {g}',fin:'Terminé, c’était le dernier',all:'Tout est emballé !',cnt:'{a} sur {b} emballés',plan:'Retour au plan',pp:'Papier {a}',q:'Cadeaux à emballer',round:['Arrondissez les coins','Découpez dans le carré un cercle approximatif autour de la balle. Il n’a pas besoin d’être parfait, car le bord finit dans la collerette.'],
+fr:{go:'Commencer à emballer',cont:'Continuer à emballer',gonote:'Montre vos cadeaux un par un, chacun sur son propre morceau de papier.',fl:'Mesurez {a} depuis la gauche et coupez tout droit vers le bas.',ft:'Mesurez {a} depuis le haut et coupez tout droit en travers.',cn:'Coupe {a} sur {b}',rdy:'Prêt : {g}',cutd:'Tous les morceaux sont coupés.',nc:'Coupe suivante',nx:'Terminé, suivant : {g}',fin:'Terminé, c’était le dernier',all:'Tout est emballé !',cnt:'{a} sur {b} emballés',plan:'Retour au plan',exit:'Quitter',pp:'Papier {a}',q:'Cadeaux à emballer',round:['Arrondissez les coins','Découpez dans le carré un cercle approximatif autour de la balle. Il n’a pas besoin d’être parfait, car le bord finit dans la collerette.'],
 put:{box:'Posez-la à l’envers au milieu de son papier, motif vers le bas. Le côté du papier de {a} fait le tour de la boîte.',tube:'Couchez-le au milieu de son papier, motif vers le bas. Le côté du papier de {a} fait le tour du tube.',bottle:'Couchez-la sur son papier, motif vers le bas, avec plus de papier après le goulot qu’après la base. Le côté de {a} fait le tour de la bouteille.',ball:'Placez-la au milieu de son papier, motif vers le bas. Si elle roule, glissez un petit bol sous le papier.'}}
 }).forEach(([l,m])=>Object.assign(LANG[l].m,m));
 for(const k in SHAPES)Object.assign(LANG.en[k],{name:SHAPES[k].name,fields:SHAPES[k].fields.map(f=>f[0]),steps:SHAPES[k].steps.map(s=>[s[0],s[1]])});
@@ -852,6 +854,10 @@ $('wrapgo').addEventListener('click',()=>begin());
 $('ql').addEventListener('click',e=>{const b=e.target.closest('.qc'),q=b&&entries().find(q=>q.id===b.dataset.id);if(q){if(air)air.end();load(q,true)}});
 const back2=()=>{hook.quit();setShape(key);jump(still?1:0);playing=false;ui();if(!$('multi').classList.contains('open'))toggle2(true,true);$('multi').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
 $('qb').addEventListener('click',back2);
+// leave wrapping and stay here, with the ordinary guide; the plan and what is already wrapped are kept
+const leave=()=>{hook.quit();setShape(key);jump(still?1:0);playing=!still;ui();toTop();const b=$('pick').querySelector('[aria-pressed=true]');if(b)b.focus({preventScroll:true})};
+$('qe').addEventListener('click',leave);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!air&&!document.querySelector('.dd.open'))leave()},true);
 $('qn').addEventListener('click',()=>{const l=entries(),e=l.find(e=>e.id===at);if(!e||l.every(did)){back2();return}e.g.w=(e.g.w|0)|(e.a?2:1);save();const n=follow();if(n)load(n,true);else{mark2();if(!still)[...$('ql').children].forEach((c,i)=>c.animate([{transform:'none'},{transform:'translateY(-12px) rotate(-2deg)'},{transform:'none'}],{duration:520,delay:i*70,easing:'cubic-bezier(.3,1.6,.5,1)'}))}goText();toTop()});
 const heat=id=>{if(hot===id)return;hot=id;board.classList.toggle('hush',id!=null);for(const[k,e]of els)if(k[0]==='p')e.classList.toggle('hot',+e.dataset.g===id);for(const g of M.g)g.el&&g.el.classList.toggle('hot',g.id===id)};
 board.addEventListener('pointerover',e=>{const p=e.target.closest('.pc');heat(p?+p.dataset.g:null)});board.addEventListener('pointerleave',()=>heat(null));
