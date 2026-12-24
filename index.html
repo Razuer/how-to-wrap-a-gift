@@ -730,8 +730,8 @@ function tell(){const g=$('guide'),q=cuts[cutAt],p=$('gtx');g.hidden=!cuts.lengt
   const m=measure(q),names=[...new Set(q.free.map(p=>nameOf(p.g)))].join(', '),[a,b]=TR.m[m.along===view.flat?'fl':'ft'].split('{a}');
   p.replaceChildren(make('small','',say(TR.m.cn,{a:cutAt+1,b:cuts.length})+(names?' · '+say(TR.m.rdy,{g:names}):'')),a,make('b','',len(m.d)),b)}
 const toCut=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));ink(false);
-  // follow the cut when the drawing is taller than the window
-  const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const y=n.getBoundingClientRect().top,lo=70,hi=$('guide').getBoundingClientRect().top-70;if(y<lo||y>hi)scrollBy({top:y-(lo+hi)/2,behavior:still?'auto':'smooth'})}};
+  // scroll only when the cut is really out of sight, above the window or behind the instructions
+  const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const r=n.getBoundingClientRect(),g=$('guide').getBoundingClientRect().top;if(r.top<0||r.bottom>g+1)scrollBy({top:r.top-g/2,behavior:still?'auto':'smooth'})}};
 $('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',()=>toCut(cutAt+1));
 board.addEventListener('click',e=>{const n=e.target.closest('.num');if(n)toCut(+n.dataset.i)});
 // ---- wrapping: one card per gift, or two when its copies are cut to different sizes
