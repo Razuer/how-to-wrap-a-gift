@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>How to wrap a gift</title>
-<meta name="description" content="Animated 3D guide to wrapping a box, ball, tube or bottle in paper, no ruler needed.">
+<meta name="description" content="Animated 3D guide to wrapping a box, ball, tube or bottle. Work out paper and ribbon for your size, or plan several gifts on one roll with less waste, cut by cut.">
 <meta property="og:title" content="How to wrap a gift">
-<meta property="og:description" content="Animated 3D guide to wrapping a box, ball, tube or bottle in paper, no ruler needed.">
+<meta property="og:description" content="Animated 3D guide to wrapping a box, ball, tube or bottle. Work out paper and ribbon for your size, or plan several gifts on one roll with less waste, cut by cut.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://razuer.github.io/how-to-wrap-a-gift/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='11' width='26' height='18' rx='2' fill='%232a4bd8'/%3E%3Cpath d='M14 11h4v18h-4zM16 11C8 11 6 3 11 4c3 .6 5 7 5 7s2-6.400 5-7c5-1 3 7-5 7z' fill='%23e11d3c'/%3E%3C/svg%3E">
@@ -172,11 +172,11 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 #addg{margin-top:10px;width:100%;border-style:dashed;border-color:#ffffff80}#addg:hover{border-color:#fff;background:#ffffff14}#addg:disabled{opacity:.4;cursor:default}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:16px 24px;margin-bottom:22px;line-height:1.35}.sum strong{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1.1;font-weight:650}
 #board{position:relative}#board>*{position:absolute}
-.sheet{background:#fffdf4;border-radius:3px;transition:left .5s,top .5s,width .5s,height .5s;overflow:hidden}
-.rest{background:repeating-linear-gradient(-45deg,#1a144214 0 2px,transparent 2px 9px),#f3e9ee;color:#1a1442;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:500;line-height:1.25;padding:4px;overflow:hidden;transition:left .5s,top .5s,width .5s,height .5s}
-.roll{border-radius:9px;background:linear-gradient(var(--to),#1f3cba,#5876f5 38%,#2a4bd8 62%,#182f96);transition:left .5s,top .5s}
-.pc{background:var(--c);color:#1a1442;display:grid;place-content:center;text-align:center;line-height:1.2;padding:2px;overflow:hidden;cursor:pointer;border:0;min-height:0;border-radius:0;font-size:14px;z-index:1;transition:left .5s cubic-bezier(.3,1.15,.5,1),top .5s cubic-bezier(.3,1.15,.5,1),width .5s,height .5s,opacity .25s,filter .2s}
-.pc b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pc span{white-space:nowrap}.pc.new{opacity:0}.hush .pc:not(.hot){opacity:.35}
+.sheet{background:#fffdf4;border-radius:2px;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
+.rest{background:repeating-linear-gradient(-45deg,#1a144214 0 2px,transparent 2px 9px),#f3e9ee;color:#1a1442;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:500;line-height:1.25;padding:4px;overflow:hidden;z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
+.roll{border-radius:9px;background:linear-gradient(var(--to),#1f3cba,#5876f5 38%,#2a4bd8 62%,#182f96);z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
+.pc{background:var(--c);color:#1a1442;display:grid;place-content:center;text-align:center;line-height:1.2;padding:2px;overflow:hidden;cursor:pointer;border:0;min-height:0;border-radius:0;font-size:14px;z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),width .5s,height .5s,opacity .25s,filter .2s}
+.pc b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pc span{white-space:nowrap}.dim{opacity:.38}.scrap{opacity:.3}.pc.new{opacity:0}.hush .pc:not(.hot){opacity:.35}
 #board svg{z-index:2;left:0;top:0;pointer-events:none;overflow:visible;transition:opacity .25s}#board svg.off{opacity:0;transition:none}
 .mres .hint{font-size:15px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){#multi,#board *,#more::after{transition:none!important}}
@@ -687,40 +687,60 @@ function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replace
   sum.replaceChildren(...(n>1?[cell(TR.m.rolls,String(n),rest)]:[cell(TR.m.use,len(tot),rest)]),...(saved>=1&&n===1&&ps.length>1?[cell(TR.m.saved,len(saved),TR.m.vs)]:[]),cell(TR.m.rib,len(fit.rib)));
   $('mhint').hidden=true;board.setAttribute('aria-label',TR.m.board);
   const cw=board.clientWidth;if(!cw)return;
-  const flat=cw>=560,top=Math.max(...used),show=Math.min(L,Math.max(top*1.16,top+W*.22)),cropped=show<L*.94,S=cropped?show:L,rw=cropped?20:0;
-  const k=flat?Math.min((cw-rw)/S,(n>6?170:n>2?250:360)/W):Math.min(cw/W,Math.max(620,cw*1.5)/S),gap=26,keep=new Set();
-  const place=(id,cls,x,y,w,h,s,fill)=>{keep.add(id);let e=els.get(id);const fresh=!e;if(fresh){e=make(cls==='pc'?'button':'div',cls+(cls==='pc'?' new':''));if(cls==='pc')e.type='button';els.set(id,e);board.append(e)}
-    const off=s*((flat?W:S)*k+rw*(flat?0:1)+gap),[a,b,c,d]=flat?[x*k,y*k,w*k,h*k]:[y*k,x*k,h*k,w*k];Object.assign(e.style,{left:a+'px',top:b+off+'px',width:c+'px',height:d+'px'});fill&&fill(e,c,d);
+  const flat=cw>=560,sig=[W,L,flat,...ps.map(p=>[p.s,p.x,p.y,p.w,p.h,p.g.id].map(v=>Math.round(v*100)))].join();if(sig!==planSig){planSig=sig;cutAt=0;cutsOf()}
+  const top=Math.max(...used),show=Math.min(L,Math.max(top*1.16,top+W*.22)),cropped=show<L*.94,S=cropped?show:L,rw=cropped?20:0;
+  // room for the gaps that open once everything is cut, so the drawing keeps its scale from the first cut to the last
+  const room=G=>parts(cuts.length).roots.map(r=>spread(r,0,0,0,S,G)).reduce((a,b)=>[Math.max(a[0],b[0]),Math.max(a[1],b[1])]),[g8x,g8y]=room(9),G=Math.min(9,9*.17*cw/Math.max(1,flat?g8x:g8y)),[gx,gy]=[g8x*G/9,g8y*G/9];
+  const k=flat?Math.min((cw-rw-gx)/S,(n>6?170:n>2?250:360)/W):Math.min((cw-gy)/W,Math.max(620,cw*1.5)/S),row=flat?W*k+gy:S*k+gx+rw,gap=26;
+  view={cw,k,S,flat,rw,G,step:row+gap,cropped};board.style.height=n*row+(n-1)*gap+'px';
+  arrange();ink(true);$('plan').hidden=false;sync();rolls=n}
+// the paper after the first `upto` cuts: every cut splits one part into two
+function parts(upto){const roots=fit.used.map((_,s)=>({s,x0:0,y0:0,x1:fit.L,y1:fit.W,id:'s'+s})),leaves=[...roots];
+  cuts.slice(0,upto).forEach(({c,s},i)=>{const j=leaves.findIndex(n=>n.s===s&&Math.abs(n.x0-c[4])+Math.abs(n.y0-c[5])+Math.abs(n.x1-c[6])+Math.abs(n.y1-c[7])<1e-2);if(j<0)return;
+    const n=leaves[j],along=Math.abs(c[0]-c[2])<1e-6,a={...n,id:n.id},b={...n,id:'b'+i,up:a};if(along)a.x1=b.x0=c[0];else a.y1=b.y0=c[1];n.kids=[a,b];n.along=along;n.cut=i;leaves.splice(j,1,a,b)});return{roots,leaves}}
+// lay the parts out with a gap of G at every cut; returns the size taken
+function spread(n,X,Y,k,S,G){n.X=X;n.Y=Y;if(!n.kids)return[(Math.min(n.x1,S)-Math.min(n.x0,S))*k,(n.y1-n.y0)*k];const[a,b]=n.kids,p=spread(a,X,Y,k,S,G),q=n.along?spread(b,X+p[0]+G,Y,k,S,G):spread(b,X,Y+p[1]+G,k,S,G);n.a=p;
+  return n.along?[p[0]+G+q[0],Math.max(p[1],q[1])]:[Math.max(p[0],q[0]),p[1]+G+q[1]]}
+let leaves=[],splits=[];
+const at2=(x,y,n)=>{const{k,S,flat,step}=view,a=n.X+(Math.min(x,S)-n.x0)*k,b=n.Y+(y-n.y0)*k;return flat?[a,b+n.s*step]:[b,a+n.s*step]};
+const holds=(n,x,y,s)=>n.s===s&&x>=n.x0-1e-3&&x<=n.x1+1e-3&&y>=n.y0-1e-3&&y<=n.y1+1e-3,leafAt=(x,y,s)=>leaves.find(n=>holds(n,x,y,s))||leaves[0];
+const hand=()=>{const q=cuts[cutAt];return q&&leafAt((q.c[4]+q.c[6])/2,(q.c[5]+q.c[7])/2,q.s)};
+function arrange(){const{W,L,used,ps}=fit,{k,S,flat,rw,G,cropped}=view,keep=new Set(),t=parts(cutAt);leaves=t.leaves;splits=[];
+  const walk=n=>{if(n.kids){splits[n.cut]=n;n.kids.forEach(walk)}};t.roots.forEach(r=>{spread(r,0,0,k,S,G);walk(r)});
+  const cur=hand(),place=(id,cls,[x,y],[X,Y],n,fill)=>{keep.add(id);let e=els.get(id);const fresh=!e;if(fresh){e=make(cls==='pc'?'button':'div',cls+(cls==='pc'?' new':''));if(cls==='pc')e.type='button';els.set(id,e);
+      // a part that was just cut off starts where it was and then slides away
+      const u=n.up&&cls==='sheet'&&els.get(n.up.id);if(u){const[dx,dy]=[(n.x0-n.up.x0)*k,(n.y0-n.up.y0)*k];e.style.left=parseFloat(u.style.left)+(flat?dx:dy)+'px';e.style.top=parseFloat(u.style.top)+(flat?dy:dx)+'px';board.append(e);e.offsetWidth}else board.append(e)}
+    Object.assign(e.style,{left:x+'px',top:y+'px',width:X-x+'px',height:Y-y+'px'});e.classList.toggle('dim',!!cur&&cutAt>0&&n!==cur);fill&&fill(e,X-x,Y-y);
     if(fresh&&cls==='pc')requestAnimationFrame(()=>e.classList.remove('new'));return e};
-  used.forEach((u,s)=>{place('s'+s,'sheet',0,0,S,W,s);
-    if(S-u>.3)place('r'+s,'rest',u,0,S-u,W,s,(e,w,h)=>{const t=say(TR.m.left,{a:len(L-u)});e.textContent=w>66&&h>34?t:'';e.title=t});
-    if(cropped){const e=place('e'+s,'roll',S,-4/k,rw/k,W+8/k,s);e.style.setProperty('--to',flat?'to right':'to bottom')}});
-  ps.forEach(q=>place('p'+q.g.id+'-'+q.i,'pc',q.x,q.y,q.w,q.h,q.s,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;e.style.paddingLeft=w>=74&&h>=74&&w<150?'24px':'';
-    e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46&&(w<74||h<74))e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)}));
-  for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}
-  board.style.height=n*((flat?W:S)*k+rw*(flat?0:1))+(n-1)*gap+'px';
-  view={cw,k,S,flat,rw,gap};const sig=[W,L,flat,...ps.map(p=>[p.s,p.x,p.y,p.w,p.h,p.g.id].map(v=>Math.round(v*100)))].join();
-  if(sig!==planSig){planSig=sig;cutAt=0;cutsOf()}
-  ink(true);$('plan').hidden=false;sync();rolls=n}
+  // children first: a new part needs the old position of the one it was cut from
+  [...leaves].reverse().forEach(n=>{const e=place(n.id,'sheet',at2(n.x0,n.y0,n),at2(n.x1,n.y1,n),n);e.classList.toggle('scrap',!cur&&n.x0<used[n.s]-.01&&!ps.some(p=>holds(n,p.x+p.w/2,p.y+p.h/2,p.s)))});
+  used.forEach((u,s)=>{const n=leafAt(L,W/2,s);
+    if(S-u>.3)place('r'+s,'rest',at2(u,0,n),at2(S,W,n),n,(e,w,h)=>{const t=say(TR.m.left,{a:len(L-u)});e.textContent=w>66&&h>34?t:'';e.title=t});
+    if(cropped){const[x,y]=at2(S,0,n),[X,Y]=at2(S,W,n);place('e'+s,'roll',flat?[x,y-4]:[x-4,y],flat?[X+rw,Y+4]:[X+4,Y+rw],n).style.setProperty('--to',flat?'to right':'to bottom')}});
+  ps.forEach(q=>{const n=leafAt(q.x+q.w/2,q.y+q.h/2,q.s);place('p'+q.g.id+'-'+q.i,'pc',at2(q.x,q.y,n),at2(q.x+q.w,q.y+q.h,n),n,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;e.style.paddingLeft=w>=74&&h>=74&&w<150?'24px':'';
+    e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46&&(w<74||h<74))e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)})});
+  for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}}
 // every cut in order, with the pieces that come free after it
 let view=null,planSig='',cuts=[],cutAt=0;
 function cutsOf(){cuts=[];fit.used.forEach((_,s)=>{const own=fit.ps.filter(p=>p.s===s),c=(cutOrder(own,fit.W,fit.L)||[]).map(c=>({c,s,free:[]}));
   for(const p of own){let l=null;for(const q of c){const[, , , ,x0,y0,x1,y1]=q.c;if(p.x>=x0-1e-4&&p.y>=y0-1e-4&&p.x+p.w<=x1+1e-4&&p.y+p.h<=y1+1e-4)l=q}if(l)l.free.push(p)}cuts.push(...c)})}
 // sizes along the edges, the cut lines, and the one to make now with its distance
-function ink(fresh){const{cw,k,S,flat,rw,gap}=view,{W}=fit,NS='http://www.w3.org/2000/svg',offs=s=>s*((flat?W:S)*k+rw*(flat?0:1)+gap),xy=(x,y,s)=>flat?[Math.min(x,S)*k,y*k+offs(s)]:[y*k,Math.min(x,S)*k+offs(s)];
+function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg',cur=hand();
   board.querySelectorAll('svg').forEach(e=>e.remove());const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',cw);svg.setAttribute('height',1);if(fresh)svg.classList.add('off');
   let h='';const f1=v=>v.toFixed(1),ln=(a,b,c,d,o)=>`<path d="M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}" ${o}/>`,now=cuts[cutAt],thin='stroke="#1a1442" stroke-width="1" opacity=".55" fill="none"';
-  for(const p of fit.ps){const[x,y]=xy(p.x,p.y,p.s),[X,Y]=xy(p.x+p.w,p.y+p.h,p.s),w=X-x,q=Y-y,tw=n1(flat?p.w:p.h),th=n1(flat?p.h:p.w),both=w>=74&&q>=74;if(!both)continue;
+  for(const p of fit.ps){const n=leafAt(p.x+p.w/2,p.y+p.h/2,p.s),[x,y]=at2(p.x,p.y,n),[X,Y]=at2(p.x+p.w,p.y+p.h,n),w=X-x,q=Y-y,tw=n1(flat?p.w:p.h),th=n1(flat?p.h:p.w),both=w>=74&&q>=74;if(!both)continue;
     const mx=(x+X)/2,my=(y+Y)/2,a=tw.length*3.7+5,b=th.length*3.7+5,tx=`font-size="13" font-weight="500" fill="#1a1442" text-anchor="middle"`;
-    h+=ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
-      +ln(x+14,y+22,x+14,my-b,thin)+ln(x+14,my+b,x+14,Y-7,thin)+ln(x+10,y+22,x+18,y+22,thin)+ln(x+10,Y-7,x+18,Y-7,thin)+`<text transform="translate(${f1(x+18.5)} ${f1(my)}) rotate(-90)" ${tx}>${th}</text>`}
-  if(now){const[,,,,a,b,c,d]=now.c,[x,y]=xy(a,b,now.s),[X,Y]=xy(c,d,now.s),[u,v]=xy(0,0,now.s),[U,V]=xy(S,W,now.s);if(X-x<U-u-1||Y-y<V-v-1)h+=`<path fill-rule="evenodd" d="M${u} ${v}H${U}V${V}H${u}ZM${x} ${y}H${X}V${Y}H${x}Z" fill="#1a2c8f" opacity=".62"/>`}
-  const tag=[];let nums='';cuts.forEach(({c,s},i)=>{const a=xy(c[0],c[1],s),b=xy(c[2],c[3],s),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,on=i===cutAt;
-    h+=ln(...a,...b,on?'stroke="#d3132f" stroke-width="3"':i<cutAt?'stroke="#1a1442" stroke-width="1.5"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
+    h+=`<g opacity="${cur&&cutAt&&n!==cur?.45:1}">`+ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
+      +ln(x+14,y+22,x+14,my-b,thin)+ln(x+14,my+b,x+14,Y-7,thin)+ln(x+10,y+22,x+18,y+22,thin)+ln(x+10,Y-7,x+18,Y-7,thin)+`<text transform="translate(${f1(x+18.5)} ${f1(my)}) rotate(-90)" ${tx}>${th}</text></g>`}
+  const tag=[];let nums='';cuts.forEach(({c,s},i)=>{const on=i===cutAt,d=splits[i];let a,b;
+    // a finished cut is the gap between its two parts
+    if(d){const x=d.X+(d.along?d.a[0]+G/2:0),y=d.Y+(d.along?0:d.a[1]+G/2),l=d.along?(d.y1-d.y0)*view.k:(Math.min(d.x1,S)-d.x0)*view.k,o=s*step,p=[x,y],q=d.along?[x,y+l]:[x+l,y];[a,b]=[p,q].map(([u,v])=>flat?[u,v+o]:[v,u+o])}
+    else{const n=leafAt((c[4]+c[6])/2,(c[5]+c[7])/2,s);a=at2(c[0],c[1],n);b=at2(c[2],c[3],n)}
+    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,on?'stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
     const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);
     if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num" data-i="${i}"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
   h+=nums;
-  if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=xy(...p,now.s),b=xy(...q,now.s),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=at2(...p,cur),b=at2(...q,cur),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
     const tip=(e,s)=>`<path d="M${e[0]+s*(-7*dx-5*dy)} ${e[1]+s*(-7*dy-5*dx)}L${e[0]} ${e[1]}L${e[0]+s*(-7*dx)+5*dy} ${e[1]+s*(-7*dy)+5*dx}" ${red}/>`;
     h+=ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text>`}
   svg.innerHTML=h;board.append(svg);if(fresh){clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120)}tell()}
@@ -729,7 +749,7 @@ function tell(){const g=$('guide'),q=cuts[cutAt],p=$('gtx');g.hidden=!cuts.lengt
   if(!q){p.replaceChildren(make('b','',TR.m.cutd));return}
   const m=measure(q),names=[...new Set(q.free.map(p=>nameOf(p.g)))].join(', '),[a,b]=TR.m[m.along===view.flat?'fl':'ft'].split('{a}');
   p.replaceChildren(make('small','',say(TR.m.cn,{a:cutAt+1,b:cuts.length})+(names?' · '+say(TR.m.rdy,{g:names}):'')),a,make('b','',len(m.d)),b)}
-const toCut=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));ink(false);
+const toCut=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));arrange();ink(false);
   // scroll only when the cut is really out of sight, above the window or behind the instructions
   const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const r=n.getBoundingClientRect(),g=$('guide').getBoundingClientRect().top;if(r.top<0||r.bottom>g+1)scrollBy({top:r.top-g/2,behavior:still?'auto':'smooth'})}};
 $('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',()=>toCut(cutAt+1));
@@ -815,7 +835,7 @@ $('mu').addEventListener('change',e=>{const u=e.target.value;M.w=conv(M.w,u);M.l
 $('addg').addEventListener('click',()=>{if(pieces()>=MAX)return;const c=M.u==='cm',g={id:nid++,s:'box',d:c?['20','15','8']:['8','6','3'],q:1,n:''};g.c=tint();M.g.push(g);const el=card(g);$('gifts').append(el);drop($('ms'+g.id));label();if(!still)el.animate([{opacity:0,transform:'translateY(-8px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.4,.5,1)'});solve();const i=el.querySelector('.ds input');i.focus({preventScroll:true});i.select();el.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})});
 const toggle2=(on,quiet)=>{const s=$('multi');if(on)build();s.classList.toggle('open',on);s.inert=!on;$('more').setAttribute('aria-expanded',on);s.classList.remove('done');clearTimeout(toggle2.t);if(on){toggle2.t=setTimeout(()=>s.classList.add('done'),still||quiet?0:470);draw2();if(!quiet)setTimeout(()=>$('more').scrollIntoView({block:'start',behavior:still?'auto':'smooth'}),still?0:120)}save()};
 $('more').addEventListener('click',()=>toggle2(!$('multi').classList.contains('open')));
-new ResizeObserver(()=>{if(built&&fit)draw2()}).observe($('board').parentElement);
+new ResizeObserver(()=>{if(built&&fit&&(!view||view.cw!==board.clientWidth))draw2()}).observe($('board').parentElement);
 if(M&&store.get('wrap-multi').open)toggle2(true,true)}
 
 // ---- 3D scene, 1 unit = 10 cm
