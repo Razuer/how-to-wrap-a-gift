@@ -679,9 +679,12 @@ let M=store.get('wrap-multi'),nid=1,hot=null,run=0,later=0,fit=null,rolls=null;
 const typed=new Map(),conv=(v,to)=>{const x=parseFloat(v);if(!(x>0))return v;const old=typed.get(to+v);if(old)return old;const c=String(Math.round(x*(to==='in'?1/2.54:2.54)*10)/10);typed.set((to==='in'?'cm':'in')+c,String(v));return c};
 const start=()=>{const u=$('bu').value;return{u,w:u==='cm'?'70':'30',l:u==='cm'?'200':'120',g:[{s:key,d:sh.fields.map((f,i)=>$('d'+i).value),q:1,n:''},{s:'box',d:u==='cm'?['20','15','8']:['8','6','3'],q:1,n:''}]}};
 if(!(M&&(M.u==='cm'||M.u==='in')&&Array.isArray(M.g)&&M.g.every(g=>g&&Object.hasOwn(DIM,g.s)&&Array.isArray(g.d)&&g.d.length===DIM[g.s].length&&g.q>=1&&g.q<=MAX)))M=null;
+// b is the plan as it first appeared: one that was only looked at isn't kept, and doesn't open by itself after a reload
+const sig=()=>JSON.stringify([M.u,M.w,M.l,M.g.map(g=>[g.s,g.d,g.q,g.n||'',g.w|0])]);
+if(M&&M.b===sig())M=null;
 const tint=()=>{const used=M.g.map(g=>g.c);let i=0;while(used.includes(i)&&i<TINT.length)i++;return i<TINT.length?i:M.g.length%TINT.length};
 const seedIds=()=>M.g.forEach(g=>{g.id=nid++;delete g.c});
-const save=()=>store.set('wrap-multi',{u:M.u,w:M.w,l:M.l,open:$('multi').classList.contains('open'),g:M.g.map(({s,d,q,n,w})=>({s,d,q,n,w}))});
+const save=()=>store.set('wrap-multi',{b:M.b,u:M.u,w:M.w,l:M.l,open:$('multi').classList.contains('open'),g:M.g.map(({s,d,q,n,w})=>({s,d,q,n,w}))});
 const nameOf=g=>g.n.trim()||say(TR.m.gift,{a:M.g.indexOf(g)+1}),pieces=()=>M.g.reduce((a,g)=>a+g.q,0),len=v=>`${n1(v)} ${unit(M.u)}`,two=(a,b)=>`${n1(a)} × ${n1(b)} ${unit(M.u)}`;
 // the paper a gift needs: [around, along]. A box may also be wrapped around its longest side, which sometimes fits better
 function need(g){const d=g.d.map(parseFloat),c=M.u==='cm';if(d.some(v=>!(v>0)))return null;const r=SHAPES[g.s].cut(d,c),alts=[[...r[0],0]];
@@ -898,7 +901,7 @@ function chips(){const c=M.u==='cm'?[[70,200],[70,500],[100,200],[50,70]]:[[30,1
 const press=()=>[...$('chips').children].forEach(b=>{const[w,l]=b.textContent.split(' × ');b.setAttribute('aria-pressed',+M.w===+w&&+M.l===+l)});
 function list(){$('mpw').value=M.w;$('mpl').value=M.l;$('mu').value=M.u;$('gifts').replaceChildren(...M.g.map(g=>card(g)));M.g.forEach(g=>drop($('ms'+g.id)));if($('mu').sync)$('mu').sync();chips();label()}
 function text2(){$('mun').textContent=TR.units;$('mu').setAttribute('aria-label',TR.units);$('mu').options[1].textContent=TR.inches;if(!M||!built)return;$('ql').setAttribute('aria-label',TR.m.q);list();notes();draw2()}
-let built=false;const build=()=>{if(built)return;built=true;if(!M)M=start();seedIds();M.g.forEach(g=>{g.n=String(g.n||'').slice(0,24)});$('mun').textContent=TR.units;list();solve()};
+let built=false;const build=()=>{if(built)return;built=true;if(!M){M=start();M.b=sig()}seedIds();M.g.forEach(g=>{g.n=String(g.n||'').slice(0,24)});$('mun').textContent=TR.units;list();solve()};
 hook.multi=text2;text2();drop($('mu'));
 for(const[id,k]of[['mpw','w'],['mpl','l']])$(id).addEventListener('input',e=>{M[k]=e.target.value;press();soon()});
 $('mu').addEventListener('change',e=>{const u=e.target.value;M.w=conv(M.w,u);M.l=conv(M.l,u);M.g.forEach(g=>{g.d=g.d.map(v=>conv(v,u))});M.u=u;list();solve()});
