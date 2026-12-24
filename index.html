@@ -143,10 +143,13 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 #guide .nav{display:flex;gap:6px}#guide .nav button{border-color:#ffffff66;border-width:1.5px;padding:0 13px}#guide .nav button:hover{border-color:#fff}#guide .nav button:disabled{opacity:.35;cursor:default}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}#wrapgo{background:#fff;color:#1a1442;border-color:#fff;padding:0 22px;min-height:50px;font-size:18px;font-weight:650;transition:background .15s,transform .15s}#wrapgo:hover{background:#ffe0e7}#wrapgo:active{transform:scale(.97)}
 #board .num{pointer-events:auto;cursor:pointer}
+/* the number as scissors */
+.snip .ring,.snip .meas{opacity:0;animation:none}.meas{transition:opacity .15s}.slit{stroke:var(--deep);stroke-width:5}
+.num.popin{animation:popin .4s cubic-bezier(.3,1.8,.5,1) both;transform-box:fill-box;transform-origin:center}@keyframes popin{from{transform:scale(0)}}
 /* the cut to make now: its line draws itself once, then its number pulses softly */
 .cutnow{stroke-dasharray:1;animation:cutin .55s cubic-bezier(.4,0,.2,1) both}.ring{pointer-events:none;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 2.4s ease-out .5s infinite}
 @keyframes cutin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes ring{0%{transform:none;opacity:.5}65%,100%{transform:scale(2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.cutnow,.ring{animation:none}}
+@media(prefers-reduced-motion:reduce){.cutnow,.ring,.num.popin{animation:none}}
 @media(max-width:599px){#guide{grid-template-columns:auto minmax(0,1fr)}#guide .nav{grid-column:1/-1}#guide .nav button{flex:1}#wrapgo{width:100%}}
 @media(prefers-reduced-motion:reduce){.qc,.qc em,.rail i{transition:none}}
 /* several gifts: opens below the calculator */
@@ -228,8 +231,8 @@ const SHAPES={
 box:{name:'Box',steps:[
 ['Put the box on the paper','Lay it face down on the uncut paper, pattern side down. Slide it until the far edge of the paper can reach just past the middle of the box.',5.5,[28,44,17,.2,0,.9]],
 ['Test the wrap','Bring the far side up over the box, then the near side over it. Stop {f} past the first edge and pinch the paper there. The dashed line is the first edge underneath, and the red part is surplus.',8,[36,36,12,0,.5,.3]],
-['Test one end','Lay the paper back down and fold it up against one end. It should cover about {p} of the end. Pinch it there too.',6.5,[58,28,10.5,.8,.4,.3]],
-['Cut off the surplus','Cut along your pinch marks. For a straight line without a ruler, fold the paper at the mark and cut along the crease. Cut the other end to match.',6,[28,48,17,.2,0,.8]],
+['Test both ends','Lay the paper back down and fold it up against one end. It should cover about {p} of the end. Pinch it there, then do the same at the other end.',9,[58,28,10.5,.8,.4,.3]],
+['Cut off the surplus','Cut along your pinch marks. For a straight line without a ruler, fold the paper at the mark and cut along the crease. Cut both ends.',7,[28,48,17,.2,0,.8]],
 ['Fold a clean edge','Turn a finger’s width of the near edge over. This hides the cut edge, which is the part of the seam people notice.',3.5,[20,36,11.2,0,.1,.6]],
 ['Bring the plain side over','Wrap the unfolded side up and over the box. Pull it taut and tape it to the box.',4,[32,32,10,0,.5,.2]],
 ['Bring the folded side over','Lap the folded edge over the first side, pull it tight, and tape along the seam. Crease every box edge with a fingernail.',5,[32,32,8.6,0,.7,0]],
@@ -293,8 +296,8 @@ pl:{label:'Polski',title:'Jak zapakować prezent',ui:{lang:'Język',shape:'Kszta
  box:{name:'Pudełko',head:'Rozmiar papieru na pudełko',use:'Zapakuj to pudełko',fields:['Najdłuższy bok','Średni bok','Najkrótszy bok'],note:'Wokół pudełka × wzdłuż. Zostaw {a} zapasu na każdym końcu.',steps:[
 ['Połóż pudełko na papierze','Połóż je wierzchem do dołu na nieprzyciętym papierze, ułożonym wzorem do spodu. Przesuń je tak, żeby dalszy brzeg papieru mógł sięgnąć tuż za środek pudełka.'],
 ['Przymierz papier dookoła','Zawiń na pudełko dalszy brzeg papieru, a potem bliższy. Przeciągnij go poza pierwszą krawędź na szerokość {f} i ściśnij tam papier, żeby zaznaczyć miejsce. Przerywana linia to pierwsza krawędź pod spodem, a czerwona część to nadmiar.'],
-['Przymierz jeden koniec','Rozłóż papier z powrotem i unieś go przy jednym końcu pudełka. Powinien sięgać do około {p} jego wysokości. Tu też ściśnij papier, żeby zaznaczyć miejsce.'],
-['Odetnij nadmiar','Tnij wzdłuż zaznaczonych miejsc. Żeby uzyskać prostą linię bez linijki, zagnij papier w tym miejscu i tnij po zagięciu. Drugi koniec przytnij tak samo.'],
+['Przymierz oba końce','Rozłóż papier z powrotem i unieś go przy jednym końcu pudełka. Powinien sięgać do około {p} jego wysokości. Ściśnij go w tym miejscu i zrób to samo przy drugim końcu.'],
+['Odetnij nadmiar','Tnij wzdłuż zaznaczonych miejsc. Żeby uzyskać prostą linię bez linijki, zagnij papier w tym miejscu i tnij po zagięciu. Przytnij oba końce.'],
 ['Zagnij równy brzeg','Zawiń bliższy brzeg na szerokość palca. Ukryje to linię cięcia, czyli najbardziej widoczną część łączenia.'],
 ['Nałóż gładki brzeg','Owiń pudełko od strony bez zagięcia. Naciągnij papier i przyklej go do pudełka.'],
 ['Nałóż zagięty brzeg','Nałóż zagięty brzeg na pierwszy, mocno naciągnij i sklej wzdłuż łączenia. Przejedź paznokciem po każdej krawędzi pudełka.'],
@@ -338,8 +341,8 @@ de:{label:'Deutsch',title:'Geschenke einpacken',ui:{lang:'Sprache',shape:'Form d
  box:{name:'Schachtel',head:'Papiergröße für deine Schachtel',use:'Schachtel einpacken',fields:['Längste Seite','Mittlere Seite','Kürzeste Seite'],note:'Um die Schachtel × der Länge nach. Lass an jedem Ende {a} überstehen.',steps:[
 ['Schachtel aufs Papier legen','Leg sie mit der Oberseite nach unten auf das unbeschnittene Papier, dessen Muster nach unten zeigt. Schieb sie so hin, dass die hintere Papierkante knapp über die Mitte der Schachtel reicht.'],
 ['Probeweise umwickeln','Schlag erst die hintere Papierseite über die Schachtel, dann die vordere. Geh {f} breit über die erste Kante hinaus und kneif das Papier dort als Markierung. Die gestrichelte Linie ist die erste Kante darunter, der rote Teil ist Überschuss.'],
-['Ein Ende testen','Leg das Papier wieder flach hin und klapp es an einem Ende hoch. Es sollte etwa {p} der Höhe bedecken. Markier auch diese Stelle durch Kneifen.'],
-['Überschuss abschneiden','Schneide an den Markierungen entlang. Für eine gerade Linie ohne Lineal faltest du das Papier an der Markierung und schneidest am Falz entlang. Schneide das andere Ende genauso zu.'],
+['Beide Enden testen','Leg das Papier wieder flach hin und klapp es an einem Ende hoch. Es sollte etwa {p} der Höhe bedecken. Markier die Stelle durch Kneifen und mach es am anderen Ende genauso.'],
+['Überschuss abschneiden','Schneide an den Markierungen entlang. Für eine gerade Linie ohne Lineal faltest du das Papier an der Markierung und schneidest am Falz entlang. Schneide beide Enden zu.'],
 ['Saubere Kante falten','Schlag die vordere Kante einen Finger breit um. So verschwindet die Schnittkante, die an der Naht am meisten auffällt.'],
 ['Glatte Seite umschlagen','Schlag die ungefaltete Seite über die Schachtel. Zieh sie straff und kleb sie an der Schachtel fest.'],
 ['Gefaltete Seite umschlagen','Leg die gefaltete Kante über die erste Seite, zieh sie fest und kleb die Naht zu. Fahr jede Kante der Schachtel mit dem Fingernagel nach.'],
@@ -383,8 +386,8 @@ es:{label:'Español',title:'Cómo envolver un regalo',ui:{lang:'Idioma',shape:'F
  box:{name:'Caja',head:'Tamaño del papel para tu caja',use:'Envolver esta caja',fields:['Lado más largo','Lado mediano','Lado más corto'],note:'Alrededor de la caja × a lo largo. Deja {a} de más en cada extremo.',steps:[
 ['Pon la caja sobre el papel','Colócala boca abajo sobre el papel sin cortar, con el dibujo hacia abajo. Muévela hasta que el borde lejano del papel pueda pasar un poco del centro de la caja.'],
 ['Prueba el contorno','Lleva el lado lejano del papel sobre la caja y después el cercano. Pasa {f} del primer borde y pellizca ahí el papel para marcarlo. La línea discontinua es el primer borde, que queda debajo, y la parte roja es lo que sobra.'],
-['Prueba un extremo','Vuelve a extender el papel y súbelo contra un extremo. Debería cubrir más o menos {p} de la altura. Pellízcalo ahí también.'],
-['Corta lo que sobra','Corta por las marcas. Para una línea recta sin regla, dobla el papel por la marca y corta por el pliegue. Corta el otro extremo igual.'],
+['Prueba los dos extremos','Vuelve a extender el papel y súbelo contra un extremo. Debería cubrir más o menos {p} de la altura. Pellízcalo ahí y haz lo mismo en el otro extremo.'],
+['Corta lo que sobra','Corta por las marcas. Para una línea recta sin regla, dobla el papel por la marca y corta por el pliegue. Corta los dos extremos.'],
 ['Dobla un borde limpio','Dobla el borde cercano un dedo de ancho. Así se esconde el corte, que es la parte de la unión que más se ve.'],
 ['Pasa el lado sin doblar','Lleva el lado sin doblar por encima de la caja. Ténsalo y pégalo a la caja.'],
 ['Pasa el lado doblado','Pon el borde doblado sobre el primer lado, ténsalo bien y pega a lo largo de la unión. Marca cada arista de la caja con la uña.'],
@@ -428,8 +431,8 @@ fr:{label:'Français',title:'Emballer un cadeau',ui:{lang:'Langue',shape:'Forme 
  box:{name:'Boîte',head:'Taille du papier pour votre boîte',use:'Emballer cette boîte',fields:['Côté le plus long','Côté moyen','Côté le plus court'],note:'Autour de la boîte × dans la longueur. Laissez {a} de plus à chaque bout.',steps:[
 ['Posez la boîte sur le papier','Posez-la à l’envers sur le papier non coupé, motif vers le bas. Déplacez-la pour que le bord éloigné du papier puisse dépasser un peu le milieu de la boîte.'],
 ['Testez le tour','Ramenez le côté éloigné du papier sur la boîte, puis le côté proche. Dépassez le premier bord {f} et pincez le papier à cet endroit. La ligne pointillée est le premier bord, caché dessous, et la partie rouge est le surplus.'],
-['Testez un bout','Reposez le papier à plat et relevez-le contre un bout. Il devrait arriver à peu près {p} de la hauteur. Pincez-le là aussi.'],
-['Coupez le surplus','Coupez le long des repères. Pour une ligne droite sans règle, pliez le papier au repère et coupez le long du pli. Coupez l’autre bout de la même façon.'],
+['Testez les deux bouts','Reposez le papier à plat et relevez-le contre un bout. Il devrait arriver à peu près {p} de la hauteur. Pincez-le là, puis faites de même à l’autre bout.'],
+['Coupez le surplus','Coupez le long des repères. Pour une ligne droite sans règle, pliez le papier au repère et coupez le long du pli. Coupez les deux bouts.'],
 ['Pliez un bord net','Repliez le bord proche sur une largeur de doigt. Cela cache la coupe, la partie de la jointure qui se voit le plus.'],
 ['Rabattez le côté non plié','Ramenez le côté non plié sur la boîte. Tendez-le et collez-le sur la boîte.'],
 ['Rabattez le côté plié','Posez le bord plié sur le premier côté, tendez bien et collez le long de la jointure. Marquez chaque arête de la boîte avec l’ongle.'],
@@ -726,7 +729,7 @@ function arrange(){const{W,L,used,ps}=fit,{k,S,flat,rw,G,cropped}=view,keep=new 
   for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}}
 // every cut in order, with the pieces that come free after it
 let view=null,planSig='',cuts=[],cutAt=0;
-function cutsOf(){cuts=[];fit.used.forEach((_,s)=>{const own=fit.ps.filter(p=>p.s===s),c=(cutOrder(own,fit.W,fit.L)||[]).map(c=>({c,s,free:[]}));
+function cutsOf(){stopSnip();cuts=[];fit.used.forEach((_,s)=>{const own=fit.ps.filter(p=>p.s===s),c=(cutOrder(own,fit.W,fit.L)||[]).map(c=>({c,s,free:[]}));
   for(const p of own){let l=null;for(const q of c){const[, , , ,x0,y0,x1,y1]=q.c;if(p.x>=x0-1e-4&&p.y>=y0-1e-4&&p.x+p.w<=x1+1e-4&&p.y+p.h<=y1+1e-4)l=q}if(l)l.free.push(p)}cuts.push(...c)})}
 // sizes along the edges, the cut lines, and the one to make now with its distance
 function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg',cur=hand();
@@ -736,27 +739,39 @@ function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg'
     const mx=(x+X)/2,my=(y+Y)/2,a=tw.length*3.7+5,b=th.length*3.7+5,tx=`font-size="13" font-weight="500" fill="#1a1442" text-anchor="middle"`;
     h+=`<g opacity="${cur&&cutAt&&n!==cur?.45:1}">`+ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
       +ln(x+14,y+22,x+14,my-b,thin)+ln(x+14,my+b,x+14,Y-7,thin)+ln(x+10,y+22,x+18,y+22,thin)+ln(x+10,Y-7,x+18,Y-7,thin)+`<text transform="translate(${f1(x+18.5)} ${f1(my)}) rotate(-90)" ${tx}>${th}</text></g>`}
-  const tag=[];let nums='';cuts.forEach(({c,s},i)=>{const on=i===cutAt,d=splits[i];let a,b;
+  const tag=[];let nums='';track=null;cuts.forEach(({c,s},i)=>{const on=i===cutAt,d=splits[i];let a,b;
     // a finished cut is the gap between its two parts
     if(d){const x=d.X+(d.along?d.a[0]+G/2:0),y=d.Y+(d.along?0:d.a[1]+G/2),l=d.along?(d.y1-d.y0)*view.k:(Math.min(d.x1,S)-d.x0)*view.k,o=s*step,p=[x,y],q=d.along?[x,y+l]:[x+l,y];[a,b]=[p,q].map(([u,v])=>flat?[u,v+o]:[v,u+o])}
     else{const n=leafAt((c[4]+c[6])/2,(c[5]+c[7])/2,s);a=at2(c[0],c[1],n);b=at2(c[2],c[3],n)}
     const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,on?'class="cutnow" pathLength="1" stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
-    const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);
-    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num" data-i="${i}">${on?`<circle class="ring" cx="${f1(q[0])}" cy="${f1(q[1])}" r="12" fill="#d3132f"/>`:''}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
+    const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);if(on)track={a,b,l,sx,sy,at,q};
+    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num${i===popped?' popin':''}" data-i="${i}">${on?`<circle class="ring" cx="${f1(q[0])}" cy="${f1(q[1])}" r="12" fill="#d3132f"/>`:''}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
   h+=nums;
   if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=at2(...p,cur),b=at2(...q,cur),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
     const tip=(e,s)=>`<path d="M${e[0]+s*(-7*dx-5*dy)} ${e[1]+s*(-7*dy-5*dx)}L${e[0]} ${e[1]}L${e[0]+s*(-7*dx)+5*dy} ${e[1]+s*(-7*dy)+5*dx}" ${red}/>`;
-    h+=ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text>`}
+    h+='<g class="meas">'+ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text></g>`}
   svg.innerHTML=h;board.append(svg);if(fresh){clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120)}tell()}
 const mix2=(a,b,k)=>a+(b-a)*k,measure=({c})=>{const along=Math.abs(c[0]-c[2])<1e-6;return{along,d:along?c[0]-c[4]:c[1]-c[5]}};
 function tell(){const g=$('guide'),q=cuts[cutAt],p=$('gtx');g.hidden=!cuts.length;g.classList.toggle('all',!q);g.querySelector('.no').textContent=q?cutAt+1:'✓';$('gp').disabled=!cutAt;$('gn').disabled=!q;
   if(!q){p.replaceChildren(make('b','',TR.m.cutd));return}
   const m=measure(q),names=[...new Set(q.free.map(p=>nameOf(p.g)))].join(', '),[a,b]=TR.m[m.along===view.flat?'fl':'ft'].split('{a}');
   p.replaceChildren(make('small','',say(TR.m.cn,{a:cutAt+1,b:cuts.length})+(names?' · '+say(TR.m.rdy,{g:names}):'')),a,make('b','',len(m.d)),b)}
-const toCut=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));arrange();ink(false);
+// going on to the next cut: the number runs along the line like a pair of scissors, then the paper comes apart
+let track=null,popped=-1,snipping=0;
+const stopSnip=()=>{const on=snipping;cancelAnimationFrame(snipping);snipping=0;return on};
+function snipOn(){if(stopSnip())toCut(cutAt+1);const g=board.querySelector('.num[data-i="'+cutAt+'"]'),v=track,svg=board.querySelector('svg');if(still||!g||!v){toCut(cutAt+1);return}
+  svg.classList.add('snip');const deg=Math.atan2(v.sy,v.sx)*180/Math.PI,NS='http://www.w3.org/2000/svg',el=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);return e};
+  const slit=el('path',{class:'slit'}),bl=[1,-1].map(s=>el('path',{d:`M4 ${-2*s}L30 ${-.6*s}Q29 ${3.4*s} 24 ${3.6*s}L4 ${4.5*s}Z`,fill:'#f4f6fb',stroke:'#1a1442','stroke-width':1,'stroke-linejoin':'round'}));g.before(slit);g.prepend(...bl);
+  const dur=Math.max(480,Math.min(950,300+v.l*1.5)),t0=performance.now(),dash=board.querySelector('.cutnow');
+  const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur),back=ez(cl(p/.16)),go=cl((p-.16)/.84),k=go*go*(3-2*go)*.55+go*.45,d=p<.16?mix(v.at,-6,back):mix(-6,v.l+4,k),open=p<.16?22*back:3+21*Math.abs(Math.cos(go*Math.PI*Math.max(2,Math.round(v.l/42))));
+    g.setAttribute('transform',`translate(${v.sx*(d-v.at)} ${v.sy*(d-v.at)})`);bl.forEach((e,i)=>e.setAttribute('transform',`translate(${v.q[0]} ${v.q[1]}) rotate(${deg+(i?1:-1)*open})`));
+    const e=cl(d+12,0,v.l);if(p>.16)slit.setAttribute('d',`M${v.a[0]} ${v.a[1]}L${v.a[0]+v.sx*e} ${v.a[1]+v.sy*e}`);
+    if(p<1)snipping=requestAnimationFrame(step);else{snipping=0;popped=cutAt;toCut(cutAt+1);popped=-1}};
+  snipping=requestAnimationFrame(step)}
+const toCut=i=>{stopSnip();cutAt=Math.max(0,Math.min(cuts.length,i));arrange();ink(false);
   // scroll only when the cut is really out of sight, above the window or behind the instructions
   const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const r=n.getBoundingClientRect(),g=$('guide').getBoundingClientRect().top;if(r.top<0||r.bottom>g+1)scrollBy({top:r.top-g/2,behavior:still?'auto':'smooth'})}};
-$('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',()=>toCut(cutAt+1));
+$('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',snipOn);
 board.addEventListener('click',e=>{const n=e.target.closest('.num');if(n)toCut(+n.dataset.i)});
 // ---- wrapping: one card per gift, or two when its copies are cut to different sizes
 const entries=()=>!fit?[]:M.g.flatMap(g=>[0,1].map(a=>({g,a,ps:fit.ps.filter(p=>p.g===g&&(p.q[2]>0)==a),id:g.id+'-'+a})).filter(e=>e.ps.length));
@@ -783,7 +798,7 @@ function sync(){const l=entries();goText();if(!job||air)return;const e=l.find(e=
   queue();if(e.g.s+JSON.stringify(jobOf(e))!==atSig||e.id!==at)load(e,false)}
 hook.quit=()=>{if(!job)return;if(air)air.end();job=null;at=null;document.body.classList.remove('job');sync()};
 const boardTop=()=>$('board').getBoundingClientRect().top;
-function begin(want){let l=entries();if(!l.length)return;if(l.every(did))M.g.forEach(g=>g.w=0);const e=want||l.find(e=>!did(e));if(air)air.end();
+function begin(want){let l=entries();if(!l.length)return;if(stopSnip())toCut(cutAt+1);if(l.every(did))M.g.forEach(g=>g.w=0);const e=want||l.find(e=>!did(e));if(air)air.end();
   const rects=fit.ps.map(p=>els.get('p'+p.g.id+'-'+p.i).getBoundingClientRect()),b0=boardTop();
   document.body.classList.add('job');job=jobOf(e);at=e.id;queue();load(e,false);$('ql').scrollLeft=0;
   if(still){scrollTo(0,0);focusCard();return}
@@ -985,10 +1000,10 @@ function cone(th,ph,min=.012){
 // order: sides, upper flap, lower flap. The upper flap stays straight, resting just above the sides, until they are in.
 // finished layers, inside out, in that same order
 const endState=(th,pt,pb)=>({th,top:{ph:pt,c:cone(th,pt,.03),k:.03*kz*sin(th)},bot:{ph:pb,c:cone(th,pb),k:.065*kz*sin(pb)}});
-function paper(ends,beta){
+function paper(ends,beta,beta2){
   for(let i=0;i<nr;i++){const s=rows[i],a=abs(s),sg=s<0?-1:1,s2=s<0?neg.s2:pos.s2;
     for(let j=0;j<nc;j++){const o=3*(i*nc+j),x=cols[j],d=abs(x)-L/2;let X=x,Y=yc[i],Z=zc[i];
-      if(!ends&&beta&&x>0&&d>0){X=L/2+d*cos(beta);Y+=d*sin(beta)}
+      const b=x>0?beta:beta2;if(!ends&&b&&d>0){X=Math.sign(x)*(L/2+d*cos(b));Y+=d*sin(b)}
       if(ends&&d>1e-6){const e=ends[x>0?1:0];let out;
         if(a>s1+1e-6&&a<s2-1e-6){out=d*cos(e.th);Z-=sg*d*sin(e.th)}
         else{const top=a>s1+1e-6,f=top?e.top:e.bot;let g=sg,q=W/2-sg*Z;if(q>W/2){g=-sg;q=W-q}const sn=sin(f.ph),cs=cos(f.ph),off=(top?Y-H:0),kk=f.k;let yin;
@@ -1008,20 +1023,21 @@ const ra=[1,-1].map(s=>strip(resample([[0,yt,0],[s*hx,yt,0],[s*hx,yb,0],[0,yb,0]
 const rb=[1,-1].map(s=>strip(resample([[0,yb-.004,0],[0,yb-.004,s*hz],[0,yt+.012,s*hz],[0,yt+.012,0]],70),[1,0,0],w0));
 gift.add(...ra,...rb);const bow=makeBow(gift);bow.g.position.y=yt+.03;bow.g.rotation.y=.62;bow.g.scale.setScalar(bs);
 mark('box',[.28*L,HR+.05,.1*f],[.28*L,HR+.05,-.4*f],()=>TR.mf[fingers(G.ov)],()=>P(1,.6,.7)*(1-P(2,0,.08)));
-mark('box',[L/2+.05,.02,.34*W],[L/2+.05,E,.34*W],()=>TR.mp[partUp(G.part)],()=>P(2,.66,.76)*(1-P(3,0,.06)));
+mark('box',[L/2+.05,.02,.34*W],[L/2+.05,E,.34*W],()=>TR.mp[partUp(G.part)],()=>P(2,.42,.48)*(1-P(2,.54,.6)));
+mark('box',[-L/2-.05,.02,.34*W],[-L/2-.05,E,.34*W],()=>TR.mp[partUp(G.part)],()=>P(2,.78,.84)*(1-P(3,0,.06)));
 {const ck=5,nk=nc-10,ik=rows.findIndex(v=>abs(v-zK)<1e-6),cutV=()=>P(1,.52,.66)*(1-P(3,.7,.85));
 edge('box',sh0,range(nk,j=>ck+j),true,()=>P(1,.5,.62)*(1-P(2,0,.08)));
 edge('box',sh0,[...range(ik+1,i=>i*nc+ck),...range(nk,j=>ik*nc+ck+j),...range(ik+1,i=>(ik-i)*nc+ck+nk-1)],false,cutV)}
-const xk=L/2+E,path=[[-xk-.3,zK],[xk,zK],[xk,rows[0]-.2]];
+const xk=L/2+E,path=[[-xk,rows[0]-.2],[-xk,zK],[xk,zK],[xk,rows[0]-.2]];
 const ef=Math.max(hypot(W,H)/2.42,.35),gf=Math.max(.4,hypot(L,W,H)/4.01);
-return{root,obj:box,cam:(i,c)=>i>=7&&i<=9?[c[0],c[1],c[2]*ef,Math.sign(c[3])*(L/2-.3*ef),c[4]*H,0]:i>9?[c[0],c[1],c[2]*gf,0,c[4]*H,0]:[c[0],c[1],c[2],c[3],c[4]*H,c[5]],frame(){
+return{root,obj:box,cam:(i,c)=>i===2?(k=>[mix(c[0],-c[0],k),c[1]+14*sin(PI*k),c[2],mix(c[3],-c[3],k),c[4]*H,c[5]])(P(2,.5,.72)):i>=7&&i<=9?[c[0],c[1],c[2]*ef,Math.sign(c[3])*(L/2-.3*ef),c[4]*H,0]:i>9?[c[0],c[1],c[2]*gf,0,c[4]*H,0]:[c[0],c[1],c[2],c[3],c[4]*H,c[5]],frame(){
   const un=G.cut?1:P(0,0,.55),dr=G.cut?P(0,.05,.6):P(0,.45,.95),hem=P(4,.15,.8);
   const u1=1-P(2,.1,.32),u2=1-P(2,0,.24),l1=Math.max(P(1,0,.26)*u1,P(5,0,.55)),l2=Math.max(P(1,.12,.36)*u1,P(5,.25,.8)),r1=Math.max(P(1,.28,.52)*u2,P(6,0,.55)),r2=Math.max(P(1,.36,.62)*u2,P(6,.25,.8)),test=t<T0[4];
   if(un<1)roll(mix(rows[0]+1.6,rows[nr-1],un));
   else{const w=test?Math.min(.05,.2*H):.0004;walk(neg,-1,[[s1,hp*l1,mix(.55,w,l1*l2)],[neg.s2,hp*l2,mix(.55,w,l2)]]);
     walk(pos,1,[[s1,hp*r1,mix(.55,w,r1*r2)],[pos.s2,hp*r2,mix(.55,w,r2)],...(test?[[pos.s2+W-.05,.75*r2,.5]]:[[pos.s3,PI*hem,mix(.16,.03*kz,hem)]])])}
-  paper(t>=T0[7]?[endState(hp*P(9,.12,.42),hp*P(9,.45,.64),hp*P(9,.66,.86)),endState(hp*P(7,.18,.88),hp*P(8,.05,.36),hp*P(8,.42,.78))]:null,hp*P(2,.36,.62)*(1-P(3,0,.16)));
-  surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.24,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
+  paper(t>=T0[7]?[endState(hp*P(9,.12,.42),hp*P(9,.45,.64),hp*P(9,.66,.86)),endState(hp*P(7,.18,.88),hp*P(8,.05,.36),hp*P(8,.42,.78))]:null,hp*P(2,.26,.42)*(1-P(3,0,.16)),hp*P(2,.6,.76)*(1-P(3,0,.16)));
+  surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.18,.3));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
   box.visible=dr>0;box.position.y=.006+4.5*(1-dr);fly.run();
   const f=P(10,.12,.82);flip.rotation.x=PI*f;const lift=P(11,0,.12)*(1-P(11,.86,1));gift.position.y=sin(PI*f)*(.1+.75*hypot(W,H)/2)+.55*lift+.02*P(10,.8,1);
   const k1=P(11,.1,.5),k2=P(11,.5,.88);ra.forEach(m=>show(m,k1));rb.forEach(m=>show(m,k2));
