@@ -37,9 +37,11 @@ select{--in:14px;-webkit-appearance:none;appearance:none;padding:0 calc(var(--in
 select option{color:#1b1440;background:#fff}
 button{cursor:pointer}
 h1{flex:1 1 0;font-size:clamp(25px,3.9vw,48px)}
-.lang{position:relative;opacity:.72;transition:opacity .15s}.lang:hover,.lang:focus-within{opacity:1}
+.lang{position:relative;opacity:.72;transition:opacity .15s}.lang:hover,[data-tab] .lang:focus-within{opacity:1}
 #code{display:flex;align-items:center;min-height:44px;padding:0 16px 0 8px;font-weight:500;font-size:14px;background:linear-gradient(45deg,transparent 50%,currentColor 51%) right 4px center/4px 4px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right 0 center/4px 4px no-repeat}
-#lang{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.lang:focus-within:has(:focus-visible) #code{outline:3px solid var(--red);outline-offset:1px;border-radius:5px}
+#lang{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}[data-tab] .lang:focus-within #code{outline:3px solid var(--red);outline-offset:1px;border-radius:5px}
+/* browsers also ring a dropdown after a mouse click: keep that for people using Tab */
+:root:not([data-tab]) select:focus-visible{outline:none}
 /* the header shares the grid of the animation and its steps */
 @media(min-width:860px){header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(290px,340px);gap:0 20px;max-width:1400px;padding-right:max(2.5vw,16px)}
 #pick{flex-wrap:nowrap}#pick button{flex:1 1 auto;padding:0 8px}
@@ -440,6 +442,7 @@ const jump=i=>{i=cl(i,0,T0.length-1);go(still?T0[i]+sh.steps[i][2]-.02:T0[i])};
 const pickShape=k=>{setShape(k);playing=!still;jump(still?1:0)};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;pickShape(k);$('pick').querySelector(`[data-k=${k}]`).focus();try{location.hash=k}catch{}}});
 let swap;
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.dataset.tab=''},true);addEventListener('pointerdown',()=>{delete document.documentElement.dataset.tab},true);
 $('lang').addEventListener('change',e=>{lang=e.target.value;$('code').textContent=lang.toUpperCase();store.set('wrap-lang',lang);clearTimeout(swap);
   const set=()=>{page();calm=true;setShape(key);ui();calm=false;draw();document.body.classList.remove('swap')};
   if(still)set();else{document.body.classList.add('swap');swap=setTimeout(set,140)}
