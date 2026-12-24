@@ -144,12 +144,14 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}#wrapgo{background:#fff;color:#1a1442;border-color:#fff;padding:0 22px;min-height:50px;font-size:18px;font-weight:650;transition:background .15s,transform .15s}#wrapgo:hover{background:#ffe0e7}#wrapgo:active{transform:scale(.97)}
 #board .num{pointer-events:auto;cursor:pointer}
 /* the number as scissors */
-.snip .ring,.snip .meas{opacity:0;animation:none}.meas{transition:opacity .15s}.slit{stroke:var(--deep);stroke-width:5}
-.num.popin{animation:popin .4s cubic-bezier(.3,1.8,.5,1) both;transform-box:fill-box;transform-origin:center}@keyframes popin{from{transform:scale(0)}}
+.cut .ring{display:none}.slit{stroke:var(--deep);stroke-width:2;fill:none}
+#board.cutting>*{transition:opacity .25s;transform-origin:0 0}
+.meas{animation:show .3s .12s both}.num.on{animation:numin .35s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes show{from{opacity:0}}@keyframes numin{from{scale:.7}}
 /* the cut to make now: its line draws itself once, then its number pulses softly */
 .cutnow{stroke-dasharray:1;animation:cutin .55s cubic-bezier(.4,0,.2,1) both}.ring{pointer-events:none;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 2.4s ease-out .5s infinite}
 @keyframes cutin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes ring{0%{transform:none;opacity:.5}65%,100%{transform:scale(2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.cutnow,.ring,.num.popin{animation:none}}
+@media(prefers-reduced-motion:reduce){.cutnow,.ring,.meas,.num.on{animation:none}}
 @media(max-width:599px){#guide{grid-template-columns:auto minmax(0,1fr)}#guide .nav{grid-column:1/-1}#guide .nav button{flex:1}#wrapgo{width:100%}}
 @media(prefers-reduced-motion:reduce){.qc,.qc em,.rail i{transition:none}}
 /* several gifts: opens below the calculator */
@@ -182,7 +184,7 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 .sheet{background:#fffdf4;border-radius:2px;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
 .rest{background:repeating-linear-gradient(-45deg,#1a144214 0 2px,transparent 2px 9px),#f3e9ee;color:#1a1442;display:grid;place-content:center;text-align:center;font-size:14px;font-weight:500;line-height:1.25;padding:4px;overflow:hidden;z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
 .roll{border-radius:9px;background:linear-gradient(var(--to),#1f3cba,#5876f5 38%,#2a4bd8 62%,#182f96);z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),opacity .25s}
-.pc{background:var(--c);color:#1a1442;display:grid;place-content:center;text-align:center;line-height:1.2;padding:2px;overflow:hidden;cursor:pointer;border:0;min-height:0;border-radius:0;font-size:14px;z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),width .5s,height .5s,opacity .25s,filter .2s}
+.pc{background:var(--c);color:#1a1442;display:grid;place-content:center;text-align:center;line-height:1.2;padding:2px;overflow:hidden;cursor:pointer;border:0;min-height:0;border-radius:.5px;font-size:14px;z-index:1;transition:left .45s cubic-bezier(.3,1.15,.5,1),top .45s cubic-bezier(.3,1.15,.5,1),width .5s,height .5s,opacity .25s,filter .2s}
 .pc b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.pc span{white-space:nowrap}.dim{opacity:.38}.scrap{opacity:.3}.pc.new{opacity:0}.hush .pc:not(.hot){opacity:.35}
 #board svg{z-index:2;left:0;top:0;pointer-events:none;overflow:visible;transition:opacity .25s}#board svg.off{opacity:0;transition:none}
 .mres .hint{font-size:15px;margin-top:14px}
@@ -699,7 +701,7 @@ function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replace
   // room for the gaps that open once everything is cut, so the drawing keeps its scale from the first cut to the last
   const room=G=>parts(cuts.length).roots.map(r=>spread(r,0,0,0,S,G)).reduce((a,b)=>[Math.max(a[0],b[0]),Math.max(a[1],b[1])]),[g8x,g8y]=room(9),G=Math.min(9,9*.17*cw/Math.max(1,flat?g8x:g8y)),[gx,gy]=[g8x*G/9,g8y*G/9];
   const k=flat?Math.min((cw-rw-gx)/S,(n>6?170:n>2?250:360)/W):Math.min((cw-gy)/W,Math.max(620,cw*1.5)/S),row=flat?W*k+gy:S*k+gx+rw,gap=26;
-  view={cw,k,S,flat,rw,G,step:row+gap,cropped};board.style.height=n*row+(n-1)*gap+'px';
+  stopSnip();view={cw,k,S,flat,rw,G,step:row+gap,cropped};board.style.height=n*row+(n-1)*gap+'px';
   arrange();ink(true);$('plan').hidden=false;sync();rolls=n}
 // the paper after the first `upto` cuts: every cut splits one part into two
 function parts(upto){const roots=fit.used.map((_,s)=>({s,x0:0,y0:0,x1:fit.L,y1:fit.W,id:'s'+s})),leaves=[...roots];
@@ -712,19 +714,19 @@ let leaves=[],splits=[];
 const at2=(x,y,n)=>{const{k,S,flat,step}=view,a=n.X+(Math.min(x,S)-n.x0)*k,b=n.Y+(y-n.y0)*k;return flat?[a,b+n.s*step]:[b,a+n.s*step]};
 const holds=(n,x,y,s)=>n.s===s&&x>=n.x0-1e-3&&x<=n.x1+1e-3&&y>=n.y0-1e-3&&y<=n.y1+1e-3,leafAt=(x,y,s)=>leaves.find(n=>holds(n,x,y,s))||leaves[0];
 const hand=()=>{const q=cuts[cutAt];return q&&leafAt((q.c[4]+q.c[6])/2,(q.c[5]+q.c[7])/2,q.s)};
-function arrange(){const{W,L,used,ps}=fit,{k,S,flat,rw,G,cropped}=view,keep=new Set(),t=parts(cutAt);leaves=t.leaves;splits=[];
+function arrange(){const{W,L,used,ps}=fit,{k,S,flat,rw,G,cropped}=view,keep=new Set(),t=parts(cutAt+split);leaves=t.leaves;splits=[];
   const walk=n=>{if(n.kids){splits[n.cut]=n;n.kids.forEach(walk)}};t.roots.forEach(r=>{spread(r,0,0,k,S,G);walk(r)});
-  const cur=hand(),place=(id,cls,[x,y],[X,Y],n,fill)=>{keep.add(id);let e=els.get(id);const fresh=!e;if(fresh){e=make(cls==='pc'?'button':'div',cls+(cls==='pc'?' new':''));if(cls==='pc')e.type='button';els.set(id,e);
+  const cur=hand(),mine=n=>split?splits[cutAt].kids.includes(n):n===cur,place=(id,cls,[x,y],[X,Y],n,fill)=>{keep.add(id);let e=els.get(id);const fresh=!e;if(fresh){e=make(cls==='pc'?'button':'div',cls+(cls==='pc'?' new':''));if(cls==='pc')e.type='button';els.set(id,e);
       // a part that was just cut off starts where it was and then slides away
       const u=n.up&&cls==='sheet'&&els.get(n.up.id);if(u){const[dx,dy]=[(n.x0-n.up.x0)*k,(n.y0-n.up.y0)*k];e.style.left=parseFloat(u.style.left)+(flat?dx:dy)+'px';e.style.top=parseFloat(u.style.top)+(flat?dy:dx)+'px';board.append(e);e.offsetWidth}else board.append(e)}
-    Object.assign(e.style,{left:x+'px',top:y+'px',width:X-x+'px',height:Y-y+'px'});e.classList.toggle('dim',!!cur&&cutAt>0&&n!==cur);fill&&fill(e,X-x,Y-y);
+    Object.assign(e.style,{left:x+'px',top:y+'px',width:X-x+'px',height:Y-y+'px'});e.leaf=n.id;e.classList.toggle('dim',!!cur&&cutAt>0&&!mine(n));fill&&fill(e,X-x,Y-y);
     if(fresh&&cls==='pc')requestAnimationFrame(()=>e.classList.remove('new'));return e};
   // children first: a new part needs the old position of the one it was cut from
   [...leaves].reverse().forEach(n=>{const e=place(n.id,'sheet',at2(n.x0,n.y0,n),at2(n.x1,n.y1,n),n);e.classList.toggle('scrap',!cur&&n.x0<used[n.s]-.01&&!ps.some(p=>holds(n,p.x+p.w/2,p.y+p.h/2,p.s)))});
   used.forEach((u,s)=>{const n=leafAt(L,W/2,s);
     if(S-u>.3)place('r'+s,'rest',at2(u,0,n),at2(S,W,n),n,(e,w,h)=>{const t=say(TR.m.left,{a:len(L-u)});e.textContent=w>66&&h>34?t:'';e.title=t});
     if(cropped){const[x,y]=at2(S,0,n),[X,Y]=at2(S,W,n);place('e'+s,'roll',flat?[x,y-4]:[x-4,y],flat?[X+rw,Y+4]:[X+4,Y+rw],n).style.setProperty('--to',flat?'to right':'to bottom')}});
-  ps.forEach(q=>{const n=leafAt(q.x+q.w/2,q.y+q.h/2,q.s);place('p'+q.g.id+'-'+q.i,'pc',at2(q.x,q.y,n),at2(q.x+q.w,q.y+q.h,n),n,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;e.style.paddingLeft=w>=74&&h>=74&&w<150?'24px':'';
+  ps.forEach(q=>{const n=leafAt(q.x+q.w/2,q.y+q.h/2,q.s);place('p'+q.g.id+'-'+q.i,'pc',at2(q.x,q.y,n),at2(q.x+q.w,q.y+q.h,n),n,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;e.classList.toggle('hot',q.g.id===hot);e.style.paddingLeft=w>=74&&h>=74&&w<150?'24px':'';
     e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46&&(w<74||h<74))e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)})});
   for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}}
 // every cut in order, with the pieces that come free after it
@@ -732,45 +734,72 @@ let view=null,planSig='',cuts=[],cutAt=0;
 function cutsOf(){stopSnip();cuts=[];fit.used.forEach((_,s)=>{const own=fit.ps.filter(p=>p.s===s),c=(cutOrder(own,fit.W,fit.L)||[]).map(c=>({c,s,free:[]}));
   for(const p of own){let l=null;for(const q of c){const[, , , ,x0,y0,x1,y1]=q.c;if(p.x>=x0-1e-4&&p.y>=y0-1e-4&&p.x+p.w<=x1+1e-4&&p.y+p.h<=y1+1e-4)l=q}if(l)l.free.push(p)}cuts.push(...c)})}
 // sizes along the edges, the cut lines, and the one to make now with its distance
-function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg',cur=hand();
+function ink(fresh){const{cw,S,flat,G,step}=view,NS='http://www.w3.org/2000/svg',cur=hand(),mine=n=>split?splits[cutAt].kids.includes(n):n===cur,faded=[...board.querySelectorAll('svg .lb')].map(e=>e.getAttribute('opacity'));
   board.querySelectorAll('svg').forEach(e=>e.remove());const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',cw);svg.setAttribute('height',1);if(fresh)svg.classList.add('off');
   let h='';const f1=v=>v.toFixed(1),ln=(a,b,c,d,o)=>`<path d="M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}" ${o}/>`,now=cuts[cutAt],thin='stroke="#1a1442" stroke-width="1" opacity=".55" fill="none"';
   for(const p of fit.ps){const n=leafAt(p.x+p.w/2,p.y+p.h/2,p.s),[x,y]=at2(p.x,p.y,n),[X,Y]=at2(p.x+p.w,p.y+p.h,n),w=X-x,q=Y-y,tw=n1(flat?p.w:p.h),th=n1(flat?p.h:p.w),both=w>=74&&q>=74;if(!both)continue;
     const mx=(x+X)/2,my=(y+Y)/2,a=tw.length*3.7+5,b=th.length*3.7+5,tx=`font-size="13" font-weight="500" fill="#1a1442" text-anchor="middle"`;
-    h+=`<g opacity="${cur&&cutAt&&n!==cur?.45:1}">`+ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
+    h+=`<g class="lb" data-l="${n.id}" opacity="${cur&&cutAt&&!mine(n)?.45:1}">`+ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
       +ln(x+14,y+22,x+14,my-b,thin)+ln(x+14,my+b,x+14,Y-7,thin)+ln(x+10,y+22,x+18,y+22,thin)+ln(x+10,Y-7,x+18,Y-7,thin)+`<text transform="translate(${f1(x+18.5)} ${f1(my)}) rotate(-90)" ${tx}>${th}</text></g>`}
-  const tag=[];let nums='';track=null;cuts.forEach(({c,s},i)=>{const on=i===cutAt,d=splits[i];let a,b;
+  const tag=[];let nums='';track=null;qs=[];cuts.forEach(({c,s},i)=>{const on=i===cutAt,d=splits[i];let a,b,id='';
     // a finished cut is the gap between its two parts
     if(d){const x=d.X+(d.along?d.a[0]+G/2:0),y=d.Y+(d.along?0:d.a[1]+G/2),l=d.along?(d.y1-d.y0)*view.k:(Math.min(d.x1,S)-d.x0)*view.k,o=s*step,p=[x,y],q=d.along?[x,y+l]:[x+l,y];[a,b]=[p,q].map(([u,v])=>flat?[u,v+o]:[v,u+o])}
-    else{const n=leafAt((c[4]+c[6])/2,(c[5]+c[7])/2,s);a=at2(c[0],c[1],n);b=at2(c[2],c[3],n)}
-    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,on?'class="cutnow" pathLength="1" stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
-    const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);if(on)track={a,b,l,sx,sy,at,q};
-    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num${i===popped?' popin':''}" data-i="${i}">${on?`<circle class="ring" cx="${f1(q[0])}" cy="${f1(q[1])}" r="12" fill="#d3132f"/>`:''}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
+    else{const n=leafAt((c[4]+c[6])/2,(c[5]+c[7])/2,s);id=n.id;a=at2(c[0],c[1],n);b=at2(c[2],c[3],n)}
+    const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;if(!d)h+=ln(...a,...b,`data-l="${id}" `+(on?'class="cutnow" pathLength="1" stroke="#d3132f" stroke-width="3"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"'));
+    const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);qs[i]=q;if(on)track={a,b,l,sx,sy,at,q};
+    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num${on&&!split?' on':''}" data-i="${i}" data-on="${id}">${on?`<circle class="ring" cx="${f1(q[0])}" cy="${f1(q[1])}" r="12" fill="#d3132f"/>`:''}<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
   h+=nums;
-  if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=at2(...p,cur),b=at2(...q,cur),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  if(now&&!split){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=at2(...p,cur),b=at2(...q,cur),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
     const tip=(e,s)=>`<path d="M${e[0]+s*(-7*dx-5*dy)} ${e[1]+s*(-7*dy-5*dx)}L${e[0]} ${e[1]}L${e[0]+s*(-7*dx)+5*dy} ${e[1]+s*(-7*dy)+5*dx}" ${red}/>`;
-    h+='<g class="meas">'+ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text></g>`}
-  svg.innerHTML=h;board.append(svg);if(fresh){clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120)}tell()}
+    h+=`<g class="meas" data-l="${cur.id}">`+ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text></g>`}
+  svg.innerHTML=h;board.append(svg);if(!fresh&&!still)svg.querySelectorAll('.lb').forEach((e,i)=>{const o=e.getAttribute('opacity');if(faded[i]&&faded[i]!==o)e.animate([{opacity:faded[i]},{opacity:o}],250)});if(fresh){clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120)}tell()}
 const mix2=(a,b,k)=>a+(b-a)*k,measure=({c})=>{const along=Math.abs(c[0]-c[2])<1e-6;return{along,d:along?c[0]-c[4]:c[1]-c[5]}};
 function tell(){const g=$('guide'),q=cuts[cutAt],p=$('gtx');g.hidden=!cuts.length;g.classList.toggle('all',!q);g.querySelector('.no').textContent=q?cutAt+1:'✓';$('gp').disabled=!cutAt;$('gn').disabled=!q;
   if(!q){p.replaceChildren(make('b','',TR.m.cutd));return}
   const m=measure(q),names=[...new Set(q.free.map(p=>nameOf(p.g)))].join(', '),[a,b]=TR.m[m.along===view.flat?'fl':'ft'].split('{a}');
   p.replaceChildren(make('small','',say(TR.m.cn,{a:cutAt+1,b:cuts.length})+(names?' · '+say(TR.m.rdy,{g:names}):'')),a,make('b','',len(m.d)),b)}
-// going on to the next cut: the number runs along the line like a pair of scissors, then the paper comes apart
-let track=null,popped=-1,snipping=0;
-const stopSnip=()=>{const on=snipping;cancelAnimationFrame(snipping);snipping=0;return on};
-function snipOn(){if(stopSnip())toCut(cutAt+1);const g=board.querySelector('.num[data-i="'+cutAt+'"]'),v=track,svg=board.querySelector('svg');if(still||!g||!v){toCut(cutAt+1);return}
-  svg.classList.add('snip');const deg=Math.atan2(v.sy,v.sx)*180/Math.PI,NS='http://www.w3.org/2000/svg',el=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);return e};
-  const slit=el('path',{class:'slit'}),bl=[1,-1].map(s=>el('path',{d:`M4 ${-2*s}L30 ${-.6*s}Q29 ${3.4*s} 24 ${3.6*s}L4 ${4.5*s}Z`,fill:'#f4f6fb',stroke:'#1a1442','stroke-width':1,'stroke-linejoin':'round'}));g.before(slit);g.prepend(...bl);
-  const dur=Math.max(480,Math.min(950,300+v.l*1.5)),t0=performance.now(),dash=board.querySelector('.cutnow');
-  const step=()=>{const p=Math.min(1,(performance.now()-t0)/dur),back=ez(cl(p/.16)),go=cl((p-.16)/.84),k=go*go*(3-2*go)*.55+go*.45,d=p<.16?mix(v.at,-6,back):mix(-6,v.l+4,k),open=p<.16?22*back:3+21*Math.abs(Math.cos(go*Math.PI*Math.max(2,Math.round(v.l/42))));
-    g.setAttribute('transform',`translate(${v.sx*(d-v.at)} ${v.sy*(d-v.at)})`);bl.forEach((e,i)=>e.setAttribute('transform',`translate(${v.q[0]} ${v.q[1]}) rotate(${deg+(i?1:-1)*open})`));
-    const e=cl(d+12,0,v.l);if(p>.16)slit.setAttribute('d',`M${v.a[0]} ${v.a[1]}L${v.a[0]+v.sx*e} ${v.a[1]+v.sy*e}`);
-    if(p<1)snipping=requestAnimationFrame(step);else{snipping=0;popped=cutAt;toCut(cutAt+1);popped=-1}};
-  snipping=requestAnimationFrame(step)}
-const toCut=i=>{stopSnip();cutAt=Math.max(0,Math.min(cuts.length,i));arrange();ink(false);
+// going on to the next cut, as one motion: the number runs along the line like a pair of scissors and the paper swings open behind it,
+// hinged at the uncut end; once through, the parts settle into their gap while the number hops back to its place
+let track=null,snipping=0,split=0,qs=[],snap=null;
+const stopSnip=ease=>{if(!snipping)return false;const was=!!split;cancelAnimationFrame(snipping);snipping=split=0;board.classList.remove('cutting');
+  for(const e of els.values()){const t=e.style.transform;e.style.transform='';if(ease&&t&&!still)e.animate([{transform:t,transformOrigin:'0 0'},{transform:'matrix(1,0,0,1,0,0)',transformOrigin:'0 0'}],{duration:260,easing:'ease-out'})}return was};
+// q, h: how far the gap is open at the start and at the far end of the cut (0 to 1); everything is already laid out as if fully open
+function pose(q,h){const{v,b,D,N,side,at}=snap,G=view.G,s=G*(h-q)/v.l,o0=side?v.a[1]:v.a[0],
+    mat=(id,x,y)=>{if(id===b){const c=G*(q-1)+s*((side?y:x)-o0);return side?[1,0,s,1,c,0]:[1,s,0,1,0,c]}const d=D[id]||[0,0];return[1,0,0,1,d[0]*(q-1),d[1]*(q-1)]},str=m=>`matrix(${m.map(n=>+n.toFixed(5)).join()})`;
+  for(const e of els.values())e.style.transform=str(mat(e.leaf,parseFloat(e.style.left),parseFloat(e.style.top)));
+  board.querySelectorAll('svg [data-l]').forEach(e=>e.setAttribute('transform',str(mat(e.dataset.l,0,0))));
+  board.querySelectorAll('svg .num').forEach(e=>{const i=+e.dataset.i;if(i===at)return;const p=qs[i];let x,y;if(i<at)[x,y]=N[i].map(n=>n*(q-1));else[, , , ,x,y]=mat(e.dataset.on,...p);e.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)})}
+function snipOn(){if(stopSnip())go(cutAt+1);if(still||!track||!cuts[cutAt]){toCut(cutAt+1);return}
+  const NS='http://www.w3.org/2000/svg',el=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);return e},{G,flat}=view,at=cutAt,was=new Map(leaves.map(n=>[n.id,[n.X,n.Y]])),wasQ=qs,meas=board.querySelector('.meas');
+  // lay everything out for after the cut, then hold it back in place
+  split=1;board.classList.add('cutting');arrange();ink(false);
+  const v=track,D={},side=splits[at].along===flat;leaves.forEach(n=>{const o=was.get(n.id);if(o){const d=[n.X-o[0],n.Y-o[1]];D[n.id]=flat?d:d.reverse()}});
+  snap={v,b:'b'+at,D,N:qs.map((p,i)=>wasQ[i]?[p[0]-wasQ[i][0],p[1]-wasQ[i][1]]:[0,0]),side,at};
+  if(meas){meas.style.animation='none';board.querySelector('svg').append(meas);meas.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'})}
+  const deg=side?90:0,blades=()=>[1,-1].map(s=>el('path',{d:`M4 ${-2*s}L30 ${-.6*s}Q29 ${3.4*s} 24 ${3.6*s}L4 ${4.5*s}Z`,fill:'#f4f6fb',stroke:'#1a1442','stroke-width':1,'stroke-linejoin':'round'})),
+    slit=el('path',{class:'slit'}),seam=el('path',{stroke:'#d3132f','stroke-width':3,fill:'none'}),num=()=>board.querySelector('.num[data-i="'+at+'"]');
+  let g=num(),bl=blades();const under=()=>board.querySelector('svg').insertBefore(slit,board.querySelector('svg .num'));under();slit.after(seam);g.classList.add('cut');g.prepend(...bl);
+  // a point on the cut, in the middle of the gap as it is now
+  let q=0,h=0;const pt=d=>{const s=G/2*(mix(q,h,cl(d/v.l))-1);return side?[v.a[0]+s,v.a[1]+d]:[v.a[0]+d,v.a[1]+s]},line=(a,b)=>{const p=pt(a),r=pt(b);return`M${p[0].toFixed(2)} ${p[1].toFixed(2)}L${r[0].toFixed(2)} ${r[1].toFixed(2)}`};
+  const end=Math.max(v.l-6,v.l*.5),wide=Math.min(1,.16*v.l/G),dur=Math.max(520,Math.min(1000,340+v.l*1.5)),home=Math.max(420,Math.min(640,400+v.l*.5)),t0=performance.now();let cutting=true,open=0;
+  const fold=(o,s)=>bl.forEach((e,i)=>e.setAttribute('transform',`translate(${v.q[0]} ${v.q[1]}) rotate(${deg+(i?1:-1)*o}) scale(${s})`));
+  const step=()=>{const t=performance.now()-t0;
+    if(t<dur){const p=t/dur,back=ez(cl(p/.18)),k=cl((p-.18)/.82),d=p<.18?mix(v.at,-6,back):mix(-6,end,ez(k)*.7+k*.3),e=p<.18?0:cl((d+12)/v.l);
+      q=wide*ez(e);pose(q,0);open=p<.18?22*back:3+21*Math.abs(Math.cos(k*Math.PI*Math.max(2,Math.round(v.l/42))));
+      const[x,y]=pt(d);g.setAttribute('transform',`translate(${(x-v.q[0]).toFixed(2)} ${(y-v.q[1]).toFixed(2)})`);fold(open,p<.18?back:1);
+      if(e)slit.setAttribute('d',line(0,e*v.l));seam.setAttribute('d',e<1?line(e*v.l,v.l):'')}
+    else{if(cutting){cutting=false;split=0;go(at+1);g=num();under();if(g){g.classList.add('cut');bl=blades();g.prepend(...bl);g.parentNode.append(g)}}
+      const s=ez(cl((t-dur)/380)),u=ez(cl((t-dur)/home));q=mix(wide,1,s);h=s;pose(q,h);slit.setAttribute('d',s<1?line(0,v.l):'');
+      if(g){const[x,y]=pt(mix(end,v.at,u)),hop=Math.sin(Math.PI*u),z=mix(1.22,1,u)+.12*hop,c=g.querySelector('circle:not(.ring)'),m=ez(cl(u*1.4)),col=`rgb(${[[211,31],[19,143],[47,85]].map(([a,b])=>Math.round(mix(a,b,m)))})`;
+        g.setAttribute('transform',`translate(${(x-(side?11*hop:0)).toFixed(2)} ${(y-(side?0:11*hop)).toFixed(2)}) scale(${z.toFixed(4)}) translate(${-v.q[0]} ${-v.q[1]})`);
+        c.setAttribute('fill',col);c.setAttribute('stroke',col);c.setAttribute('r',mix(9.8,9,u));const f=1-ez(cl((t-dur)/170));fold(open*f,f/z)}
+      if(t>=dur+Math.max(home,380)){bl.forEach(e=>e.remove());slit.remove();if(g){g.classList.remove('cut');g.removeAttribute('transform')}stopSnip();return}}
+    snipping=requestAnimationFrame(step)};
+  snipping=1;step()}
+const go=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));arrange();ink(false);
   // scroll only when the cut is really out of sight, above the window or behind the instructions
   const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const r=n.getBoundingClientRect(),g=$('guide').getBoundingClientRect().top;if(r.top<0||r.bottom>g+1)scrollBy({top:r.top-g/2,behavior:still?'auto':'smooth'})}};
+const toCut=i=>{stopSnip(true);go(i)};
 $('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',snipOn);
 board.addEventListener('click',e=>{const n=e.target.closest('.num');if(n)toCut(+n.dataset.i)});
 // ---- wrapping: one card per gift, or two when its copies are cut to different sizes
