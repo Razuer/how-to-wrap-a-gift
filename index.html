@@ -36,9 +36,19 @@ button,select,input:not([type=range]){font:500 16px Outfit,system-ui,sans-serif;
 select{--in:14px;-webkit-appearance:none;appearance:none;padding:0 calc(var(--in) + 20px) 0 var(--in);background:linear-gradient(45deg,transparent 50%,currentColor 51%) right calc(var(--in) + 5px) center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right var(--in) center/6px 6px no-repeat}
 select option{color:#1b1440;background:#fff}
 button{cursor:pointer}
-h1{flex:1 1 0;font-size:clamp(25px,3.9vw,48px)}.lang{position:relative;order:1}#code{display:flex;align-items:center;min-height:44px;padding:0 34px 0 14px;border:2px solid var(--ink);border-radius:8px;font-weight:500;font-size:16px;background:linear-gradient(45deg,transparent 50%,currentColor 51%) right 19px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right 14px center/6px 6px no-repeat}
-#lang{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.lang:focus-within #code{outline:3px solid var(--red);outline-offset:3px}
-@media(max-width:859px){header{justify-content:flex-start}h1{font-size:clamp(25px,7.4vw,40px)}.lang{order:0}#pick{width:100%}}
+h1{flex:1 1 0;font-size:clamp(25px,3.9vw,48px)}
+.lang{position:relative;opacity:.72;transition:opacity .15s}.lang:hover,.lang:focus-within{opacity:1}
+#code{display:flex;align-items:center;min-height:44px;padding:0 16px 0 8px;font-weight:500;font-size:14px;background:linear-gradient(45deg,transparent 50%,currentColor 51%) right 4px center/4px 4px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right 0 center/4px 4px no-repeat}
+#lang{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.lang:focus-within:has(:focus-visible) #code{outline:3px solid var(--red);outline-offset:1px;border-radius:5px}
+/* the header shares the grid of the animation and its steps */
+@media(min-width:860px){header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(290px,340px);gap:0 20px;max-width:1400px;padding-right:max(2.5vw,16px)}
+#pick{flex-wrap:nowrap}#pick button{flex:1 1 auto;padding:0 8px}
+section>div{max-width:1400px}}
+/* changing language: the words fade, everything else stays put */
+.words{transition:opacity .28s ease-out}.swap .words{opacity:0;transition:opacity .13s ease-in}
+#ol.calm li span{animation:none}
+@media(prefers-reduced-motion:reduce){.words,.swap .words{transition:none}}
+@media(max-width:859px){header{justify-content:flex-start;gap:8px 12px}h1{font-size:clamp(25px,7.4vw,40px)}#pick{width:100%}}
 #play{background:var(--blue);border-color:var(--blue);color:var(--on);min-width:104px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #seek{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer;display:block}
@@ -94,24 +104,24 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 dl{margin:0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 </style></head><body>
-<header><h1 data-t="title">How to wrap a gift</h1><div class="lang"><span id="code" aria-hidden="true">EN</span><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" role="group" data-a="shape" aria-label="Gift shape"></div></header>
+<header><h1 class="words" data-t="title">How to wrap a gift</h1><div class="lang"><span id="code" aria-hidden="true">EN</span><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" class="words" role="group" data-a="shape" aria-label="Gift shape"></div></header>
 <main id="view"><div class="main"><div id="stage" data-a="stage" aria-label="3D animation of a gift being wrapped. The steps are written out below." role="img">
 <canvas id="cv"></canvas><span class="lab"></span><span class="lab"></span><span class="lab"></span>
 <button id="reset" data-t="reset" hidden>Reset view</button>
 <p id="fail" data-t="fail" hidden>The 3D view could not start in this browser. The written steps cover the whole method.</p></div>
 <div class="bar">
 <input type="range" id="seek" min="0" max="1000" step="1" value="0" data-a="seek" aria-label="Animation position"><div id="ticks"></div>
-<div class="ctl"><button id="play">Pause</button><button id="prev" data-t="prev">Back</button><button id="next" data-t="next">Next</button>
+<div class="ctl words"><button id="play">Pause</button><button id="prev" data-t="prev">Back</button><button id="next" data-t="next">Next</button>
 <select id="speed" data-a="speed" aria-label="Speed"><option value=".5" data-t="x05">0.5× speed</option><option value="1" data-t="x1" selected>1× speed</option><option value="2" data-t="x2">2× speed</option></select></div>
 </div></div>
-<ol id="ol" data-a="steps" aria-label="Steps"></ol><div id="cap"><b></b><p></p></div></main>
+<ol id="ol" class="words" data-a="steps" aria-label="Steps"></ol><div id="cap" class="words"><b></b><p></p></div></main>
 <section id="calc"><div>
-<div><h2 id="ch"></h2><p data-t="by" style="margin:-10px 0 18px">For when you would rather measure than test by eye.</p>
+<div class="words"><h2 id="ch"></h2><p data-t="by" style="margin:-10px 0 18px">For when you would rather measure than test by eye.</p>
 <form id="f"></form></div>
 <div id="pre"><div id="pbox"><canvas id="pcv" aria-hidden="true"></canvas><span class="dl"></span><span class="dl"></span><span class="dl"></span></div><button id="use" type="button"></button></div>
-<div id="out" aria-live="polite"><div><span data-t="cut">Paper to cut</span><strong id="o1"></strong><span id="o2"></span></div><div><span data-t="rib">Ribbon, including the bow</span><strong id="o3"></strong></div></div>
+<div id="out" class="words" aria-live="polite"><div><span data-t="cut">Paper to cut</span><strong id="o1"></strong><span id="o2"></span></div><div><span data-t="rib">Ribbon, including the bow</span><strong id="o3"></strong></div></div>
 </div></section>
-<section id="tips"><div><h2 data-t="wrong">What usually goes wrong</h2><dl>
+<section id="tips"><div class="words"><h2 data-t="wrong">What usually goes wrong</h2><dl>
 <div><dt data-t="q1">Bulky, lumpy ends</dt><dd data-t="a1">Too much paper past the ends. Trim the surplus after the test wrap, don't fold it in.</dd></div>
 <div><dt data-t="q2">Loose, wrinkled sides</dt><dd data-t="a2">Pull each side taut before you tape it, then run a fingernail along each edge to set the crease.</dd></div>
 <div><dt data-t="q3">Torn corners</dt><dd data-t="a3">Usually thin paper pulled over a sharp edge. Heavier paper creases more cleanly and forgives a second try.</dd></div>
@@ -386,7 +396,7 @@ const fingers=o=>o>4.3?0:o>2.6?1:2,partUp=p=>p>.7?0:p>.6?1:2,hands=h=>h>15?1:0;
 const words=(x,g)=>x.replace('{f}',TR.f[fingers(g.ov)]).replace('{p}',TR.p[partUp(g.part)]).replace('{h}',TR.h[hands(g.h)]);
 let key='box',sh,T0,END,used,geo,flight=null,flown=false;
 const hook={cancel(){},rebuild(){},typed(){}};
-let cur='';
+let cur='',calm=false;
 const defaults=k=>SHAPES[k].fields.map(f=>f[1]);
 const texts=()=>TR[key].steps.map(s=>words(s[1],geo));
 const steps=()=>{$('ol').innerHTML=texts().map((x,i)=>`<li><button data-i="${i}"><b>${TR[key].steps[i][0]}</b><span>${x}</span></button></li>`).join('');cur=''};
@@ -398,7 +408,7 @@ const setShape=k=>{hook.cancel();key=k;sh=SHAPES[k];let a=0;T0=sh.steps.map(s=>{
   $('ch').textContent=TR[k].head;
   const v=store.get('wrap-'+k)||[],u=store.get('wrap-unit')||'cm';
   $('f').innerHTML=sh.fields.map((f,i)=>`<label>${TR[k].fields[i]}<input id="d${i}" type="number" inputmode="decimal" min="1" step="any" value="${f[1]}"></label>`).join('')+`<label>${TR.units}<select id="bu"><option value="cm">cm</option><option value="in">${TR.inches}</option></select></label>`;
-  sh.fields.forEach((f,i)=>{if(v[i])$('d'+i).value=v[i]});$('bu').value=u;$('use').textContent=TR[k].use;calc();hook.typed(true)};
+  sh.fields.forEach((f,i)=>{if(v[i])$('d'+i).value=v[i]});$('bu').value=u;$('use').textContent=TR[k].use;calc();hook.typed(!calm)};
 let want=null,wantTxt=[];
 function calc(){
   const u=$('bu').value,raw=sh.fields.map((f,i)=>$('d'+i).value),d=raw.map(parseFloat);
@@ -417,7 +427,7 @@ const P=(i,a,b)=>ez(cl(((t-T0[i])/sh.steps[i][2]-a)/(b-a)));
 const stepAt=()=>{let i=T0.length-1;while(i&&t<T0[i]-1e-6)i--;return i};
 function ui(){
   $('seek').value=t/END*1000;$('play').textContent=playing?TR.pause:t>=END?TR.replay:TR.play;
-  const i=stepAt();if(key+i===cur)return;cur=key+i;
+  const i=stepAt();if(key+i===cur)return;cur=key+i;$('ol').classList.toggle('calm',calm);
   $('cap').firstChild.textContent=TR[key].steps[i][0];$('cap').lastChild.textContent=texts()[i];
   $('seek').setAttribute('aria-valuetext',TR[key].steps[i][0]);
   document.querySelectorAll('#ol button').forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
@@ -429,7 +439,11 @@ const go=x=>{hook.cancel();t=cl(x,0,END);ui();draw()};
 const jump=i=>{i=cl(i,0,T0.length-1);go(still?T0[i]+sh.steps[i][2]-.02:T0[i])};
 const pickShape=k=>{setShape(k);playing=!still;jump(still?1:0)};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;pickShape(k);$('pick').querySelector(`[data-k=${k}]`).focus();try{location.hash=k}catch{}}});
-$('lang').addEventListener('change',e=>{lang=e.target.value;store.set('wrap-lang',lang);page();setShape(key);ui();draw();try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}});
+let swap;
+$('lang').addEventListener('change',e=>{lang=e.target.value;$('code').textContent=lang.toUpperCase();store.set('wrap-lang',lang);clearTimeout(swap);
+  const set=()=>{page();calm=true;setShape(key);ui();calm=false;draw();document.body.classList.remove('swap')};
+  if(still)set();else{document.body.classList.add('swap');swap=setTimeout(set,140)}
+  try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.hasOwn(SHAPES,k)&&k!==key)pickShape(k)});
 $('seek').addEventListener('input',e=>{playing=false;go(e.target.value/1000*END)});
 const toggle=()=>{hook.cancel();if(t>=END)t=0;playing=!playing;ui()};
