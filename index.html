@@ -794,13 +794,14 @@ function snipOn(){if(stopSnip())go(cutAt+1);if(still||!track||!cuts[cutAt]){toCu
   const v=track,D={},side=splits[at].along===flat;leaves.forEach(n=>{const o=was.get(n.id);if(o){const d=[n.X-o[0],n.Y-o[1]];D[n.id]=flat?d:d.reverse()}});
   snap={v,b:'b'+at,D,N:qs.map((p,i)=>wasQ[i]?[p[0]-wasQ[i][0],p[1]-wasQ[i][1]]:[0,0]),side,at};
   if(meas){meas.style.animation='none';board.querySelector('svg').append(meas);meas.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'})}
-  const deg=side?90:0,blades=()=>[1,-1].map(s=>el('path',{d:`M4 ${-2*s}L30 ${-.6*s}Q29 ${3.4*s} 24 ${3.6*s}L4 ${4.5*s}Z`,fill:'#f4f6fb',stroke:'#1a1442','stroke-width':1,'stroke-linejoin':'round'})),
+  const deg=side?90:0,blades=()=>[1,-1].map(s=>{const g=el('g',{});g.append(el('path',{d:`M-8 ${-5*s}L0 ${-2*s}H31Q24 ${3.2*s} 8 ${3.4*s}L0 ${3*s}L-9 ${-2.4*s}Z`,fill:'#f4f6fb',stroke:'#1a1442','stroke-width':1,'stroke-linejoin':'round'}),
+      ...[['#1a1442',4.6],['#f4f6fb',2.6]].map(([c,w])=>el('ellipse',{cx:-15,cy:-6.8*s,rx:5.6,ry:4.2,fill:'none',stroke:c,'stroke-width':w})));return g}),
     slit=el('path',{class:'slit'}),seam=el('path',{stroke:'#d3132f','stroke-width':3,fill:'none'}),num=()=>board.querySelector('.num[data-i="'+at+'"]');
   let g=num(),bl=blades();const under=()=>board.querySelector('svg').insertBefore(slit,board.querySelector('svg .num'));under();slit.after(seam);g.classList.add('cut');g.prepend(...bl);
   // a point on the cut, in the middle of the gap as it is now
   let q=0,h=0;const pt=d=>{const s=G/2*(mix(q,h,cl(d/v.l))-1);return side?[v.a[0]+s,v.a[1]+d]:[v.a[0]+d,v.a[1]+s]},line=(a,b)=>{const p=pt(a),r=pt(b);return`M${p[0].toFixed(2)} ${p[1].toFixed(2)}L${r[0].toFixed(2)} ${r[1].toFixed(2)}`};
   const end=Math.max(v.l-6,v.l*.5),wide=Math.min(1,.16*v.l/G),dur=Math.max(520,Math.min(1000,340+v.l*1.5)),home=Math.max(420,Math.min(640,400+v.l*.5)),t0=performance.now();let cutting=true,open=0;
-  const fold=(o,s)=>bl.forEach((e,i)=>e.setAttribute('transform',`translate(${v.q[0]} ${v.q[1]}) rotate(${deg+(i?1:-1)*o}) scale(${s})`));
+  const fold=(o,s)=>bl.forEach((e,i)=>e.setAttribute('transform',`translate(${v.q[0]} ${v.q[1]}) rotate(${deg+(i?-1:1)*o}) scale(${s})`));
   const step=()=>{const t=performance.now()-t0;
     if(t<dur){const p=t/dur,back=ez(cl(p/.18)),k=cl((p-.18)/.82),d=p<.18?mix(v.at,-6,back):mix(-6,end,ez(k)*.7+k*.3),e=p<.18?0:cl((d+12)/v.l);
       q=wide*ez(e);pose(q,0);open=p<.18?22*back:3+21*Math.abs(Math.cos(k*Math.PI*Math.max(2,Math.round(v.l/42))));
@@ -993,12 +994,24 @@ bottle(){const g=new THREE.Group(),q=.406,b=1.05,pf=[[0,-b+.02],[q,-b+.02],[q,b-
 function flyers(parent){const l=[];return{add(st,a,b,p,geo,dir,mat){const m=new THREE.Mesh(geo,mat||new THREE.MeshStandardMaterial({color:0xfff6d8,transparent:true,opacity:0,roughness:.25,depthWrite:false}));parent.add(m);l.push({m,st,a,b,p,dir,o:mat?1:.62});return m},
   run(){for(const q of l){const k=P(q.st,q.a,q.b);q.m.visible=k>0;q.m.material.opacity=q.o*k;q.m.position.set(...q.p.map((v,i)=>v+q.dir[i]*.5*(1-k)))}}}}
 const bx=(...a)=>new THREE.BoxGeometry(...a);
-// scissors follow the cut line
-const sc=new THREE.Group(),blades=[1,-1].map(s=>{const g=new THREE.Group(),b=solid(bx(.62,.025,.075),0xe9edf2,{metalness:.25,roughness:.3}),h=solid(bx(.42,.04,.07),0xe11d3c),o=solid(new THREE.TorusGeometry(.13,.038,10,28),0xe11d3c);
-  b.position.x=.31;h.position.x=-.2;o.rotation.x=hp;o.position.set(-.5,0,-.05*s);b.position.y=h.position.y=.014*s;g.add(b,h,o);sc.add(g);return g});S.add(sc);
-function snip(path,k){sc.visible=k>.002&&k<.998;if(!sc.visible)return;let tot=0;const l=path.slice(1).map((p,i)=>{const d=hypot(p[0]-path[i][0],p[1]-path[i][1]);tot+=d;return d});
-  let x=k*tot,i=0;while(i<l.length-1&&x>l[i])x-=l[i++];const a=path[i],b=path[i+1],f=x/l[i];
-  sc.position.set(mix(a[0],b[0],f),.08,mix(a[1],b[1],f));sc.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);blades.forEach((g,j)=>g.rotation.y=(j?-1:1)*(.12+.16*abs(sin(k*55))))}
+// scissors: two mirrored halves crossing at one screw, each with its blade on one side and its handle on the other.
+// the cutting edges run SE inside the middle line, so the point where they meet slides to the tips as the halves close
+const SE=.055,sc=new THREE.Group(),blades=[1,-1].map(s=>{const g=new THREE.Group(),y=.0125*s,flat=(pts,d,at,c,o)=>{const q=new THREE.Shape();pts.forEach((p,i)=>q[!i?'moveTo':p.length>2?'quadraticCurveTo':'lineTo'](...p.map((v,k)=>k%2?v*s:v)));
+    const e=new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:false,curveSegments:14});e.rotateX(-hp);const m=solid(e,c,o);m.position.y=at;g.add(m)};
+  flat([[-.2,-.085],[-.05,-SE],[.94,-SE],[.6,.05,.12,.06],[-.02,.065],[-.2,-.02]],.022,y-.011,0x9fadc2,{metalness:.2,roughness:.35});
+  flat([[.09,-SE],[.94,-SE],[.6,-.012,.12,-.022]],.002,y+.011,0xf3f6fb,{roughness:.3});
+  const red={roughness:.35},arm=new THREE.CatmullRomCurve3([[-.17,-.052],[-.28,-.082],[-.4,-.105],[-.5,-.13]].map(p=>new THREE.Vector3(p[0],0,-p[1]*s))),end=solid(new THREE.SphereGeometry(.036,16,12),0xe11d3c,red),ring=solid(new THREE.TorusGeometry(.115,.036,14,40),0xe11d3c,red);
+  end.position.copy(arm.getPoint(0));g.add(solid(new THREE.TubeGeometry(arm,20,.036,12),0xe11d3c,red),end);
+  ring.rotation.x=hp;ring.scale.x=1.4;ring.position.set(-.63,0,.165*s);g.add(ring);sc.add(g);return g});
+{const b=solid(new THREE.CylinderGeometry(.034,.034,.062,24),0x4a5670,{metalness:.3,roughness:.35});sc.add(b)}S.add(sc);sc.traverse(m=>{if(m.isMesh)m.receiveShadow=false});
+// k: how much of the path is cut; room: free paper beside the line. The halves close while the cut moves on and open while the scissors move up,
+// so the edges always meet at the end of the cut; round a corner the scissors trail behind it.
+// beside a low gift with little room the handle passes over it: drawn a bit closer to the camera, so it isn't cut off
+function snip(path,k,room=9){sc.visible=k>.002&&k<.998;if(!sc.visible)return;let tot=0;const l=path.slice(1).map((p,i)=>{const d=hypot(p[0]-path[i][0],p[1]-path[i][1]);tot+=d;return d}),
+    on=x=>{let i=0;while(i<l.length-1&&x>l[i])x-=l[i++];const a=path[i],b=path[i+1],f=x/l[i];return[mix(a[0],b[0],f),mix(a[1],b[1],f)]},
+    big=cl(tot/12,.2,1.25),z=Math.min(big,Math.max(room/.6,.7*big)),near=room<.55*z,n=cl(Math.ceil(tot/z),4,15),st=tot/n,A=Math.min(st,.95*z),w=2*PI*k*n,x=st*k*n-A*sin(w)/(2*PI),p=on(x),q=on(x-.47*z+A*sin(w)/PI),d=hypot(p[0]-q[0],p[1]-q[1]);
+  if(sc.near!==near){sc.near=near;sc.traverse(m=>{if(m.isMesh){m.material.polygonOffset=near;m.material.polygonOffsetUnits=-55000;m.material.needsUpdate=true}})}
+  sc.scale.setScalar(z*ez(cl(Math.min(k,1-k)/.03)));sc.position.set(q[0],.035+.045*z,q[1]);sc.rotation.y=-Math.atan2(p[1]-q[1],p[0]-q[0]);const o=Math.asin(cl(SE*z/d,0,.42));blades.forEach((g,j)=>g.rotation.y=j?-o:o)}
 // guide marks with a label
 const marks=[];
 function mark(k,a,b,text,vis){const g=new THREE.Group(),mt=new THREE.MeshBasicMaterial({color:col(0xe4002b),transparent:true,depthTest:false}),A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);
@@ -1095,7 +1108,7 @@ return{root,obj:box,cam:(i,c)=>i===2?(k=>[mix(c[0],-c[0],k),c[1]+14*sin(PI*k),c[
   else{const w=test?Math.min(.05,.2*H):.0004;walk(neg,-1,[[s1,hp*l1,mix(.55,w,l1*l2)],[neg.s2,hp*l2,mix(.55,w,l2)]]);
     walk(pos,1,[[s1,hp*r1,mix(.55,w,r1*r2)],[pos.s2,hp*r2,mix(.55,w,r2)],...(test?[[pos.s2+W-.05,.75*r2,.5]]:[[pos.s3,PI*hem,mix(.16,.03*kz,hem)]])])}
   paper(t>=T0[7]?[endState(hp*P(9,.12,.42),hp*P(9,.45,.64),hp*P(9,.66,.86)),endState(hp*P(7,.18,.88),hp*P(8,.05,.36),hp*P(8,.42,.78))]:null,hp*P(2,.26,.42)*(1-P(3,0,.16)),hp*P(2,.6,.76)*(1-P(3,0,.16)));
-  surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.18,.3));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
+  surplus(sur,P(1,.52,.66),P(3,.74,.98),P(2,.18,.3));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3),E);
   box.visible=dr>0;box.position.y=.006+4.5*(1-dr);fly.run();
   const f=P(10,.12,.82);flip.rotation.x=PI*f;const lift=P(11,0,.12)*(1-P(11,.86,1));gift.position.y=sin(PI*f)*(.1+.75*hypot(W,H)/2)+.55*lift+.02*P(10,.8,1);
   const k1=P(11,.1,.5),k2=P(11,.5,.88);ra.forEach(m=>show(m,k1));rb.forEach(m=>show(m,k2));
@@ -1183,7 +1196,7 @@ const path=[[x0,sm-.2],[x0,sK],[x1,sK],[x1,sm-.2]];
 return{root,flip,inner,obj,cam:o.cam,frame(){
   const un=1-P(2,0,.26),g1=Math.max(P(1,.02,.42)*un,P(4,0,.45)),g2=Math.max(P(1,.22,.66)*un,P(4,.3,.8));
   sh0.outer(t>=T0[4]);place(g1,g2,hp*(neck?P(2,.3,.56):P(2,.26,.42))*(1-P(3,0,.16)),P(ST.left,.05,.84),neck?0:P(ST.right,.05,.84),neck?P(ST.neck,.42,.95):0,neck?0:hp*P(2,.6,.76)*(1-P(3,0,.16)));
-  surplus(sur,P(1,.56,.7),P(3,.76,.98),P(2,.26,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3));
+  surplus(sur,P(1,.56,.7),P(3,.76,.98),P(2,.26,.4));snip(path,cl((t-T0[3])/sh.steps[3][2]/.56-.3),E);
   obj.position.y=r0+4.5*(1-P(0,.1,.6));fly.run();flip.position.y=r0;o.frame&&o.frame()}}}
 
 BUILD.tube=G=>{let ring,bow;const{r0,a}=G,z0=r0/.6,bs=cl(Math.min(z0,a/.65),.3,1.3),gf=Math.max(.45,hypot(2*a,2*r0)/2.86);
