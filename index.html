@@ -146,6 +146,18 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 #guide .nav{display:flex;gap:6px}#guide .nav button{border-color:#ffffff66;border-width:1.5px;padding:0 13px}#guide .nav button:hover{border-color:#fff}#guide .nav button:disabled{opacity:.35;cursor:default}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}#wrapgo{background:#fff;color:#1a1442;border-color:#fff;padding:0 22px;min-height:50px;font-size:18px;font-weight:650;transition:background .15s,transform .15s}#wrapgo:hover{background:#ffe0e7}#wrapgo:active{transform:scale(.97)}
 #board .num{pointer-events:auto;cursor:pointer}
+/* leaving the wrapping view */
+.leaving h1{view-transition-name:vt-title}.leaving .lang{view-transition-name:vt-lang}.leaving #qx{view-transition-name:vt-exit}.leaving #pick{view-transition-name:vt-pick}.leaving #queue{view-transition-name:vt-queue}.leaving #stage{view-transition-name:vt-stage}.leaving #tag{view-transition-name:vt-tag}.leaving .bar{view-transition-name:vt-bar}.leaving #ol{view-transition-name:vt-steps}.leaving #cap{view-transition-name:vt-cap}.leaving #calc{view-transition-name:vt-calc}
+.leaving::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.1,.1,1)}
+.leaving::view-transition-old(*),.leaving::view-transition-new(*){animation-duration:.42s;animation-timing-function:ease}
+.leaving::view-transition-old(*),.leaving::view-transition-new(*){height:100%;object-fit:none;object-position:0 0}
+.leaving::view-transition-old(vt-stage),.leaving::view-transition-new(vt-stage){object-position:50% 50%;animation-duration:.52s}
+.leaving::view-transition-old(vt-steps),.leaving::view-transition-old(vt-cap),.leaving::view-transition-old(vt-tag){animation:vt-out .16s ease-in both}
+.leaving::view-transition-new(vt-steps),.leaving::view-transition-new(vt-cap){animation:vt-in .36s .16s cubic-bezier(.2,.9,.3,1) both}
+.leaving::view-transition-old(vt-queue){animation:vt-fold .34s cubic-bezier(.5,0,.8,.4) both;transform-origin:50% 0}
+.leaving::view-transition-old(vt-exit){animation:vt-out .2s ease-in both}
+.leaving::view-transition-new(vt-pick){animation:vt-in .36s .16s cubic-bezier(.2,.9,.3,1) both}
+@keyframes vt-fold{to{opacity:0;transform:translateY(-14px) scaleY(.72)}}@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 /* the number as scissors */
 .cut .ring{display:none}.slit{stroke:var(--deep);stroke-width:2;fill:none}
 #board.cutting>*{transition:opacity .25s;transform-origin:0 0}
@@ -856,7 +868,10 @@ $('ql').addEventListener('click',e=>{const b=e.target.closest('.qc'),q=b&&entrie
 const back2=()=>{hook.quit();setShape(key);jump(still?1:0);playing=false;ui();if(!$('multi').classList.contains('open'))toggle2(true,true);$('multi').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
 $('qb').addEventListener('click',back2);
 // leave wrapping and stay here, with the ordinary guide; the plan and what is already wrapped are kept
-const leave=()=>{hook.quit();setShape(key);jump(still?1:0);playing=!still;ui();toTop();const b=$('pick').querySelector('[aria-pressed=true]');if(b)b.focus({preventScroll:true})};
+const leave=()=>{const c=document.documentElement.classList;if(!job||c.contains('leaving'))return;const go=()=>{hook.quit();setShape(key);jump(still?1:0);playing=!still;ui();hook.fit&&hook.fit();scrollTo({top:0,behavior:'instant'});const b=$('pick').querySelector('[aria-pressed=true]');if(b)b.focus({preventScroll:true})};
+  // the gift strip folds away and everything else glides to its place
+  if(still||!document.startViewTransition){go();return}
+  c.add('leaving');const v=document.startViewTransition(go);v.ready.catch(()=>{});v.finished.finally(()=>c.remove('leaving'))};
 $('qe').addEventListener('click',leave);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!air&&!document.querySelector('.dd.open'))leave()},true);
 $('qn').addEventListener('click',()=>{const l=entries(),e=l.find(e=>e.id===at);if(!e||l.every(did)){back2();return}e.g.w=(e.g.w|0)|(e.a?2:1);save();const n=follow();if(n)load(n,true);else{mark2();if(!still)[...$('ql').children].forEach((c,i)=>c.animate([{transform:'none'},{transform:'translateY(-12px) rotate(-2deg)'},{transform:'none'}],{duration:520,delay:i*70,easing:'cubic-bezier(.3,1.6,.5,1)'}))}goText();toTop()});
@@ -1203,7 +1218,7 @@ draw=()=>{
   for(;u<labs.length;u++)labs[u].style.opacity=0;
   ground();R.render(S,cam)};
 const size=()=>{vw=$('stage').clientWidth;vh=$('stage').clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();draw()};
-const ro=new ResizeObserver(size);ro.observe($('stage'));
+const ro=new ResizeObserver(size);ro.observe($('stage'));hook.fit=size;
 let drag=null;const st=$('stage');
 st.addEventListener('pointerdown',e=>{if(e.target.id!=='reset'){drag=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)}});
 st.addEventListener('pointermove',e=>{if(!drag)return;oa-=(e.clientX-drag[0])*.4;oe+=(e.clientY-drag[1])*.3;oe=cl(oe,-50,50);drag=[e.clientX,e.clientY];$('reset').hidden=false;draw()});
