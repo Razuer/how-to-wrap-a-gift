@@ -105,13 +105,46 @@ li button[aria-current=step] span{display:block;font-weight:400;margin-top:3px;a
 @keyframes open{from{opacity:0;transform:translateY(-6px)}}
 @media(max-width:859px){
 #view{display:flex;flex-direction:column}.main{display:contents}.bar{width:100%;padding-bottom:0}
-ol{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 6px;scrollbar-width:thin}
+ol{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 2px}
 li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 #cap{padding:10px max(4vw,16px) 26px}
 #stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button{flex:none;font-size:15px;padding:0 11px}.ctl .pop{left:auto;right:0}#cap b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){li span{animation:none!important}}
 .nogl li span{display:block;white-space:normal}.nogl ol{display:block}
+/* our own scrollbar for the sideways strips */
+.strip{scrollbar-width:none;--l:0px;--r:0px;mask-image:linear-gradient(90deg,#0000,#000 var(--l),#000 calc(100% - var(--r)),#0000)}.strip::-webkit-scrollbar{display:none}
+.rail{position:relative;height:22px;margin-inline:max(4vw,16px);cursor:pointer;touch-action:none}
+.rail::before,.rail i{content:'';position:absolute;top:9px;height:4px;border-radius:2px;background:var(--ink)}.rail::before{inset-inline:0;opacity:.18}
+.rail i{left:0;opacity:.7;transition:opacity .15s,height .15s,top .15s}.rail:hover i,.rail.on i{opacity:1;height:8px;top:7px;border-radius:4px}
+/* wrapping the gifts of the list one by one */
+#queue,#qx,#tag,#qn{display:none}
+.job #pick{display:none}
+.job #qx{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500}#qx button{padding:0 14px;white-space:nowrap}
+.job #queue{display:block;max-width:1400px;margin:auto}
+#ql{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px) 4px}
+.qc{flex:none;display:flex;align-items:center;gap:11px;min-height:68px;padding:5px 14px 5px 8px;text-align:left;line-height:1.25;border-color:color-mix(in srgb,var(--ink) 35%,transparent);position:relative;transition:background .2s,border-color .2s}
+.qc:hover{border-color:var(--ink)}.qc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qc:focus-visible{outline-offset:-5px}
+.qc svg{flex:none;overflow:visible}.qc b{display:block;font-weight:650;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qc small{font-size:13.5px;opacity:.85;white-space:nowrap}
+.qc em{flex:none;width:22px;height:22px;border-radius:50%;background:#1f8f55;display:grid;place-items:center;transform:scale(0);margin-left:-28px;transition:transform .45s cubic-bezier(.3,2,.5,1),margin .25s}.qc em::after{content:'';width:5px;height:10px;margin-top:-3px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}.qc.did em{transform:none;margin-left:0}
+.qc .pp{transition:opacity .15s}.qc.wait .pp{opacity:0}
+.job #tag{display:block;position:absolute;left:max(4vw,16px);top:12px;pointer-events:none;line-height:1.3;font-size:15px}#tag b{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:650}#tag b::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 0 1.5px var(--ink)}
+.job #qn{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .25s,color .25s}#qn.now{background:var(--red);border-color:var(--red);color:light-dark(#fff,#1a1442)}
+@media(min-width:860px){.job #qn{margin-left:auto}.job #stage{height:clamp(300px,calc(100vh - 323px),680px)}.job header{align-items:center}}
+@media(max-width:859px){.job #qx{width:100%}.job .ctl{flex-wrap:wrap}.job .ctl #qn{flex:1 0 100%;font-size:16px}#tag{font-size:14px}#tag b{font-size:18px}}
+.fp{position:fixed;z-index:60;left:0;top:0;pointer-events:none;border-radius:2px;color:#1a1442;display:grid;place-content:center;text-align:center;font-weight:650;font-size:15px;line-height:1.2;box-shadow:0 14px 30px #0000004d;will-change:transform;overflow:hidden}
+.away .pc,.away #board svg{visibility:hidden}
+/* one cut at a time */
+#plan{display:contents}
+#guide{position:sticky;bottom:10px;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--deep) 88%,#fff);min-height:86px}
+#guide .no{width:38px;height:38px;border-radius:50%;background:#d3132f;display:grid;place-items:center;font-weight:650;font-size:18px}#guide.all .no{background:#1f8f55}
+#guide p{line-height:1.35}#guide p b{font-weight:650}#guide p small{display:block;font-size:14px;opacity:.85}
+#guide .nav{display:flex;gap:6px}#guide .nav button{border-color:#ffffff66;border-width:1.5px;padding:0 13px}#guide .nav button:hover{border-color:#fff}#guide .nav button:disabled{opacity:.35;cursor:default}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font-size:15px}#wrapgo{background:#fff;color:#1a1442;border-color:#fff;padding:0 22px;min-height:50px;font-size:18px;font-weight:650;transition:background .15s,transform .15s}#wrapgo:hover{background:#ffe0e7}#wrapgo:active{transform:scale(.97)}
+#board .num{pointer-events:auto;cursor:pointer}
+@media(max-width:599px){#guide{grid-template-columns:auto minmax(0,1fr)}#guide .nav{grid-column:1/-1}#guide .nav button{flex:1}#wrapgo{width:100%}}
+@media(prefers-reduced-motion:reduce){.qc,.qc em,.rail i{transition:none}}
 /* several gifts: opens below the calculator */
 #calc>.more{display:block;text-align:center;margin-top:clamp(24px,3.5vw,40px)}
 #more{display:inline-flex;align-items:center;gap:12px;border-color:#ffffffb0;padding:8px 18px;transition:background .15s}#more:hover{background:#ffffff1f}
@@ -151,15 +184,16 @@ li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var
 dl{margin:0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 </style></head><body>
-<header><h1 class="words" data-t="title">How to wrap a gift</h1><div class="lang"><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" class="words" role="group" data-a="shape" aria-label="Gift shape"></div></header>
+<header><h1 class="words" data-t="title">How to wrap a gift</h1><div class="lang"><select id="lang" data-a="lang" aria-label="Language"></select></div><div id="pick" class="words" role="group" data-a="shape" aria-label="Gift shape"></div><div id="qx" class="words"><span id="qs" aria-live="polite"></span><button id="qb" type="button" data-m="plan"></button></div></header>
+<div id="queue" class="words"><div id="ql" role="group"></div></div>
 <main id="view"><div class="main"><div id="stage" data-a="stage" aria-label="3D animation of a gift being wrapped. The steps are written out below." role="img">
 <canvas id="cv"></canvas><span class="lab"></span><span class="lab"></span><span class="lab"></span>
-<button id="reset" data-t="reset" hidden>Reset view</button>
+<div id="tag" class="words"></div><button id="reset" data-t="reset" hidden>Reset view</button>
 <p id="fail" data-t="fail" hidden>The 3D view could not start in this browser. The written steps cover the whole method.</p></div>
 <div class="bar">
 <input type="range" id="seek" min="0" max="1000" step="1" value="0" data-a="seek" aria-label="Animation position"><div id="ticks"></div>
 <div class="ctl words"><button id="play">Pause</button><button id="prev" data-t="prev">Back</button><button id="next" data-t="next">Next</button>
-<select id="speed" data-a="speed" aria-label="Speed"><option value=".5" data-t="x05">0.5× speed</option><option value="1" data-t="x1" selected>1× speed</option><option value="2" data-t="x2">2× speed</option></select></div>
+<select id="speed" data-a="speed" aria-label="Speed"><option value=".5" data-t="x05">0.5× speed</option><option value="1" data-t="x1" selected>1× speed</option><option value="2" data-t="x2">2× speed</option></select><button id="qn" type="button"></button></div>
 </div></div>
 <ol id="ol" class="words" data-a="steps" aria-label="Steps"></ol><div id="cap" class="words"><b></b><p></p></div></main>
 <section id="calc"><div>
@@ -174,7 +208,7 @@ dt{font-weight:650;font-size:19px}dd{margin:2px 0 0}
 <div class="mhead"><h2 id="mh" data-m="head"></h2><p data-m="by"></p></div>
 <div class="mset"><div><h3 data-m="paper"></h3><div class="sizes"><label><span data-m="W"></span><input id="mpw" type="number" inputmode="decimal" min="1" step="any"></label><label><span data-m="L"></span><input id="mpl" type="number" inputmode="decimal" min="1" step="any"></label><div class="fld"><span id="mun"></span><select id="mu"><option value="cm">cm</option><option value="in"></option></select></div></div><div class="chips" id="chips"></div></div>
 <div><h3 data-m="gifts"></h3><div id="gifts"></div><button id="addg" type="button" data-m="add"></button></div></div>
-<div class="mres"><div class="sum" id="sum" aria-live="polite"></div><div id="board" role="group"></div><p class="hint" id="mhint"></p></div>
+<div class="mres"><div class="sum" id="sum" aria-live="polite"></div><div id="board" role="group"></div><div id="plan" hidden><div id="guide"><span class="no" aria-hidden="true"></span><p id="gtx" aria-live="polite"></p><div class="nav"><button id="gp" type="button" data-t="prev"></button><button id="gn" type="button" data-m="nc"></button></div></div><div class="go"><button id="wrapgo" type="button"></button><span data-m="gonote"></span></div></div><p class="hint" id="mhint"></p></div>
 </div></div></section>
 <section id="tips"><div class="words"><h2 data-t="wrong">What usually goes wrong</h2><dl>
 <div><dt data-t="q1">Bulky, lumpy ends</dt><dd data-t="a1">Too much paper past the ends. Trim the surplus after the test wrap, don't fold it in.</dd></div>
@@ -429,12 +463,25 @@ fr:{label:'Français',title:'Emballer un cadeau',ui:{lang:'Langue',shape:'Forme 
 ['Faites le nœud','Nouez le ruban fermement autour du goulot, ajoutez un nœud et ouvrez le papier au-dessus en éventail.']]}}};
 // the section for several gifts. {g} gift name, {a} a size
 Object.entries({
-en:{open:'Wrapping several gifts?',head:'Several gifts, one roll',by:'Add your gifts and the paper you have. The pieces are arranged to waste as little of it as possible.',paper:'Your paper',gifts:'Your gifts',W:'Width',L:'Length',H:'Height',D:'Width',O:'Width',gift:'Gift {a}',name:'Name of the gift',add:'Add a gift',del:'Remove {g}',less:'One fewer: {g}',plus:'One more: {g}',see:'Show how',use:'Paper to use',rolls:'Rolls or sheets',from:'{a} left over',none:'Nothing left over',saved:'Saved',vs:'compared with cutting one after another',rib:'Ribbon for all of them',left:'{a} left over',big:'Too big for this paper: it needs at least {a}. Use a bigger sheet, or tape two together.',alt:'To save paper, wrap this one around its longest side.',hint:'Every cut runs straight from edge to edge. The red numbers show the order to cut in.',empty:'Fill in the sizes to see how the pieces fit.',board:'How to cut the paper'},
-pl:{open:'Pakujesz kilka prezentów?',head:'Kilka prezentów, jedna rolka',by:'Dodaj prezenty i papier, który masz. Kawałki zostaną ułożone tak, żeby zmarnować go jak najmniej.',paper:'Twój papier',gifts:'Twoje prezenty',W:'Szerokość',L:'Długość',H:'Wysokość',D:'Średnica',O:'Średnica',gift:'Prezent {a}',name:'Nazwa prezentu',add:'Dodaj prezent',del:'Usuń: {g}',less:'O jeden mniej: {g}',plus:'O jeden więcej: {g}',see:'Pokaż jak',use:'Potrzebny papier',rolls:'Rolki lub arkusze',from:'Zostanie {a}',none:'Nic nie zostanie',saved:'Oszczędność',vs:'w porównaniu z cięciem jeden po drugim',rib:'Wstążka na wszystkie',left:'Zostanie {a}',big:'Za duży na ten papier: potrzeba co najmniej {a}. Użyj większego arkusza albo sklej dwa razem.',alt:'Żeby oszczędzić papier, owiń ten prezent wokół najdłuższego boku.',hint:'Każde cięcie biegnie prosto od brzegu do brzegu. Czerwone liczby pokazują kolejność cięcia.',empty:'Uzupełnij wymiary, żeby zobaczyć układ.',board:'Jak pociąć papier'},
-de:{open:'Mehrere Geschenke einpacken?',head:'Mehrere Geschenke, eine Rolle',by:'Trag deine Geschenke und dein Papier ein. Die Stücke werden so angeordnet, dass möglichst wenig übrig bleibt.',paper:'Dein Papier',gifts:'Deine Geschenke',W:'Breite',L:'Länge',H:'Höhe',D:'Durchm.',O:'Durchmesser',gift:'Geschenk {a}',name:'Name des Geschenks',add:'Geschenk hinzufügen',del:'{g} entfernen',less:'Eins weniger: {g}',plus:'Eins mehr: {g}',see:'So geht’s',use:'Benötigtes Papier',rolls:'Rollen oder Bögen',from:'{a} bleiben übrig',none:'Nichts bleibt übrig',saved:'Gespart',vs:'im Vergleich zum Zuschneiden nacheinander',rib:'Band für alle',left:'{a} übrig',big:'Zu groß für dieses Papier: Es braucht mindestens {a}. Nimm einen größeren Bogen oder kleb zwei zusammen.',alt:'Um Papier zu sparen, wickle dieses Geschenk um die längste Seite.',hint:'Jeder Schnitt geht gerade von Kante zu Kante. Die roten Zahlen zeigen die Reihenfolge.',empty:'Gib die Maße ein, um die Anordnung zu sehen.',board:'So schneidest du das Papier zu'},
-es:{open:'¿Vas a envolver varios regalos?',head:'Varios regalos, un solo rollo',by:'Añade tus regalos y el papel que tienes. Las piezas se colocan para desperdiciar lo menos posible.',paper:'Tu papel',gifts:'Tus regalos',W:'Ancho',L:'Largo',H:'Alto',D:'Diámetro',O:'Diámetro',gift:'Regalo {a}',name:'Nombre del regalo',add:'Añadir un regalo',del:'Quitar {g}',less:'Uno menos: {g}',plus:'Uno más: {g}',see:'Ver cómo',use:'Papel necesario',rolls:'Rollos u hojas',from:'Sobran {a}',none:'No sobra nada',saved:'Ahorro',vs:'frente a cortar uno tras otro',rib:'Cinta para todos',left:'Sobran {a}',big:'Demasiado grande para este papel: necesita al menos {a}. Usa una hoja mayor o une dos con cinta adhesiva.',alt:'Para ahorrar papel, envuelve este regalo alrededor de su lado más largo.',hint:'Cada corte va recto de borde a borde. Los números rojos indican el orden.',empty:'Rellena las medidas para ver la distribución.',board:'Cómo cortar el papel'},
-fr:{open:'Plusieurs cadeaux à emballer ?',head:'Plusieurs cadeaux, un seul rouleau',by:'Ajoutez vos cadeaux et le papier dont vous disposez. Les morceaux sont disposés pour en gaspiller le moins possible.',paper:'Votre papier',gifts:'Vos cadeaux',W:'Largeur',L:'Longueur',H:'Hauteur',D:'Diamètre',O:'Diamètre',gift:'Cadeau {a}',name:'Nom du cadeau',add:'Ajouter un cadeau',del:'Retirer {g}',less:'Un de moins : {g}',plus:'Un de plus : {g}',see:'Voir comment',use:'Papier nécessaire',rolls:'Rouleaux ou feuilles',from:'Il reste {a}',none:'Il ne reste rien',saved:'Économie',vs:'par rapport à une découpe l’un après l’autre',rib:'Ruban pour tous',left:'Reste {a}',big:'Trop grand pour ce papier : il faut au moins {a}. Prenez une feuille plus grande ou collez-en deux ensemble.',alt:'Pour économiser du papier, emballez ce cadeau autour de son côté le plus long.',hint:'Chaque coupe va tout droit d’un bord à l’autre. Les chiffres rouges indiquent l’ordre.',empty:'Indiquez les dimensions pour voir la disposition.',board:'Comment découper le papier'}
+en:{open:'Wrapping several gifts?',head:'Several gifts, one roll',by:'Add your gifts and the paper you have. The pieces are arranged to waste as little of it as possible.',paper:'Your paper',gifts:'Your gifts',W:'Width',L:'Length',H:'Height',D:'Width',O:'Width',gift:'Gift {a}',name:'Name of the gift',add:'Add a gift',del:'Remove {g}',less:'One fewer: {g}',plus:'One more: {g}',see:'Show how',use:'Paper to use',rolls:'Rolls or sheets',from:'{a} left over',none:'Nothing left over',saved:'Saved',vs:'compared with cutting one after another',rib:'Ribbon for all of them',left:'{a} left over',big:'Too big for this paper: it needs at least {a}. Use a bigger sheet, or tape two together.',alt:'To save paper, wrap this one around its longest side.',empty:'Fill in the sizes to see how the pieces fit.',board:'How to cut the paper'},
+pl:{open:'Pakujesz kilka prezentów?',head:'Kilka prezentów, jedna rolka',by:'Dodaj prezenty i papier, który masz. Kawałki zostaną ułożone tak, żeby zmarnować go jak najmniej.',paper:'Twój papier',gifts:'Twoje prezenty',W:'Szerokość',L:'Długość',H:'Wysokość',D:'Średnica',O:'Średnica',gift:'Prezent {a}',name:'Nazwa prezentu',add:'Dodaj prezent',del:'Usuń: {g}',less:'O jeden mniej: {g}',plus:'O jeden więcej: {g}',see:'Pokaż jak',use:'Potrzebny papier',rolls:'Rolki lub arkusze',from:'Zostanie {a}',none:'Nic nie zostanie',saved:'Oszczędność',vs:'w porównaniu z cięciem jeden po drugim',rib:'Wstążka na wszystkie',left:'Zostanie {a}',big:'Za duży na ten papier: potrzeba co najmniej {a}. Użyj większego arkusza albo sklej dwa razem.',alt:'Żeby oszczędzić papier, owiń ten prezent wokół najdłuższego boku.',empty:'Uzupełnij wymiary, żeby zobaczyć układ.',board:'Jak pociąć papier'},
+de:{open:'Mehrere Geschenke einpacken?',head:'Mehrere Geschenke, eine Rolle',by:'Trag deine Geschenke und dein Papier ein. Die Stücke werden so angeordnet, dass möglichst wenig übrig bleibt.',paper:'Dein Papier',gifts:'Deine Geschenke',W:'Breite',L:'Länge',H:'Höhe',D:'Durchm.',O:'Durchmesser',gift:'Geschenk {a}',name:'Name des Geschenks',add:'Geschenk hinzufügen',del:'{g} entfernen',less:'Eins weniger: {g}',plus:'Eins mehr: {g}',see:'So geht’s',use:'Benötigtes Papier',rolls:'Rollen oder Bögen',from:'{a} bleiben übrig',none:'Nichts bleibt übrig',saved:'Gespart',vs:'im Vergleich zum Zuschneiden nacheinander',rib:'Band für alle',left:'{a} übrig',big:'Zu groß für dieses Papier: Es braucht mindestens {a}. Nimm einen größeren Bogen oder kleb zwei zusammen.',alt:'Um Papier zu sparen, wickle dieses Geschenk um die längste Seite.',empty:'Gib die Maße ein, um die Anordnung zu sehen.',board:'So schneidest du das Papier zu'},
+es:{open:'¿Vas a envolver varios regalos?',head:'Varios regalos, un solo rollo',by:'Añade tus regalos y el papel que tienes. Las piezas se colocan para desperdiciar lo menos posible.',paper:'Tu papel',gifts:'Tus regalos',W:'Ancho',L:'Largo',H:'Alto',D:'Diámetro',O:'Diámetro',gift:'Regalo {a}',name:'Nombre del regalo',add:'Añadir un regalo',del:'Quitar {g}',less:'Uno menos: {g}',plus:'Uno más: {g}',see:'Ver cómo',use:'Papel necesario',rolls:'Rollos u hojas',from:'Sobran {a}',none:'No sobra nada',saved:'Ahorro',vs:'frente a cortar uno tras otro',rib:'Cinta para todos',left:'Sobran {a}',big:'Demasiado grande para este papel: necesita al menos {a}. Usa una hoja mayor o une dos con cinta adhesiva.',alt:'Para ahorrar papel, envuelve este regalo alrededor de su lado más largo.',empty:'Rellena las medidas para ver la distribución.',board:'Cómo cortar el papel'},
+fr:{open:'Plusieurs cadeaux à emballer ?',head:'Plusieurs cadeaux, un seul rouleau',by:'Ajoutez vos cadeaux et le papier dont vous disposez. Les morceaux sont disposés pour en gaspiller le moins possible.',paper:'Votre papier',gifts:'Vos cadeaux',W:'Largeur',L:'Longueur',H:'Hauteur',D:'Diamètre',O:'Diamètre',gift:'Cadeau {a}',name:'Nom du cadeau',add:'Ajouter un cadeau',del:'Retirer {g}',less:'Un de moins : {g}',plus:'Un de plus : {g}',see:'Voir comment',use:'Papier nécessaire',rolls:'Rouleaux ou feuilles',from:'Il reste {a}',none:'Il ne reste rien',saved:'Économie',vs:'par rapport à une découpe l’un après l’autre',rib:'Ruban pour tous',left:'Reste {a}',big:'Trop grand pour ce papier : il faut au moins {a}. Prenez une feuille plus grande ou collez-en deux ensemble.',alt:'Pour économiser du papier, emballez ce cadeau autour de son côté le plus long.',empty:'Indiquez les dimensions pour voir la disposition.',board:'Comment découper le papier'}
 }).forEach(([l,m])=>{LANG[l].m=m});
+// the cutting guide and the wrapping mode
+Object.entries({
+en:{go:'Start wrapping',cont:'Continue wrapping',gonote:'Goes through your gifts one by one, each on its own piece of paper.',fl:'Measure {a} from the left and cut straight down.',ft:'Measure {a} from the top and cut straight across.',cn:'Cut {a} of {b}',rdy:'Ready: {g}',cutd:'All pieces are cut.',nc:'Next cut',nx:'Done, next: {g}',fin:'Done, all wrapped',all:'All gifts wrapped!',cnt:'{a} of {b} wrapped',plan:'Back to the plan',pp:'Paper {a}',q:'Gifts to wrap',round:['Round off the corners','Cut the square into a rough circle around the ball. It doesn’t need to be neat, because the edge ends up in the ruffle.'],
+put:{box:'Lay it face down in the middle of its paper, pattern side down. The {a} side of the paper goes around the box.',tube:'Lay it on its side in the middle of its paper, pattern side down. The {a} side of the paper goes around the tube.',bottle:'Lay it on its side on its paper, pattern side down, with more paper past the neck than past the base. The {a} side goes around the bottle.',ball:'Set it in the middle of its paper, pattern side down. If it rolls, put a small bowl under the paper.'}},
+pl:{go:'Zacznij pakować',cont:'Pakuj dalej',gonote:'Pokaże po kolei każdy prezent na jego własnym kawałku papieru.',fl:'Odmierz {a} od lewej i tnij prosto w dół.',ft:'Odmierz {a} od góry i tnij prosto w poprzek.',cn:'Cięcie {a} z {b}',rdy:'Gotowe: {g}',cutd:'Wszystkie kawałki są wycięte.',nc:'Następne cięcie',nx:'Gotowe, dalej: {g}',fin:'Gotowe, to już wszystkie',all:'Wszystko zapakowane!',cnt:'Zapakowane: {a} z {b}',plan:'Wróć do planu',pp:'Papier {a}',q:'Prezenty do zapakowania',round:['Zaokrąglij rogi','Wytnij z kwadratu przybliżone koło wokół piłki. Nie musi być równe, bo brzeg i tak znajdzie się w falbance.'],
+put:{box:'Połóż je wierzchem do dołu na środku papieru, ułożonego wzorem do spodu. Bok papieru o długości {a} owija się wokół pudełka.',tube:'Połóż ją na boku na środku papieru, ułożonego wzorem do spodu. Bok papieru o długości {a} owija się wokół tuby.',bottle:'Połóż ją na boku na papierze ułożonym wzorem do spodu. Za szyjką zostaw więcej papieru niż za dnem. Bok o długości {a} owija się wokół butelki.',ball:'Połóż ją na środku papieru, ułożonego wzorem do spodu. Jeśli się toczy, podłóż pod papier małą miseczkę.'}},
+de:{go:'Mit dem Einpacken beginnen',cont:'Weiter einpacken',gonote:'Zeigt dir ein Geschenk nach dem anderen, jedes auf seinem eigenen Stück Papier.',fl:'Miss {a} von links ab und schneide gerade nach unten.',ft:'Miss {a} von oben ab und schneide gerade quer durch.',cn:'Schnitt {a} von {b}',rdy:'Fertig: {g}',cutd:'Alle Stücke sind zugeschnitten.',nc:'Nächster Schnitt',nx:'Fertig, weiter: {g}',fin:'Fertig, alles eingepackt',all:'Alles eingepackt!',cnt:'{a} von {b} eingepackt',plan:'Zurück zum Plan',pp:'Papier {a}',q:'Geschenke zum Einpacken',round:['Runde die Ecken ab','Schneide aus dem Quadrat einen ungefähren Kreis um den Ball. Er muss nicht genau sein, denn der Rand verschwindet in der Rüsche.'],
+put:{box:'Leg sie mit der Oberseite nach unten mitten auf ihr Papier, Muster nach unten. Die Papierseite mit {a} geht um die Schachtel herum.',tube:'Leg sie auf die Seite, mitten auf ihr Papier, Muster nach unten. Die Papierseite mit {a} geht um die Rolle herum.',bottle:'Leg sie auf die Seite auf ihr Papier, Muster nach unten. Lass am Hals mehr Papier überstehen als am Boden. Die Seite mit {a} geht um die Flasche herum.',ball:'Leg ihn mitten auf sein Papier, Muster nach unten. Wenn er rollt, stell eine kleine Schale unter das Papier.'}},
+es:{go:'Empezar a envolver',cont:'Seguir envolviendo',gonote:'Te enseña los regalos uno a uno, cada uno sobre su propio trozo de papel.',fl:'Mide {a} desde la izquierda y corta recto hacia abajo.',ft:'Mide {a} desde arriba y corta recto de lado a lado.',cn:'Corte {a} de {b}',rdy:'Listo: {g}',cutd:'Todas las piezas están cortadas.',nc:'Siguiente corte',nx:'Hecho, sigue: {g}',fin:'Hecho, ya están todos',all:'¡Todo envuelto!',cnt:'{a} de {b} envueltos',plan:'Volver al plan',pp:'Papel {a}',q:'Regalos por envolver',round:['Redondea las esquinas','Recorta el cuadrado en un círculo aproximado alrededor de la pelota. No hace falta que quede perfecto, porque el borde acaba en el volante.'],
+put:{box:'Ponla boca abajo en el centro de su papel, con el dibujo hacia abajo. El lado del papel de {a} rodea la caja.',tube:'Ponlo de lado en el centro de su papel, con el dibujo hacia abajo. El lado del papel de {a} rodea el tubo.',bottle:'Ponla de lado sobre su papel, con el dibujo hacia abajo. Deja más papel tras el cuello que tras la base. El lado de {a} rodea la botella.',ball:'Ponla en el centro de su papel, con el dibujo hacia abajo. Si rueda, pon un cuenco pequeño debajo del papel.'}},
+fr:{go:'Commencer à emballer',cont:'Continuer à emballer',gonote:'Montre vos cadeaux un par un, chacun sur son propre morceau de papier.',fl:'Mesurez {a} depuis la gauche et coupez tout droit vers le bas.',ft:'Mesurez {a} depuis le haut et coupez tout droit en travers.',cn:'Coupe {a} sur {b}',rdy:'Prêt : {g}',cutd:'Tous les morceaux sont coupés.',nc:'Coupe suivante',nx:'Terminé, suivant : {g}',fin:'Terminé, c’était le dernier',all:'Tout est emballé !',cnt:'{a} sur {b} emballés',plan:'Retour au plan',pp:'Papier {a}',q:'Cadeaux à emballer',round:['Arrondissez les coins','Découpez dans le carré un cercle approximatif autour de la balle. Il n’a pas besoin d’être parfait, car le bord finit dans la collerette.'],
+put:{box:'Posez-la à l’envers au milieu de son papier, motif vers le bas. Le côté du papier de {a} fait le tour de la boîte.',tube:'Couchez-le au milieu de son papier, motif vers le bas. Le côté du papier de {a} fait le tour du tube.',bottle:'Couchez-la sur son papier, motif vers le bas, avec plus de papier après le goulot qu’après la base. Le côté de {a} fait le tour de la bouteille.',ball:'Placez-la au milieu de son papier, motif vers le bas. Si elle roule, glissez un petit bol sous le papier.'}}
+}).forEach(([l,m])=>Object.assign(LANG[l].m,m));
 for(const k in SHAPES)Object.assign(LANG.en[k],{name:SHAPES[k].name,fields:SHAPES[k].fields.map(f=>f[0]),steps:SHAPES[k].steps.map(s=>[s[0],s[1]])});
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // a ?lang= link wins, then the last choice made here, then the browser's languages
@@ -477,7 +524,7 @@ const n1=v=>String(Math.round(v*10)/10).replace('.',TR.dot),unit=u=>u==='cm'?u:T
 // Extreme proportions are limited so the folds stay drawable.
 const pleats=(c,ov)=>{let b=[1e9];for(let n=12;n<=24;n++)for(let k=1;k<=n*.31;k++){const e=abs(k/n*c-ov)+n*.01;if(e<b[0])b=[e,n,k]}return{NP:b[1],KP:b[2]}},abs=Math.abs;
 const GEO={
-box(d){let[L,W,H]=[...d].sort((a,b)=>b-a);W=Math.max(W,L/10);H=Math.max(H,W/25);const ov=Math.min(5,.55*W),E=Math.min(.75*H,Math.max(W/2,H/2+1)),Ea=Math.min(E,W/2),k=Math.min(6.9/(2*(W+H)+ov),4.7/(L+2*Ea));
+box(d,turn){let[L,W,H]=[...d].sort((a,b)=>b-a);W=Math.max(W,L/10);if(turn)[L,W]=[W,L];H=Math.max(H,W/25);const ov=Math.min(5,.55*W),E=Math.min(.75*H,Math.max(W/2,H/2+1)),Ea=Math.min(E,W/2),k=Math.min(6.9/(2*(W+H)+ov),4.7/(L+2*Ea));
   return{L:L*k,W:W*k,H:H*k,E:Ea*k,f:ov*k/.5,ov,part:Ea/H,size:[L*k/3.2,Math.max(.01,(H*k-.024)/.99),W*k/2.2],low:0}},
 ball([D]){const h=Math.max(10,.25*D),k=3.356/(Math.PI*D/2+h);return{r0:D*k/2,hand:h*k,h,size:[D*k/1.5,D*k/1.5,D*k/1.5],low:D*k/2}},
 tube([L,D]){D=Math.max(D,L/15);L=Math.max(L,D/6);const ov=Math.min(5,.94*D),k=Math.min(4.27/(Math.PI*D+ov),3.704/(L+.92*D)),r=D*k/2;return{r0:r,a:L*k/2,ov,...pleats(Math.PI*D,ov),size:[L*k/2.6,r/.6,r/.6],low:r}},
@@ -486,15 +533,19 @@ const fingers=o=>o>4.3?0:o>2.6?1:2,partUp=p=>p>.7?0:p>.6?1:2,hands=h=>h>15?1:0;
 // step text follows the size in use
 const words=(x,g)=>x.replace('{f}',TR.f[fingers(g.ov)]).replace('{p}',TR.p[partUp(g.part)]).replace('{h}',TR.h[hands(g.h)]);
 let key='box',sh,T0,END,used,geo,flight=null,flown=false;
-const hook={multi(){},cancel(){},rebuild(){},typed(){}};
+// a gift from the list of several: {d: size in cm, turn: wrapped around its longest side, a: paper that goes around it}.
+// Its paper is already cut, so the steps that test and cut are left out
+let job=null;
+const skip=i=>!!job&&i>0&&i<4&&!(key==='ball'&&i===3),shown=()=>sh.steps.map((_,i)=>i).filter(i=>!skip(i));
+const line=i=>job&&i===0?[TR[key].steps[0][0],TR.m.put[key].replace('{a}',job.a)]:job&&i===3?TR.m.round:[TR[key].steps[i][0],words(TR[key].steps[i][1],geo)];
+const hook={quit(){},multi(){},cancel(){},rebuild(){},typed(){}};
 let cur='',calm=false;
 const defaults=k=>SHAPES[k].fields.map(f=>f[1]);
-const texts=()=>TR[key].steps.map(s=>words(s[1],geo));
-const steps=()=>{$('ol').innerHTML=texts().map((x,i)=>`<li><button data-i="${i}"><b>${TR[key].steps[i][0]}</b><span>${x}</span></button></li>`).join('');cur=''};
-const useSize=d=>{used=d;geo=GEO[key](d);steps()};
-const setShape=k=>{hook.cancel();key=k;sh=SHAPES[k];let a=0;T0=sh.steps.map(s=>{const b=a;a+=s[2];return b});END=a;
-  const w=store.get('wrap-used-'+k);useSize(Array.isArray(w)&&w.length===sh.fields.length&&w.every(x=>x>0)?w:defaults(k));
-  $('ticks').innerHTML=T0.slice(1).map(a=>`<i style="left:${a/END*100}%"></i>`).join('');
+const steps=()=>{$('ol').innerHTML=shown().map(i=>{const[a,b]=line(i);return`<li><button data-i="${i}"><b>${a}</b><span>${b}</span></button></li>`}).join('');cur=''};
+const useSize=d=>{used=d;geo=GEO[key](d,job&&job.turn);geo.cut=!!job;steps()};
+const setShape=k=>{hook.cancel();key=k;sh=job?{...SHAPES[k],steps:SHAPES[k].steps.map((s,i)=>[s[0],s[1],skip(i)?1e-7:i?s[2]:4,s[3]])}:SHAPES[k];let a=0;T0=sh.steps.map(s=>{const b=a;a+=s[2];return b});END=a;
+  const w=store.get('wrap-used-'+k);useSize(job?job.d:Array.isArray(w)&&w.length===sh.fields.length&&w.every(x=>x>0)?w:defaults(k));
+  $('ticks').innerHTML=shown().slice(1).map(i=>T0[i]).map(a=>`<i style="left:${a/END*100}%"></i>`).join('');
   $('pick').innerHTML=Object.entries(SHAPES).map(([id,v])=>`<button data-k="${id}" aria-pressed="${id===k}">${TR[id].name}</button>`).join('');
   $('ch').textContent=TR[k].head;
   const v=store.get('wrap-'+k)||[],u=store.get('wrap-unit')||'cm';
@@ -519,16 +570,16 @@ const stepAt=()=>{let i=T0.length-1;while(i&&t<T0[i]-1e-6)i--;return i};
 function ui(){
   $('seek').value=t/END*1000;$('play').textContent=playing?TR.pause:t>=END?TR.replay:TR.play;
   const i=stepAt();if(key+i===cur)return;cur=key+i;$('ol').classList.toggle('calm',calm);
-  $('cap').firstChild.textContent=TR[key].steps[i][0];$('cap').lastChild.textContent=texts()[i];
-  $('seek').setAttribute('aria-valuetext',TR[key].steps[i][0]);
-  document.querySelectorAll('#ol button').forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  const[ti,tx]=line(i);$('cap').firstChild.textContent=ti;$('cap').lastChild.textContent=tx;
+  $('seek').setAttribute('aria-valuetext',ti);$('qn').classList.toggle('now',i===T0.length-1);
+  document.querySelectorAll('#ol button').forEach(b=>+b.dataset.i===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   // on narrow screens the steps are a sideways strip: keep the current one in view without moving the page
-  const ol=$('ol'),li=ol.children[i];if(li&&ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:still?'auto':'smooth'});
+  const ol=$('ol'),li=ol.children[shown().indexOf(i)];if(li&&ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:still?'auto':'smooth'});
 }
 const go=x=>{hook.cancel();t=cl(x,0,END);ui();draw()};
 // with motion off, a step is shown at its finished pose
 const jump=i=>{i=cl(i,0,T0.length-1);go(still?T0[i]+sh.steps[i][2]-.02:T0[i])};
-const pickShape=k=>{setShape(k);playing=!still;jump(still?1:0)};
+const pickShape=k=>{hook.quit();setShape(k);playing=!still;jump(still?1:0)};
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;pickShape(k);$('pick').querySelector(`[data-k=${k}]`).focus();try{location.hash=k}catch{}}});
 let swap;
 $('lang').addEventListener('change',e=>{lang=e.target.value;store.set('wrap-lang',lang);clearTimeout(swap);
@@ -539,11 +590,19 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.hasO
 $('seek').addEventListener('input',e=>{playing=false;go(e.target.value/1000*END)});
 const toggle=()=>{hook.cancel();if(t>=END)t=0;playing=!playing;ui()};
 $('play').addEventListener('click',toggle);
-$('prev').addEventListener('click',()=>jump(t-T0[stepAt()]>1.2&&!still?stepAt():stepAt()-1));
-$('next').addEventListener('click',()=>jump(stepAt()+1));
+$('prev').addEventListener('click',()=>{const s=shown(),i=stepAt();jump(t-T0[i]>1.2&&!still?i:s[Math.max(0,s.indexOf(i)-1)])});
+$('next').addEventListener('click',()=>{const s=shown();jump(s[Math.min(s.length-1,s.indexOf(stepAt())+1)])});
 $('ol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){jump(+b.dataset.i);if(!still)playing=true;ui()}});
 addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,input,select')){e.preventDefault();toggle()}});
 setShape(Object.hasOwn(SHAPES,location.hash.slice(1))?location.hash.slice(1):'box');jump(still?1:0);
+// a slim scrollbar of our own under a strip that scrolls sideways
+function rail(el){const r=document.createElement('div'),th=document.createElement('i');r.className='rail';r.hidden=true;r.setAttribute('aria-hidden','true');r.append(th);el.classList.add('strip');el.after(r);let grab=null;
+  const set=()=>{const v=el.clientWidth,all=el.scrollWidth,x=el.scrollLeft,over=all>v+2;el.style.setProperty('--l',over?Math.min(28,x)+'px':'0px');el.style.setProperty('--r',over?Math.min(28,Math.max(0,all-v-x))+'px':'0px');r.hidden=!over;if(!over)return;const w=r.clientWidth,t=Math.max(36,w*v/all);th.style.width=t+'px';th.style.transform=`translateX(${(w-t)*Math.min(1,x/(all-v))}px)`};
+  const to=e=>{const w=r.clientWidth-th.offsetWidth;el.scrollLeft=(e.clientX-r.getBoundingClientRect().left-grab)/w*(el.scrollWidth-el.clientWidth)};
+  r.addEventListener('pointerdown',e=>{const b=th.getBoundingClientRect();grab=e.clientX>=b.left&&e.clientX<=b.right?e.clientX-b.left:b.width/2;r.setPointerCapture(e.pointerId);r.classList.add('on');to(e)});
+  r.addEventListener('pointermove',e=>{if(grab!=null)to(e)});for(const n of['pointerup','pointercancel'])r.addEventListener(n,()=>{grab=null;r.classList.remove('on')});
+  el.addEventListener('scroll',set,{passive:true});new ResizeObserver(set).observe(el);new MutationObserver(set).observe(el,{childList:true,subtree:true,characterData:true});document.fonts&&document.fonts.ready.then(set);set()}
+rail($('ol'));rail($('ql'));
 // ---- several gifts on one roll
 // x runs along the roll, y across it. Every piece is cut from a free rectangle that is then split in two by a straight cut,
 // so any layout can be cut out with edge-to-edge cuts. items: [{alts:[[w,h,penalty]…]}]
@@ -573,18 +632,18 @@ function packer(items,W,L){
       k++;stale++;const r=lay(g);r.g=g;
       if(!cur||r.cost<=cur.cost+e||rnd()<.002)cur=r;if(!best||r.cost<best.cost-1e-4){best=r;stale=0}
     }while(performance.now()<end&&!this.done);return this}}}
-// the order to cut in: split the sheet by straight edge-to-edge cuts until every piece is free
+// the order to cut in, as [x0,y0,x1,y1] of the cut and of the paper it is made in: split the sheet by straight edge-to-edge cuts until every piece is free
 function cutOrder(ps,W,L){const cuts=[],e=1e-4;let ok=true;
   const go=(r,x0,y0,x1,y1)=>{if(!r.length)return;const mx=Math.max(...r.map(p=>p.x+p.w)),my=Math.max(...r.map(p=>p.y+p.h));
     const all=(k,s,m)=>r.every(p=>p[k]+p[s]>m-e);
     // the leftover roll comes off first; other edges are only trimmed together when every piece ends there
-    if(mx<x1-e&&(x1===L&&y0===0&&y1===W||all('x','w',mx))){cuts.push([mx,y0,mx,y1]);x1=mx}if(my<y1-e&&all('y','h',my)){cuts.push([x0,my,x1,my]);y1=my}
-    if(r.length<2){const p=r[0];if(p.x>x0+e)cuts.push([p.x,y0,p.x,y1]);if(p.y>y0+e)cuts.push([Math.max(x0,p.x),p.y,x1,p.y]);return}
+    if(mx<x1-e&&(x1===L&&y0===0&&y1===W||all('x','w',mx))){cuts.push([mx,y0,mx,y1,x0,y0,x1,y1]);x1=mx}if(my<y1-e&&all('y','h',my)){cuts.push([x0,my,x1,my,x0,y0,x1,y1]);y1=my}
+    if(r.length<2){const p=r[0];if(p.x>x0+e)cuts.push([p.x,y0,p.x,y1,x0,y0,x1,y1]);if(p.y>y0+e)cuts.push([Math.max(x0,p.x),p.y,x1,p.y,Math.max(x0,p.x),y0,x1,y1]);return}
     // of all the straight cuts possible here, take the one that keeps the most equal pieces together, so one cut trims them all
     const split=(k,s,k2,s2,end)=>{let b=null;for(const c of[...new Set(r.map(p=>p[k]+p[s]))].sort((a,b)=>a-b)){if(c>=end-e||!r.every(p=>p[k]+p[s]<=c+e||p[k]>=c-e))continue;
       const l=r.filter(p=>p[k]+p[s]<=c+e),far=l.map(p=>p[k2]+p[s2]);if(!b||Math.max(...far)-Math.min(...far)<e)b={c,l,m:r.filter(p=>!l.includes(p))}}return b};
-    let b=split('x','w','y','h',x1);if(b){cuts.push([b.c,y0,b.c,y1]);go(b.l,x0,y0,b.c,y1);go(b.m,b.c,y0,x1,y1);return}
-    b=split('y','h','x','w',y1);if(b){cuts.push([x0,b.c,x1,b.c]);go(b.l,x0,y0,x1,b.c);go(b.m,x0,b.c,x1,y1);return}
+    let b=split('x','w','y','h',x1);if(b){cuts.push([b.c,y0,b.c,y1,x0,y0,x1,y1]);go(b.l,x0,y0,b.c,y1);go(b.m,b.c,y0,x1,y1);return}
+    b=split('y','h','x','w',y1);if(b){cuts.push([x0,b.c,x1,b.c,x0,y0,x1,y1]);go(b.l,x0,y0,x1,b.c);go(b.m,x0,b.c,x1,y1);return}
     ok=false};
   go(ps,0,0,L,W);return ok?cuts:null}
 {
@@ -598,7 +657,7 @@ const start=()=>{const u=$('bu').value;return{u,w:u==='cm'?'70':'30',l:u==='cm'?
 if(!(M&&(M.u==='cm'||M.u==='in')&&Array.isArray(M.g)&&M.g.every(g=>g&&Object.hasOwn(DIM,g.s)&&Array.isArray(g.d)&&g.d.length===DIM[g.s].length&&g.q>=1&&g.q<=MAX)))M=null;
 const tint=()=>{const used=M.g.map(g=>g.c);let i=0;while(used.includes(i)&&i<TINT.length)i++;return i<TINT.length?i:M.g.length%TINT.length};
 const seedIds=()=>M.g.forEach(g=>{g.id=nid++;delete g.c});
-const save=()=>store.set('wrap-multi',{u:M.u,w:M.w,l:M.l,open:$('multi').classList.contains('open'),g:M.g.map(({s,d,q,n})=>({s,d,q,n}))});
+const save=()=>store.set('wrap-multi',{u:M.u,w:M.w,l:M.l,open:$('multi').classList.contains('open'),g:M.g.map(({s,d,q,n,w})=>({s,d,q,n,w}))});
 const nameOf=g=>g.n.trim()||say(TR.m.gift,{a:M.g.indexOf(g)+1}),pieces=()=>M.g.reduce((a,g)=>a+g.q,0),len=v=>`${n1(v)} ${unit(M.u)}`,two=(a,b)=>`${n1(a)} × ${n1(b)} ${unit(M.u)}`;
 // the paper a gift needs: [around, along]. A box may also be wrapped around its longest side, which sometimes fits better
 function need(g){const d=g.d.map(parseFloat),c=M.u==='cm';if(d.some(v=>!(v>0)))return null;const r=SHAPES[g.s].cut(d,c),alts=[[...r[0],0]];
@@ -622,11 +681,11 @@ function notes(){for(const g of M.g){const el=g.el;if(!el)continue;const cut=el.
   nt.textContent=x;nt.hidden=!x;nt.classList.toggle('bad',g.big)}}
 // ---- the drawing
 const board=$('board'),els=new Map();let inkT=0;
-function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replaceChildren();els.clear();rolls=null;board.style.height='';$('mhint').textContent=TR.m.empty;return}
+function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replaceChildren();els.clear();rolls=null;board.style.height='';$('plan').hidden=true;$('mhint').hidden=false;$('mhint').textContent=TR.m.empty;planSig='';sync();return}
   const{W,L,used,ps}=fit,n=used.length,last=used[n-1],tot=used.reduce((a,b)=>a+b,0),cell=(a,b,c)=>{const d=make('div');d.append(make('span','',a),make('strong','',b));if(c)d.append(make('span','',c));return d};
   const saved=Math.round((fit.one-tot)*10)/10,rest=L-last>.05?say(TR.m.from,{a:two(W,L-last)}):TR.m.none;
   sum.replaceChildren(...(n>1?[cell(TR.m.rolls,String(n),rest)]:[cell(TR.m.use,len(tot),rest)]),...(saved>=1&&n===1&&ps.length>1?[cell(TR.m.saved,len(saved),TR.m.vs)]:[]),cell(TR.m.rib,len(fit.rib)));
-  $('mhint').textContent=TR.m.hint;board.setAttribute('aria-label',TR.m.board);
+  $('mhint').hidden=true;board.setAttribute('aria-label',TR.m.board);
   const cw=board.clientWidth;if(!cw)return;
   const flat=cw>=560,top=Math.max(...used),show=Math.min(L,Math.max(top*1.16,top+W*.22)),cropped=show<L*.94,S=cropped?show:L,rw=cropped?20:0;
   const k=flat?Math.min((cw-rw)/S,(n>6?170:n>2?250:360)/W):Math.min(cw/W,Math.max(620,cw*1.5)/S),gap=26,keep=new Set();
@@ -636,19 +695,96 @@ function draw2(){const sum=$('sum');if(!fit){sum.replaceChildren();board.replace
   used.forEach((u,s)=>{place('s'+s,'sheet',0,0,S,W,s);
     if(S-u>.3)place('r'+s,'rest',u,0,S-u,W,s,(e,w,h)=>{const t=say(TR.m.left,{a:len(L-u)});e.textContent=w>66&&h>34?t:'';e.title=t});
     if(cropped){const e=place('e'+s,'roll',S,-4/k,rw/k,W+8/k,s);e.style.setProperty('--to',flat?'to right':'to bottom')}});
-  ps.forEach(q=>place('p'+q.g.id+'-'+q.i,'pc',q.x,q.y,q.w,q.h,q.s,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;
-    e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46)e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)}));
+  ps.forEach(q=>place('p'+q.g.id+'-'+q.i,'pc',q.x,q.y,q.w,q.h,q.s,(e,w,h)=>{const nm=nameOf(q.g),t=flat?`${n1(q.w)} × ${n1(q.h)}`:`${n1(q.h)} × ${n1(q.w)}`;e.style.setProperty('--c',TINT[q.g.c]);e.dataset.g=q.g.id;e.style.paddingLeft=w>=74&&h>=74&&w<150?'24px':'';
+    e.replaceChildren(make('b','',w>54?nm:String(M.g.indexOf(q.g)+1)));if(w>78&&h>46&&(w<74||h<74))e.append(make('span','',t));e.title=`${nm}: ${t} ${unit(M.u)}`;e.setAttribute('aria-label',e.title)}));
   for(const[id,e]of els)if(!keep.has(id)){e.remove();els.delete(id)}
   board.style.height=n*((flat?W:S)*k+rw*(flat?0:1))+(n-1)*gap+'px';
-  // cut lines and their order, drawn once the pieces have settled
-  let svg=board.querySelector('svg');if(svg)svg.remove();svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',cw);svg.setAttribute('height',1);svg.setAttribute('aria-hidden','true');svg.classList.add('off');
-  let h='';used.forEach((u,s)=>{const cuts=cutOrder(ps.filter(p=>p.s===s),W,L)||[],off=s*((flat?W:S)*k+rw*(flat?0:1)+gap),tag=[];
-    cuts.forEach(([x0,y0,x1,y1],i)=>{const c=flat?[x0*k,y0*k,x1*k,y1*k]:[y0*k,x0*k,y1*k,x1*k];c[1]+=off;c[3]+=off;h+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[2]}" y2="${c[3]}" stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-      // put the number on its line, sliding along until it is clear of the others
-      const ln=hypot2(c),sx=(c[2]-c[0])/ln,sy=(c[3]-c[1])/ln;let at=Math.min(13,ln/2),b=[c[0]+sx*at,c[1]+sy*at];while(tag.some(q=>hypot2([...q,...b])<19)&&at<ln-12){at+=6;b=[c[0]+sx*at,c[1]+sy*at]}tag.push(b);
-      if(cuts.length<26&&ln>16)h+=`<g><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#d3132f"/><text x="${b[0]}" y="${b[1]+4}" text-anchor="middle" font-size="11.5" font-weight="650" fill="#fff">${i+1}</text></g>`})});
-  svg.innerHTML=h.replace(/(<line[^>]*>)|(<g>.*?<\/g>)/g,(m,a)=>a||'')+(h.match(/<g>.*?<\/g>/g)||[]).join('');board.append(svg);clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120);rolls=n}
-const hypot2=c=>Math.hypot(c[2]-c[0],c[3]-c[1]);
+  view={cw,k,S,flat,rw,gap};const sig=[W,L,flat,...ps.map(p=>[p.s,p.x,p.y,p.w,p.h,p.g.id].map(v=>Math.round(v*100)))].join();
+  if(sig!==planSig){planSig=sig;cutAt=0;cutsOf()}
+  ink(true);$('plan').hidden=false;sync();rolls=n}
+// every cut in order, with the pieces that come free after it
+let view=null,planSig='',cuts=[],cutAt=0;
+function cutsOf(){cuts=[];fit.used.forEach((_,s)=>{const own=fit.ps.filter(p=>p.s===s),c=(cutOrder(own,fit.W,fit.L)||[]).map(c=>({c,s,free:[]}));
+  for(const p of own){let l=null;for(const q of c){const[, , , ,x0,y0,x1,y1]=q.c;if(p.x>=x0-1e-4&&p.y>=y0-1e-4&&p.x+p.w<=x1+1e-4&&p.y+p.h<=y1+1e-4)l=q}if(l)l.free.push(p)}cuts.push(...c)})}
+// sizes along the edges, the cut lines, and the one to make now with its distance
+function ink(fresh){const{cw,k,S,flat,rw,gap}=view,{W}=fit,NS='http://www.w3.org/2000/svg',offs=s=>s*((flat?W:S)*k+rw*(flat?0:1)+gap),xy=(x,y,s)=>flat?[Math.min(x,S)*k,y*k+offs(s)]:[y*k,Math.min(x,S)*k+offs(s)];
+  board.querySelectorAll('svg').forEach(e=>e.remove());const svg=document.createElementNS(NS,'svg');svg.setAttribute('width',cw);svg.setAttribute('height',1);if(fresh)svg.classList.add('off');
+  let h='';const f1=v=>v.toFixed(1),ln=(a,b,c,d,o)=>`<path d="M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}" ${o}/>`,now=cuts[cutAt],thin='stroke="#1a1442" stroke-width="1" opacity=".55" fill="none"';
+  for(const p of fit.ps){const[x,y]=xy(p.x,p.y,p.s),[X,Y]=xy(p.x+p.w,p.y+p.h,p.s),w=X-x,q=Y-y,tw=n1(flat?p.w:p.h),th=n1(flat?p.h:p.w),both=w>=74&&q>=74;if(!both)continue;
+    const mx=(x+X)/2,my=(y+Y)/2,a=tw.length*3.7+5,b=th.length*3.7+5,tx=`font-size="13" font-weight="500" fill="#1a1442" text-anchor="middle"`;
+    h+=ln(x+7,y+14,mx-a,y+14,thin)+ln(mx+a,y+14,X-7,y+14,thin)+ln(x+7,y+10,x+7,y+18,thin)+ln(X-7,y+10,X-7,y+18,thin)+`<text x="${f1(mx)}" y="${f1(y+18.5)}" ${tx}>${tw}</text>`
+      +ln(x+14,y+22,x+14,my-b,thin)+ln(x+14,my+b,x+14,Y-7,thin)+ln(x+10,y+22,x+18,y+22,thin)+ln(x+10,Y-7,x+18,Y-7,thin)+`<text transform="translate(${f1(x+18.5)} ${f1(my)}) rotate(-90)" ${tx}>${th}</text>`}
+  if(now){const[,,,,a,b,c,d]=now.c,[x,y]=xy(a,b,now.s),[X,Y]=xy(c,d,now.s),[u,v]=xy(0,0,now.s),[U,V]=xy(S,W,now.s);if(X-x<U-u-1||Y-y<V-v-1)h+=`<path fill-rule="evenodd" d="M${u} ${v}H${U}V${V}H${u}ZM${x} ${y}H${X}V${Y}H${x}Z" fill="#1a2c8f" opacity=".62"/>`}
+  const tag=[];let nums='';cuts.forEach(({c,s},i)=>{const a=xy(c[0],c[1],s),b=xy(c[2],c[3],s),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,on=i===cutAt;
+    h+=ln(...a,...b,on?'stroke="#d3132f" stroke-width="3"':i<cutAt?'stroke="#1a1442" stroke-width="1.5"':'stroke="#1a1442" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"');
+    const sx=(b[0]-a[0])/l,sy=(b[1]-a[1])/l;let at=Math.min(38,l/2),q=[a[0]+sx*at,a[1]+sy*at];while(tag.some(t=>Math.hypot(t[0]-q[0],t[1]-q[1])<21)&&at<l-12){at+=6;q=[a[0]+sx*at,a[1]+sy*at]}tag.push(q);
+    if(on||cuts.length<34&&l>16){const r=on?12:9;nums+=`<g class="num" data-i="${i}"><circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r}" fill="${i<cutAt?'#1f8f55':on?'#d3132f':'#fff'}" stroke="${i<cutAt?'#1f8f55':'#d3132f'}" stroke-width="1.5"/><text x="${f1(q[0])}" y="${f1(q[1]+(on?4.8:4))}" text-anchor="middle" font-size="${on?14:11.5}" font-weight="650" fill="${i>cutAt?'#b30f27':'#fff'}">${i+1}</text></g>`}});
+  h+=nums;
+  if(now){const m=measure(now),[x0,y0,x1,y1,px,py]=now.c,z=.8,p=m.along?[px,mix2(y0,y1,z)]:[mix2(x0,Math.min(x1,S),z),py],q=m.along?[x0,p[1]]:[p[0],y0],a=xy(...p,now.s),b=xy(...q,now.s),dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]),t=len(m.d),w=t.length*7.6+16,cx=Math.min(cw-w/2,Math.max(w/2,(a[0]+b[0])/2)),cy=mix2(b[1],a[1],m.along?.5:.76),red='stroke="#d3132f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+    const tip=(e,s)=>`<path d="M${e[0]+s*(-7*dx-5*dy)} ${e[1]+s*(-7*dy-5*dx)}L${e[0]} ${e[1]}L${e[0]+s*(-7*dx)+5*dy} ${e[1]+s*(-7*dy)+5*dx}" ${red}/>`;
+    h+=ln(...a,...b,red)+tip([b[0]-2*dx,b[1]-2*dy],1)+tip([a[0]+2*dx,a[1]+2*dy],-1)+`<rect x="${f1(cx-w/2)}" y="${f1(cy-13)}" width="${f1(w)}" height="26" rx="13" fill="#d3132f"/><text x="${f1(cx)}" y="${f1(cy+5)}" text-anchor="middle" font-size="14.5" font-weight="650" fill="#fff">${t}</text>`}
+  svg.innerHTML=h;board.append(svg);if(fresh){clearTimeout(inkT);inkT=setTimeout(()=>svg.classList.remove('off'),still?0:rolls?480:120)}tell()}
+const mix2=(a,b,k)=>a+(b-a)*k,measure=({c})=>{const along=Math.abs(c[0]-c[2])<1e-6;return{along,d:along?c[0]-c[4]:c[1]-c[5]}};
+function tell(){const g=$('guide'),q=cuts[cutAt],p=$('gtx');g.hidden=!cuts.length;g.classList.toggle('all',!q);g.querySelector('.no').textContent=q?cutAt+1:'✓';$('gp').disabled=!cutAt;$('gn').disabled=!q;
+  if(!q){p.replaceChildren(make('b','',TR.m.cutd));return}
+  const m=measure(q),names=[...new Set(q.free.map(p=>nameOf(p.g)))].join(', '),[a,b]=TR.m[m.along===view.flat?'fl':'ft'].split('{a}');
+  p.replaceChildren(make('small','',say(TR.m.cn,{a:cutAt+1,b:cuts.length})+(names?' · '+say(TR.m.rdy,{g:names}):'')),a,make('b','',len(m.d)),b)}
+const toCut=i=>{cutAt=Math.max(0,Math.min(cuts.length,i));ink(false);
+  // follow the cut when the drawing is taller than the window
+  const n=board.querySelector('.num[data-i="'+cutAt+'"]');if(n){const y=n.getBoundingClientRect().top,lo=70,hi=$('guide').getBoundingClientRect().top-70;if(y<lo||y>hi)scrollBy({top:y-(lo+hi)/2,behavior:still?'auto':'smooth'})}};
+$('gp').addEventListener('click',()=>toCut(cutAt-1));$('gn').addEventListener('click',()=>toCut(cutAt+1));
+board.addEventListener('click',e=>{const n=e.target.closest('.num');if(n)toCut(+n.dataset.i)});
+// ---- wrapping: one card per gift, or two when its copies are cut to different sizes
+const entries=()=>!fit?[]:M.g.flatMap(g=>[0,1].map(a=>({g,a,ps:fit.ps.filter(p=>p.g===g&&(p.q[2]>0)==a),id:g.id+'-'+a})).filter(e=>e.ps.length));
+const did=e=>!!((e.g.w|0)&(e.a?2:1)),dimsOf=g=>g.d.map(v=>n1(parseFloat(v))).join(' × ')+' '+unit(M.u),toCm=v=>parseFloat(v)*(M.u==='cm'?1:2.54);
+let at=null,atSig='',queueSig='',air=null;
+const jobOf=e=>({d:e.g.s==='box'?e.g.d.map(toCm).sort((a,b)=>b-a):e.g.d.map(toCm),turn:!!e.a,a:len(e.g.need.alts[e.a][0])});
+function mini(e,big){const[ar,al]=e.g.need.alts[e.a],k=54/big,s=e.g.s;let d=e.g.d.map(parseFloat);if(s==='box'){d.sort((a,b)=>b-a);if(e.a)d=[d[1],d[0]]}
+  const w=Math.max(6,al*k),h=Math.max(6,ar*k),W=54,r=(x,y,w,h,c,q=0)=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${q}" fill="${c}"/>`;
+  let o='';if(s==='ball')o=`<circle cx="27" cy="27" r="${(d[0]*k/2).toFixed(1)}" fill="#e07f1f"/>`;else{const[l,b]=d,x=27-l*k/2,y=27-b*k/2;o=s==='bottle'?r(27-w/2+(al-l)*k*.3,y,l*k*.66,b*k,'#1f5a3c',1)+r(27-w/2+(al-l)*k*.3+l*k*.64,27-b*k*.16,l*k*.36,b*k*.32,'#1f5a3c'):r(x,y,l*k,b*k,'#b9804a',s==='tube'?Math.min(3,b*k/3):.5)}
+  return`<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><g class="pp">${r((W-w)/2,(W-h)/2,w,h,TINT[e.g.c])}</g>${o}</svg>`}
+function queue(){const l=entries(),big=Math.max(...l.flatMap(e=>e.g.need.alts[e.a].slice(0,2)),1),x=$('ql').scrollLeft;
+  $('ql').replaceChildren(...l.map(e=>{const b=make('button','qc');b.type='button';b.dataset.id=e.id;b.innerHTML=mini(e,big);const s=make('span'),c=dimsOf(e.g);s.append(make('b','',nameOf(e.g)+(e.ps.length>1?` ×${e.ps.length}`:'')),make('small','',c));b.append(s,make('em'));b.setAttribute('aria-label',`${nameOf(e.g)}, ${TR[e.g.s].name}, ${c}`);return b}));$('ql').scrollLeft=x;mark2()}
+function mark2(){const l=entries(),n=l.filter(did).length,cur=l.find(e=>e.id===at),nx=follow();
+  [...$('ql').children].forEach((b,i)=>{b.setAttribute('aria-pressed',b.dataset.id===at);b.classList.toggle('did',!!l[i]&&did(l[i]))});
+  $('qs').textContent=n&&n===l.length?TR.m.all:say(TR.m.cnt,{a:n,b:l.length});$('qn').textContent=n&&n===l.length?TR.m.plan:nx?say(TR.m.nx,{g:nameOf(nx.g)}):TR.m.fin;
+  if(cur){const t=$('tag'),b=make('b','',nameOf(cur.g));t.style.setProperty('--c',TINT[cur.g.c]);t.replaceChildren(b,say(TR.m.pp,{a:two(...cur.g.need.alts[cur.a])}))}}
+// the next gift that still needs wrapping, after the current one
+const follow=()=>{const l=entries(),i=l.findIndex(e=>e.id===at);return[...l.slice(i+1),...l.slice(0,Math.max(0,i))].find(e=>!did(e)&&e.id!==at)};
+function load(e,run){at=e.id;job=jobOf(e);atSig=e.g.s+JSON.stringify(job);calm=true;setShape(e.g.s);calm=false;playing=run&&!still;jump(0);mark2();
+  const b=[...$('ql').children].find(b=>b.dataset.id===at),q=$('ql');if(b&&q.scrollWidth>q.clientWidth)q.scrollTo({left:b.offsetLeft-q.offsetLeft-(q.clientWidth-b.offsetWidth)/2,behavior:still?'auto':'smooth'})}
+// after a change to the plan, keep the wrapping view in step with it
+const goText=()=>{const l=entries();$('wrapgo').textContent=l.some(did)&&!l.every(did)?TR.m.cont:TR.m.go};
+function sync(){const l=entries();goText();if(!job||air)return;const e=l.find(e=>e.id===at)||l.find(e=>e.g.id===parseInt(at))||l[0];if(!e){hook.quit();setShape(key);jump(0);return}
+  queue();if(e.g.s+JSON.stringify(jobOf(e))!==atSig||e.id!==at)load(e,false)}
+hook.quit=()=>{if(!job)return;if(air)air.end();job=null;at=null;document.body.classList.remove('job');sync()};
+const boardTop=()=>$('board').getBoundingClientRect().top;
+function begin(want){let l=entries();if(!l.length)return;if(l.every(did))M.g.forEach(g=>g.w=0);const e=want||l.find(e=>!did(e));if(air)air.end();
+  const rects=fit.ps.map(p=>els.get('p'+p.g.id+'-'+p.i).getBoundingClientRect()),b0=boardTop();
+  document.body.classList.add('job');job=jobOf(e);at=e.id;queue();load(e,false);$('ql').scrollLeft=0;
+  if(still){scrollTo(0,0);focusCard();return}
+  scrollTo({top:scrollY+boardTop()-b0,behavior:'instant'});l=entries();
+  // the cut papers lift off the plan, travel up with the page and land on their gifts
+  const y0=scrollY,cards=[...$('ql').children],fl=fit.ps.map((p,i)=>{const a=rects[i],k=l.findIndex(e=>e.ps.includes(p)),c=cards[k],m=c.querySelector('.pp').getBoundingClientRect(),d=make('div','fp',a.width>54&&a.height>24?nameOf(p.g):'');
+    Object.assign(d.style,{width:a.width+'px',height:a.height+'px',background:TINT[p.g.c]});document.body.append(d);c.classList.add('wait');
+    const turn=(a.width>a.height)!==(m.width>m.height)&&Math.abs(m.width-m.height)>1?-90:0;
+    return{d,c,w:a.width,h:a.height,x:a.left+a.width/2,y:Math.max(-60,Math.min(innerHeight+60,a.top+a.height/2)),X:Math.min(innerWidth+40,m.left+m.width/2),Y:m.top+y0+m.height/2,z:Math.max(m.width,m.height)/Math.max(a.width,a.height),turn,lag:0,sway:i%2?1:-1}});
+  [...fl].sort((a,b)=>a.y-b.y||a.x-b.x).forEach((f,i)=>f.lag=Math.min(.7,.09*i)*(fl.length>8?8/fl.length:1));document.body.classList.add('away');
+  const t0=performance.now(),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,DUR=1.35;let raf=0;
+  const drop=f=>{if(f.off)return;f.off=true;f.d.remove();const w=f.c.classList.contains('wait');f.c.classList.remove('wait');if(w)f.c.animate([{transform:'scale(1)'},{transform:'scale(1.09,.92)'},{transform:'scale(.97,1.05)'},{transform:'none'}],{duration:420,easing:'ease-out'})};
+  const end=()=>{if(!air)return;air=null;cancelAnimationFrame(raf);for(const n of['wheel','touchstart','keydown'])removeEventListener(n,end);fl.forEach(drop);document.body.classList.remove('away');scrollTo({top:0,behavior:'instant'});if(job){playing=true;ui();focusCard()}};
+  const frame=()=>{const s=(performance.now()-t0)/1000;let left=0;scrollTo({top:y0*(1-ease(cl((s-.25)/1.25))),behavior:'instant'});
+    for(const f of fl){const p=cl((s-f.lag)/DUR);if(p>=1){drop(f);continue}left++;const lift=ez(cl(p/.18)),k=ease(cl((p-.1)/.9)),z=Math.exp(Math.log(f.z)*k)*(1+.06*lift*(1-k)),x=mix(f.x,f.X,k)+f.sway*26*Math.sin(Math.PI*k),y=mix(f.y,f.Y,k)-14*lift*(1-k)+60*Math.sin(Math.PI*k);
+      f.d.style.transform=`translate(${x-f.w/2}px,${y-f.h/2}px) rotate(${f.turn*k+f.sway*(4*lift*(1-k)+9*Math.sin(Math.PI*k))}deg) scale(${z})`;f.d.style.color=`rgb(26 20 66/${1-cl(k*2.4)})`}
+    if(left)raf=requestAnimationFrame(frame);else end()};
+  air={end};for(const n of['wheel','touchstart','keydown'])addEventListener(n,end,{passive:true});frame()}
+const focusCard=()=>{const b=[...$('ql').children].find(b=>b.dataset.id===at);if(b)b.focus({preventScroll:true})};
+const toTop=()=>{if(scrollY>0)scrollTo({top:0,behavior:still?'auto':'smooth'})};
+$('wrapgo').addEventListener('click',()=>begin());
+$('ql').addEventListener('click',e=>{const b=e.target.closest('.qc'),q=b&&entries().find(q=>q.id===b.dataset.id);if(q){if(air)air.end();load(q,true)}});
+const back2=()=>{hook.quit();setShape(key);jump(still?1:0);playing=false;ui();if(!$('multi').classList.contains('open'))toggle2(true,true);$('multi').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+$('qb').addEventListener('click',back2);
+$('qn').addEventListener('click',()=>{const l=entries(),e=l.find(e=>e.id===at);if(!e||l.every(did)){back2();return}e.g.w=(e.g.w|0)|(e.a?2:1);save();const n=follow();if(n)load(n,true);else{mark2();if(!still)[...$('ql').children].forEach((c,i)=>c.animate([{transform:'none'},{transform:'translateY(-12px) rotate(-2deg)'},{transform:'none'}],{duration:520,delay:i*70,easing:'cubic-bezier(.3,1.6,.5,1)'}))}goText();toTop()});
 const heat=id=>{if(hot===id)return;hot=id;board.classList.toggle('hush',id!=null);for(const[k,e]of els)if(k[0]==='p')e.classList.toggle('hot',+e.dataset.g===id);for(const g of M.g)g.el&&g.el.classList.toggle('hot',g.id===id)};
 board.addEventListener('pointerover',e=>{const p=e.target.closest('.pc');heat(p?+p.dataset.g:null)});board.addEventListener('pointerleave',()=>heat(null));
 board.addEventListener('click',e=>{const p=e.target.closest('.pc'),g=p&&M.g.find(g=>g.id===+p.dataset.g);if(g){g.el.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});g.el.querySelector('.ds input').focus({preventScroll:true})}});
@@ -659,11 +795,11 @@ function card(g){if(g.c==null)g.c=tint();const el=g.el=make('div','gift');el.sty
   const top=make('div','top');top.append(make('i','dot'),nm,x);
   const sel=make('select');sel.id='ms'+g.id;sel.setAttribute('aria-label',TR.ui.shape);for(const s in SHAPES){const o=make('option','',TR[s].name);o.value=s;sel.append(o)}sel.value=g.s;
   const row=make('div','row'),ds=make('div','ds'),holder=make('div');holder.append(sel);row.append(holder,ds);
-  const dims=()=>ds.replaceChildren(...DIM[g.s].map((k,i)=>{const l=make('label','',TR.m[k]),p=make('input');p.type='number';p.inputMode='decimal';p.min=1;p.step='any';p.value=g.d[i];p.addEventListener('input',()=>{g.d[i]=p.value;soon()});l.append(p);return l}));dims();
-  sel.addEventListener('change',()=>{g.s=sel.value;g.d=SHAPES[g.s].fields.map(f=>M.u==='cm'?String(f[1]):conv(f[1],'in'));dims();solve()});
+  const dims=()=>ds.replaceChildren(...DIM[g.s].map((k,i)=>{const l=make('label','',TR.m[k]),p=make('input');p.type='number';p.inputMode='decimal';p.min=1;p.step='any';p.value=g.d[i];p.addEventListener('input',()=>{g.d[i]=p.value;g.w=0;soon()});l.append(p);return l}));dims();
+  sel.addEventListener('change',()=>{g.s=sel.value;g.w=0;g.d=SHAPES[g.s].fields.map(f=>M.u==='cm'?String(f[1]):conv(f[1],'in'));dims();solve()});
   const end=make('div','end'),q=make('div','qty'),less=make('button','ic','−'),plus=make('button','ic','+'),num=make('b','',g.q),see=make('button','see',TR.m.see);less.type=plus.type=see.type='button';
   const step=d=>{g.q=Math.max(1,g.q+d);num.textContent=g.q;label();soon()};less.addEventListener('click',()=>step(-1));plus.addEventListener('click',()=>{if(pieces()<MAX)step(1)});q.append(less,num,plus);
-  see.addEventListener('click',()=>{const d=g.d.map(parseFloat);if(d.some(v=>!(v>0)))return;if(g.s==='box')d.sort((a,b)=>b-a);store.set('wrap-'+g.s,d.map(String));store.set('wrap-unit',M.u);store.set('wrap-used-'+g.s,d.map(v=>v*(M.u==='cm'?1:2.54)));pickShape(g.s);try{history.replaceState(null,'',location.pathname+location.search+'#'+g.s)}catch{}scrollTo({top:0,behavior:still?'auto':'smooth'})});
+  see.addEventListener('click',()=>{const e=entries().find(e=>e.g===g);if(e){begin(e);return}const d=g.d.map(parseFloat);if(d.some(v=>!(v>0)))return;if(g.s==='box')d.sort((a,b)=>b-a);store.set('wrap-'+g.s,d.map(String));store.set('wrap-unit',M.u);store.set('wrap-used-'+g.s,d.map(v=>v*(M.u==='cm'?1:2.54)));pickShape(g.s);try{history.replaceState(null,'',location.pathname+location.search+'#'+g.s)}catch{}scrollTo({top:0,behavior:still?'auto':'smooth'})});
   end.append(q,make('span','cut'),see);const nt=make('div','note');nt.hidden=true;el.append(top,row,end,nt);
   el.addEventListener('pointerenter',()=>heat(g.id));el.addEventListener('pointerleave',()=>heat(null));
   return el}
@@ -671,7 +807,7 @@ function label(){const full=pieces()>=MAX;$('addg').disabled=full;M.g.forEach((g
 function chips(){const c=M.u==='cm'?[[70,200],[70,500],[100,200],[50,70]]:[[30,120],[30,240],[40,180],[20,28]];$('chips').replaceChildren(...c.map(([w,l])=>{const b=make('button','',`${w} × ${l}`);b.type='button';b.setAttribute('aria-pressed',+M.w===w&&+M.l===l);b.addEventListener('click',()=>{M.w=$('mpw').value=String(w);M.l=$('mpl').value=String(l);press();solve()});return b}))}
 const press=()=>[...$('chips').children].forEach(b=>{const[w,l]=b.textContent.split(' × ');b.setAttribute('aria-pressed',+M.w===+w&&+M.l===+l)});
 function list(){$('mpw').value=M.w;$('mpl').value=M.l;$('mu').value=M.u;$('gifts').replaceChildren(...M.g.map(g=>card(g)));M.g.forEach(g=>drop($('ms'+g.id)));if($('mu').sync)$('mu').sync();chips();label()}
-function text2(){$('mun').textContent=TR.units;$('mu').setAttribute('aria-label',TR.units);$('mu').options[1].textContent=TR.inches;if(!M||!built)return;list();notes();draw2()}
+function text2(){$('mun').textContent=TR.units;$('mu').setAttribute('aria-label',TR.units);$('mu').options[1].textContent=TR.inches;if(!M||!built)return;$('ql').setAttribute('aria-label',TR.m.q);list();notes();draw2()}
 let built=false;const build=()=>{if(built)return;built=true;if(!M)M=start();seedIds();M.g.forEach(g=>{g.n=String(g.n||'').slice(0,24)});$('mun').textContent=TR.units;list();solve()};
 hook.multi=text2;text2();drop($('mu'));
 for(const[id,k]of[['mpw','w'],['mpl','l']])$(id).addEventListener('input',e=>{M[k]=e.target.value;press();soon()});
@@ -723,7 +859,7 @@ function sheet(parent,n){
   return{pos,uv,a:pos.array,mesh}}
 const white=new THREE.Color(1,1,1),redT=col(0xff5068);
 // tint 0..1 marks the surplus; gone 0..1 slides it away after the cut
-const surplus=(ms,tint,gone,see=0)=>ms.forEach(m=>{m.visible=gone<.999;m.scale.set(1+.12*gone,1,1+.12*gone);const o=(1-mix(.1,.45,see)*tint)*(1-gone);
+const surplus=(ms,tint,gone,see=0)=>ms.forEach(m=>{if(job&&key!=='ball')gone=1;m.visible=gone<.999;m.scale.set(1+.12*gone,1,1+.12*gone);const o=(1-mix(.1,.45,see)*tint)*(1-gone);
   m.material.color.copy(white).lerp(redT,tint);m.material.emissive.copy(redT).multiplyScalar(.42*tint);m.material.opacity=o;const tr=o<.999;if(m.material.transparent!==tr){m.material.transparent=tr;m.material.needsUpdate=true}m.castShadow=m.material.side===THREE.FrontSide&&gone<.3});
 const nrm=v=>{const l=hypot(...v);return v.map(x=>x/l)};
 const rplain=M(0xe11d3c,{side:THREE.DoubleSide,roughness:.38,shadowSide:THREE.DoubleSide});
@@ -789,7 +925,7 @@ const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const labs=[...document.querySelectorAll('.lab')],scenes={},BUILD={};
 
 // ================= box, 32 x 22 x 10 cm
-BUILD.box=G=>{const{L,W,H,E,f}=G,N=12,kz=cl(E/.6,.4,1),HR=H+.025*kz,XE=.4,XS=1.25,ts=cl(Math.min(L/3.2,W/2.2),.25,1.2),bs=cl(W/2.2,.25,1.2); // HR: the lapping side runs a hair higher; XE, XS: uncut surplus
+BUILD.box=G=>{const{L,W,H,E,f}=G,N=12,kz=cl(E/.6,.4,1),HR=H+.025*kz,XE=.4,XS=1.25,ts=cl(Math.min(L/3.2,W/2.2),.25,1.2),bs=cl(Math.min(W,L)/2.2,.25,1.2); // HR: the lapping side runs a hair higher; XE, XS: uncut surplus
 const root=new THREE.Group(),flip=new THREE.Group(),inner=new THREE.Group(),gift=new THREE.Group();S.add(root);root.add(gift);gift.add(flip);flip.add(inner);flip.position.y=H/2;inner.position.y=-H/2;
 const box=GIFT.box();box.scale.set(...G.size);inner.add(box);
 // grid lines sit on every crease
@@ -855,7 +991,7 @@ edge('box',sh0,[...range(ik+1,i=>i*nc+ck),...range(nk,j=>ik*nc+ck+j),...range(ik
 const xk=L/2+E,path=[[-xk-.3,zK],[xk,zK],[xk,rows[0]-.2]];
 const ef=Math.max(hypot(W,H)/2.42,.35),gf=Math.max(.4,hypot(L,W,H)/4.01);
 return{root,obj:box,cam:(i,c)=>i>=7&&i<=9?[c[0],c[1],c[2]*ef,Math.sign(c[3])*(L/2-.3*ef),c[4]*H,0]:i>9?[c[0],c[1],c[2]*gf,0,c[4]*H,0]:[c[0],c[1],c[2],c[3],c[4]*H,c[5]],frame(){
-  const un=P(0,0,.55),dr=P(0,.45,.95),hem=P(4,.15,.8);
+  const un=G.cut?1:P(0,0,.55),dr=G.cut?P(0,.05,.6):P(0,.45,.95),hem=P(4,.15,.8);
   const u1=1-P(2,.1,.32),u2=1-P(2,0,.24),l1=Math.max(P(1,0,.26)*u1,P(5,0,.55)),l2=Math.max(P(1,.12,.36)*u1,P(5,.25,.8)),r1=Math.max(P(1,.28,.52)*u2,P(6,0,.55)),r2=Math.max(P(1,.36,.62)*u2,P(6,.25,.8)),test=t<T0[4];
   if(un<1)roll(mix(rows[0]+1.6,rows[nr-1],un));
   else{const w=test?Math.min(.05,.2*H):.0004;walk(neg,-1,[[s1,hp*l1,mix(.55,w,l1*l2)],[neg.s2,hp*l2,mix(.55,w,l2)]]);
@@ -868,7 +1004,7 @@ return{root,obj:box,cam:(i,c)=>i>=7&&i<=9?[c[0],c[1],c[2]*ef,Math.sign(c[3])*(L/
   bow.set(P(12,.05,.25),P(12,.18,.62),P(12,.45,.75))}}};
 
 // ================= ball, 15 cm across
-BUILD.ball=G=>{const{r0,hand}=G,z0=r0/.75,bs=cl(z0,.35,1.3),RM=PI*r0+hand,HX=RM+.3,NP=24,NA=NP*8,NR=64,NS=6;
+BUILD.ball=G=>{const{r0,hand}=G,z0=r0/.75,bs=cl(z0,.35,1.3),RM=PI*r0+hand,HX=RM+(G.cut?0:.3),NP=24,NA=NP*8,NR=64,NS=6;
 const root=new THREE.Group();S.add(root);const n=(NA+1)*(NR+NS+1),sh0=sheet(root,n),idx=[],ex=[],mu=[],mv=[];
 for(let i=0;i<=NR+NS;i++)for(let j=0;j<=NA;j++){const a=j/NA*2*PI,edge=HX/Math.max(abs(cos(a)),abs(sin(a))),q=i<=NR?RM*i/NR:mix(RM,edge,(i-NR)/NS),k=i*(NA+1)+j;
   mu.push(q*sin(a));mv.push(q*cos(a));sh0.uv[2*k]=mu[k]/.8;sh0.uv[2*k+1]=mv[k]/.8;
@@ -886,7 +1022,7 @@ edge('ball',sh0,range(NA+1,j=>NR*(NA+1)+j),false,()=>P(1,.5,.66)*(1-P(3,.75,.9))
 const path=[];for(let i=0;i<=80;i++){const a=i/80*2*PI;path.push([RM*sin(a),RM*cos(a)])}
 const gf=Math.max(.6,(2*r0+hand)/2.5);
 return{root,obj:ball,cam:(i,c)=>i<4?c:[c[0],c[1],c[2]*(i===4?1:gf),0,c[4]*z0,0],frame(){
-  const g1=P(1,.05,.6)*(1-P(2,0,.24)),g2=P(2,.28,.72)*(1-P(3,0,.18)),g=.8*P(4,.05,.95)+.2*P(5,0,.45),sq=P(5,0,.45),p=sh0.a,A1=NA+1;
+  const g1=P(1,.05,.6)*(1-P(2,0,.24)),g2=G.cut?0:P(2,.28,.72)*(1-P(3,0,.18)),g=.8*P(4,.05,.95)+.2*P(5,0,.45),sq=P(5,0,.45),p=sh0.a,A1=NA+1;
   if(g<1e-3){for(let k=0;k<n;k++){let[z,y1]=over(mv[k],g1),[x,y2]=over(mu[k],g2);p[3*k]=x;p[3*k+1]=y1+y2;p[3*k+2]=z}}
   else{let r=0,y=0;for(let i=0;i<=NR;i++){const q=RM*i/NR;
     if(i)for(let e=0;e<4;e++){const x=RM*(i-1+(e+.5)/4)/NR,a=ang(x)*g;r+=cos(a)*RM/NR/4;y+=sin(a)*RM/NR/4}
@@ -894,7 +1030,7 @@ return{root,obj:ball,cam:(i,c)=>i<4?c:[c[0],c[1],c[2]*(i===4?1:gf),0,c[4]*z0,0],
     const a=ang(q)*g,rr=Math.max(r,.02),am=q>rr?Math.min(rr*.42,rr/NP*Math.sqrt(2*((q/rr)**2-1))):0;
     for(let j=0;j<A1;j++){const b=j/NA*2*PI,o=am*(1+cos(NP*b)),R1=rr+o*sin(a),Y=y-o*cos(a),k=3*(i*A1+j);p[k]=R1*sin(b);p[k+1]=Math.max(Y,0);p[k+2]=R1*cos(b)}}}
   sh0.pos.needsUpdate=true;
-  surplus(sur,P(1,.5,.66),P(3,.8,.99));if(g>0)sur.forEach(m=>m.visible=false);snip(path,cl((t-T0[3])/sh.steps[3][2]/.6-.33));
+  surplus(sur,G.cut?P(3,.02,.2):P(1,.5,.66),P(3,.8,.99));if(g>0)sur.forEach(m=>m.visible=false);snip(path,cl((t-T0[3])/sh.steps[3][2]/.6-.33));
   const dr=P(0,.1,.6);ball.position.y=r0+4.5*(1-dr);
   const k=P(5,.45,.8);tie.visible=k>0;tie.scale.setScalar(mix(2.2,1,k));
   bow.set(P(6,.02,.2),P(6,.12,.55),P(6,.4,.7))}}};
@@ -965,26 +1101,27 @@ const s=round('bottle',{...G,a,b:a,side:-1,neck:.9*rx+hand,mouth:1.95*rx,ST:{wra
     const q=P(7,.03,.25);tie.visible=q>0;tie.scale.setScalar(mix(2.4,1,q));bow.set(P(7,.2,.36),P(7,.28,.64),P(7,.5,.8))}});
 const y=2*a+.075+.62*rx;tie=new THREE.Mesh(new THREE.TorusGeometry(.21*rr,.05*bs,12,40),rplain);tie.rotation.x=hp;tie.position.y=y;s.root.add(tie);bow=makeBow(s.root);bow.g.rotation.order='YXZ';bow.g.position.set(.24*rr*sin(.5),y-.04,.24*rr*cos(.5));bow.g.rotation.set(1.05,.5,0);bow.g.scale.setScalar(.7*bs);return s};
 
+const sid=()=>used.join()+(job?job.turn?'t':'c':'');
 function rebuild(){const junk=m=>{m.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material!==rm)o.material.dispose()}});m.parent.remove(m)};
   if(scenes[key])junk(scenes[key].root);
   for(const l of[marks,edges])for(let i=l.length;i--;)if(l[i].k===key){junk(l[i].g||l[i].m);l.splice(i,1)}
-  scenes[key]=BUILD[key](geo);scenes[key].id=used.join()}
+  scenes[key]=BUILD[key](geo);scenes[key].id=sid()}
 hook.rebuild=rebuild;
 
 // ---- frame, camera, input
 let oa=0,oe=0,vw=1,vh=1;const pv=new THREE.Vector3();
 draw=()=>{
-  if(!scenes[key]||scenes[key].id!==used.join())rebuild();
+  if(!scenes[key]||scenes[key].id!==sid())rebuild();
   for(const k in scenes)scenes[k].root.visible=k===key;
   const sn=scenes[key],ob=sn.obj;sn.frame();
   // a gift that jumped in from the calculator is already on the paper, and wobbles as it lands
   if(flown&&stepAt()===0)ob.position.y=geo.low;ob.visible=!flight&&ob.position.y<geo.low+4.4;
   {const u=flown?(performance.now()-flown)/1000:9,q=u<1.4?-.3*Math.exp(-4.2*u)*cos(17*u):0,[x,y,z]=geo.size;ob.scale.set(x*(1-q*.45),y*(1+q),z*(1-q*.45));if(q)ob.position.y+=geo.low*q}
-  const i=stepAt(),c1=sn.cam(i,sh.steps[i][3]),i0=Math.max(0,i-1),c0=sn.cam(i0,sh.steps[i0][3]),ck=P(i,0,.3),c=c1.map((v,k)=>mix(c0[k],v,ck)),n=T0.length-1;
+  const i=stepAt(),c1=sn.cam(i,sh.steps[i][3]),sw=shown(),i0=sw[Math.max(0,sw.indexOf(i)-1)],c0=sn.cam(i0,sh.steps[i0][3]),ck=P(i,0,.3),c=c1.map((v,k)=>mix(c0[k],v,ck)),n=T0.length-1;
   const spin=i===n?16*P(n,.55,1):0,az=(c[0]+spin+oa)*PI/180,el=cl(c[1]+oe,4,86)*PI/180,D=c[2]*Math.max(1,1.45/(vw/vh));
   pv.set(c[3],c[4],c[5]);cam.position.set(pv.x+D*cos(el)*sin(az),pv.y+D*sin(el),pv.z+D*cos(el)*cos(az));cam.lookAt(pv);cam.updateMatrixWorld();
   edges.forEach(drawEdge);
-  let u=0;for(const q of marks){const a=q.k===key?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];const tx=q.text();if(l.textContent!==tx)l.textContent=tx;l.style.opacity=a;const ax=eA.copy(q.A).project(cam).x,bx=eB.copy(q.B).project(cam).x;pv.copy(q.c).project(cam);pv.x=Math.max(ax,bx);
+  let u=0;for(const q of marks){const a=q.k===key&&!job?q.vis():0;q.g.visible=a>0;q.mt.opacity=a;if(a>0&&u<labs.length){const l=labs[u++];const tx=q.text();if(l.textContent!==tx)l.textContent=tx;l.style.opacity=a;const ax=eA.copy(q.A).project(cam).x,bx=eB.copy(q.B).project(cam).x;pv.copy(q.c).project(cam);pv.x=Math.max(ax,bx);
     const lw=l.offsetWidth,x=cl((pv.x+1)/2*vw+18,8,vw-lw-8),y=cl((1-pv.y)/2*vh+((pv.x+1)/2*vw+18>x?34:-14),4,vh-36);l.style.transform=`translate(${x}px,${y}px)`}}
   for(;u<labs.length;u++)labs[u].style.opacity=0;
   ground();R.render(S,cam)};
@@ -1028,7 +1165,7 @@ function preview(dt){
 const psize=()=>{pw=$('pbox').clientWidth;ph=$('pbox').clientHeight;PR.setPixelRatio(Math.min(2*devicePixelRatio,3));PR.setSize(pw,ph,false);pc.aspect=pw/ph;pc.updateProjectionMatrix();busy=true;preview(.001)};
 hook.cancel=()=>{flown=false;if(flight)land(false)};
 function land(ok){flight=null;document.body.classList.remove('fly');$('pcv').style.transform='';pop.p=.05;pop.v=0;busy=true;flown=ok?performance.now():false;if(ok){playing=true;ui()}}
-$('use').addEventListener('click',()=>{if(!want)return;hook.cancel();useSize(want.slice());store.set('wrap-used-'+key,used);rebuild();$('use').classList.remove('on');clearTimeout(timer);oa=oe=0;$('reset').hidden=true;$('play').focus({preventScroll:true});
+$('use').addEventListener('click',()=>{if(!want)return;hook.quit();hook.cancel();useSize(want.slice());store.set('wrap-used-'+key,used);rebuild();$('use').classList.remove('on');clearTimeout(timer);oa=oe=0;$('reset').hidden=true;$('play').focus({preventScroll:true});
   if(still){jump(1);scrollTo(0,0);return}
   hop=hv=0;tilt.p=tilt.v=0;[X,Y,Z,pop].forEach(s=>{s.p=s.to;s.v=0});flight={p:0};playing=false;t=.9;ui();document.body.classList.add('fly');scrollTo({top:0,behavior:'smooth'})});
 // the preview canvas itself flies, sized and aimed to land exactly on the paper
