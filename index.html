@@ -32,6 +32,9 @@ canvas{display:block;width:100%;height:100%}
 #cap b{display:block;font-size:24px;font-weight:650;line-height:1.2;margin-bottom:4px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 button,select,input:not([type=range]){font:500 16px Outfit,system-ui,sans-serif;color:inherit;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:transparent;padding:0 14px}
+/* own arrow, inset like the text */
+select{--in:14px;-webkit-appearance:none;appearance:none;padding:0 calc(var(--in) + 20px) 0 var(--in);background:linear-gradient(45deg,transparent 50%,currentColor 51%) right calc(var(--in) + 5px) center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 51%) right var(--in) center/6px 6px no-repeat}
+select option{color:#1b1440;background:#fff}
 button{cursor:pointer}
 #play{background:var(--blue);border-color:var(--blue);color:var(--on);min-width:104px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -80,7 +83,7 @@ li button[aria-current=step] span{display:block;font-weight:400;margin-top:3px;a
 ol{display:flex;gap:4px;overflow-x:auto;padding:14px max(4vw,16px) 6px;scrollbar-width:thin}
 li{flex:none}li button{white-space:nowrap;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 #cap{padding:10px max(4vw,16px) 26px}
-#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button{padding:0 11px}.ctl select{padding:0 6px}#cap b{font-size:22px}
+#stage{height:clamp(260px,40vh,460px)}#play{min-width:84px}.ctl{gap:6px;flex-wrap:nowrap}.ctl button{padding:0 11px}.ctl select{--in:9px}#cap b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){li span{animation:none!important}}
 .nogl li span{display:block;white-space:normal}.nogl ol{display:block}
